@@ -1,133 +1,156 @@
 "use client";
 
-import { useState } from "react";
-import { Search, Github, ExternalLink, ArrowRight } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Search, Github, ExternalLink, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
+import { formatDateRange, getProjectStatusMeta } from "@/lib/utils/format";
 import type { Project } from "@/lib/types/database";
-import { formatDateShort } from "@/lib/utils/slug";
+
+const STATUS_FILTER_ORDER = ["all", "completed", "concept", "in_progress"] as const;
 
 export function ProjectsList({ initialProjects }: { initialProjects: Project[] }) {
   const [search, setSearch] = useState("");
-  const [activeTag, setActiveTag] = useState("All");
+  const [activeStatus, setActiveStatus] = useState<string>("all");
+  const [activeTag, setActiveTag] = useState<string>("All");
 
-  // Extract all unique tags
-  const allTagsSet = new Set<string>();
-  initialProjects.forEach(p => p.tags?.forEach(tag => allTagsSet.add(tag)));
-  const allTags = ["All", ...Array.from(allTagsSet).sort()];
+  // Status filter counts
+  const statusFilters = useMemo(() => {
+    const counts: Record<string, number> = { all: initialProjects.length };
+    initialProjects.forEach((p) => {
+      counts[p.status] = (counts[p.status] || 0) + 1;
+    });
+    return STATUS_FILTER_ORDER.filter((s) => s === "all" || (counts[s] || 0) > 0).map((s) => ({
+      value: s,
+      label: s === "all" ? "All" : getProjectStatusMeta(s).label,
+      count: counts[s] || 0,
+    }));
+  }, [initialProjects]);
 
-  const filtered = initialProjects.filter((p) => {
-    const matchSearch = p.title.toLowerCase().includes(search.toLowerCase()) || 
-                       (p.description || "").toLowerCase().includes(search.toLowerCase()) ||
-                       (p.tagline || "").toLowerCase().includes(search.toLowerCase());
-    const matchTag = activeTag === "All" || (p.tags && p.tags.includes(activeTag));
-    return matchSearch && matchTag;
-  });
+  // Extract unique tags & tech_stack only when populated
+  const allTags = useMemo(() => {
+    const set = new Set<string>();
+    initialProjects.forEach((p) => {
+      p.tags?.forEach((t) => set.add(t));
+      p.tech_stack?.forEach((t) => set.add(t));
+    });
+    return Array.from(set).sort();
+  }, [initialProjects]);
 
-  const featured = filtered.find((p) => p.is_featured);
-  const rest = filtered.filter((p) => p.id !== featured?.id);
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return initialProjects.filter((p) => {
+      const matchSearch =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        (p.tagline || "").toLowerCase().includes(q) ||
+        (p.description || "").toLowerCase().includes(q) ||
+        (p.tags || []).some((t) => t.toLowerCase().includes(q)) ||
+        (p.tech_stack || []).some((t) => t.toLowerCase().includes(q));
+      const matchStatus = activeStatus === "all" || p.status === activeStatus;
+      const combined = [...(p.tags || []), ...(p.tech_stack || [])];
+      const matchTag = activeTag === "All" || combined.includes(activeTag);
+      return matchSearch && matchStatus && matchTag;
+    });
+  }, [initialProjects, search, activeStatus, activeTag]);
+
+  // Prevent orphan card in the 2-column grid by spotlighting the top featured item when odd
+  const spotlight =
+    filtered.length >= 3 && filtered.length % 2 === 1
+      ? filtered.find((p) => p.is_featured) ?? filtered[0]
+      : null;
+  const gridProjects = spotlight
+    ? filtered.filter((p) => p.id !== spotlight.id)
+    : filtered;
 
   return (
     <>
-      {/* Search & Filter */}
+      {/* Search & Filter Toolbar */}
       <Reveal delay={0.2}>
-        <div className="flex flex-col md:flex-row gap-4 mb-12">
-          <div className="relative flex-1 max-w-md">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2" style={{ color: "var(--text-tertiary)" }} />
-            <input
-              type="text"
-              placeholder="Search projects..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 rounded-md border text-body-sm outline-none transition-all duration-200 focus:border-[var(--accent)]"
-              style={{ background: "var(--bg-surface)", borderColor: "var(--border)", color: "var(--text-primary)" }}
-            />
+        <div className="flex flex-col gap-4 mb-12">
+          <div className="flex flex-col md:flex-row md:items-center gap-4">
+            <div className="relative flex-1 max-w-md">
+              <Search
+                size={15}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2"
+                style={{ color: "var(--text-tertiary)" }}
+              />
+              <input
+                type="text"
+                placeholder="Search projects..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border text-body-sm outline-none transition-all duration-200 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
+                style={{
+                  background: "var(--bg-surface)",
+                  borderColor: "var(--border)",
+                  color: "var(--text-primary)",
+                }}
+              />
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {statusFilters.map((f) => (
+                <button
+                  key={f.value}
+                  onClick={() => setActiveStatus(f.value)}
+                  className={cn(
+                    "px-4 py-2 rounded-full text-body-sm font-medium border transition-all duration-200 inline-flex items-center gap-2",
+                    activeStatus === f.value
+                      ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
+                      : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--text-primary)]"
+                  )}
+                >
+                  <span>{f.label}</span>
+                  <span className="text-[11px] opacity-70 tabular-nums">{f.count}</span>
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            {allTags.map((tag) => (
+
+          {allTags.length > 0 && (
+            <div className="flex flex-wrap gap-2">
               <button
-                key={tag}
-                onClick={() => setActiveTag(tag)}
+                onClick={() => setActiveTag("All")}
                 className={cn(
-                  "px-3 py-1.5 rounded-full text-body-sm font-medium border transition-all duration-200",
-                  activeTag === tag
+                  "px-3 py-1 rounded-full text-caption font-medium border transition-colors",
+                  activeTag === "All"
                     ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
-                    : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+                    : "border-[var(--border)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                 )}
               >
-                {tag}
+                All Technologies
               </button>
-            ))}
-          </div>
+              {allTags.map((tag) => (
+                <button
+                  key={tag}
+                  onClick={() => setActiveTag(tag)}
+                  className={cn(
+                    "px-3 py-1 rounded-full text-caption font-medium border transition-colors",
+                    activeTag === tag
+                      ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
+                      : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--text-primary)]"
+                  )}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </Reveal>
 
-      {/* Featured project */}
-      {featured && (
-        <Reveal delay={0.1} className="mb-8">
-          <Link href={`/projects/${featured.slug}`}
-            className="group block rounded-xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5"
-            style={{ background: "var(--bg-surface)", borderColor: "var(--border)", boxShadow: "var(--shadow-sm)" }}
-          >
-            <div className="grid grid-cols-1 md:grid-cols-2">
-              <div className="relative h-64 md:h-80 flex items-center justify-center overflow-hidden" style={{ background: "var(--bg-surface-2)" }}>
-                {featured.cover_image_url ? (
-                  <Image src={featured.cover_image_url} alt={featured.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                ) : (
-                  <span className="text-6xl opacity-20">⬡</span>
-                )}
-              </div>
-              <div className="p-8 md:p-10 flex flex-col justify-center">
-                <div className="flex items-center gap-2 mb-4">
-                  <span className="badge badge-accent">Featured</span>
-                  <span className={cn("badge", featured.status === "completed" ? "badge-success" : "badge-warning")}>
-                     {featured.status === "completed" ? "Completed" : "In Progress"}
-                  </span>
-                </div>
-                <h2 className="font-serif text-h2 mb-3 group-hover:text-[var(--accent)] transition-colors" style={{ color: "var(--text-primary)" }}>{featured.title}</h2>
-                <p className="text-body mb-6" style={{ color: "var(--text-secondary)", lineHeight: "1.7" }}>{featured.tagline || featured.description}</p>
-                <div className="flex flex-wrap gap-1.5 mb-6">
-                  {featured.tags?.map((t) => <span key={t} className="tag">{t}</span>)}
-                </div>
-                <span className="btn-text">View project <ArrowRight size={14} /></span>
-              </div>
-            </div>
-          </Link>
-        </Reveal>
-      )}
+      {/* Spotlight Card (rendered only when grid would have an orphan) */}
+      {spotlight && <SpotlightProjectCard project={spotlight} />}
 
-      {/* Project grid */}
-      {rest.length > 0 && (
-        <StaggerChildren className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {rest.map((p) => (
-            <StaggerItem key={p.id}>
-              <Link href={`/projects/${p.slug}`}
-                className="group block rounded-xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 h-full hover:shadow-md flex flex-col"
-                style={{ background: "var(--bg-surface)", borderColor: "var(--border)", boxShadow: "var(--shadow-sm)" }}
-              >
-                <div className="relative h-44 flex items-center justify-center overflow-hidden" style={{ background: "var(--bg-surface-2)" }}>
-                  {p.cover_image_url ? (
-                     <Image src={p.cover_image_url} alt={p.title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                  ) : (
-                     <span className="text-4xl opacity-20">⬡</span>
-                  )}
-                </div>
-                <div className="p-5 flex flex-col flex-1">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className={cn("badge", p.status === "completed" ? "badge-success" : "badge-warning")}>
-                      {p.status === "completed" ? "Completed" : "In Progress"}
-                    </span>
-                  </div>
-                  <h3 className="font-medium text-body-lg mb-2 group-hover:text-[var(--accent)] transition-colors" style={{ color: "var(--text-primary)" }}>{p.title}</h3>
-                  <p className="text-body-sm mb-4 line-clamp-2" style={{ color: "var(--text-secondary)", lineHeight: "1.6" }}>{p.tagline || p.description}</p>
-                  <div className="flex flex-wrap gap-1.5 mt-auto">
-                    {p.tags?.slice(0, 3).map((t) => <span key={t} className="tag text-[11px] px-2 py-0.5">{t}</span>)}
-                    {(p.tags?.length || 0) > 3 && <span className="tag text-[11px] px-2 py-0.5">+{(p.tags?.length || 0) - 3}</span>}
-                  </div>
-                </div>
-              </Link>
+      {/* Balanced 2-Column Editorial Grid */}
+      {gridProjects.length > 0 && (
+        <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 gap-7">
+          {gridProjects.map((project) => (
+            <StaggerItem key={project.id}>
+              <ProjectGridCard project={project} />
             </StaggerItem>
           ))}
         </StaggerChildren>
@@ -135,11 +158,269 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
 
       {filtered.length === 0 && (
         <Reveal>
-          <div className="text-center py-24 border border-dashed rounded-xl" style={{ borderColor: "var(--border)" }}>
-            <p className="text-body-lg" style={{ color: "var(--text-tertiary)" }}>No projects match your search.</p>
+          <div
+            className="text-center py-24 border border-dashed rounded-2xl"
+            style={{ borderColor: "var(--border)" }}
+          >
+            <p className="text-body-lg mb-3" style={{ color: "var(--text-secondary)" }}>
+              No projects match your current filters.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSearch("");
+                setActiveStatus("all");
+                setActiveTag("All");
+              }}
+              className="btn-text"
+            >
+              Reset filters
+            </button>
           </div>
         </Reveal>
       )}
     </>
+  );
+}
+
+function SpotlightProjectCard({ project }: { project: Project }) {
+  const statusMeta = getProjectStatusMeta(project.status);
+  const dateRange = formatDateRange(
+    project.start_date,
+    project.end_date,
+    project.status === "in_progress" && !project.end_date
+  );
+  const chips = Array.from(
+    new Set([...(project.tech_stack || []), ...(project.tags || [])])
+  );
+
+  return (
+    <Reveal delay={0.1} className="mb-8">
+      <article
+        className="group rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-[var(--accent)]/40"
+        style={{
+          background: "var(--bg-surface)",
+          borderColor: "var(--border)",
+          boxShadow: "var(--shadow-sm)",
+        }}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-12">
+          <Link
+            href={`/projects/${project.slug}`}
+            className="md:col-span-7 relative aspect-[16/10] md:aspect-auto md:min-h-[340px] overflow-hidden block"
+            style={{ background: "var(--bg-surface-2)" }}
+          >
+            {project.cover_image_url ? (
+              <Image
+                src={project.cover_image_url}
+                alt={project.title}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 58vw"
+                className="object-cover transition-transform duration-500 ease-apple group-hover:scale-105"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="font-serif text-6xl opacity-20">{project.title.slice(0, 1)}</span>
+              </div>
+            )}
+          </Link>
+
+          <div className="md:col-span-5 p-8 md:p-10 flex flex-col justify-between">
+            <Link href={`/projects/${project.slug}`} className="block">
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                {project.is_featured && (
+                  <span className="inline-flex items-center gap-1 badge badge-default">
+                    <Sparkles size={10} />
+                    Featured
+                  </span>
+                )}
+                <span className={cn("badge", statusMeta.badgeClass)}>
+                  {statusMeta.label}
+                </span>
+              </div>
+
+              {dateRange && (
+                <p className="text-caption mb-2" style={{ color: "var(--text-tertiary)" }}>
+                  {dateRange}
+                </p>
+              )}
+
+              <h2
+                className="font-serif text-h2 leading-tight mb-3 group-hover:text-[var(--accent)] transition-colors"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {project.title}
+              </h2>
+              <p
+                className="text-body mb-6 line-clamp-3"
+                style={{ color: "var(--text-secondary)", lineHeight: "1.7" }}
+              >
+                {project.tagline || project.description}
+              </p>
+
+              {chips.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {chips.slice(0, 4).map((t) => (
+                    <span key={t} className="tag text-[11px] px-2.5 py-0.5">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </Link>
+
+            <div
+              className="flex items-center justify-between pt-5 border-t"
+              style={{ borderColor: "var(--border)" }}
+            >
+              <Link href={`/projects/${project.slug}`} className="btn-text">
+                Read case study
+                <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+              </Link>
+              <ProjectActionLinks project={project} />
+            </div>
+          </div>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+function ProjectGridCard({ project }: { project: Project }) {
+  const statusMeta = getProjectStatusMeta(project.status);
+  const dateRange = formatDateRange(
+    project.start_date,
+    project.end_date,
+    project.status === "in_progress" && !project.end_date
+  );
+  const chips = Array.from(
+    new Set([...(project.tech_stack || []), ...(project.tags || [])])
+  );
+
+  return (
+    <article
+      className="group rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[var(--accent)]/40 h-full flex flex-col"
+      style={{
+        background: "var(--bg-surface)",
+        borderColor: "var(--border)",
+        boxShadow: "var(--shadow-sm)",
+      }}
+    >
+      <Link href={`/projects/${project.slug}`} className="flex flex-col flex-1">
+        <div
+          className="relative w-full aspect-[16/10] overflow-hidden"
+          style={{ background: "var(--bg-surface-2)" }}
+        >
+          {project.cover_image_url ? (
+            <Image
+              src={project.cover_image_url}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className="object-cover transition-transform duration-500 ease-apple group-hover:scale-105"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="font-serif text-5xl opacity-20">
+                {project.title.slice(0, 1)}
+              </span>
+            </div>
+          )}
+        </div>
+
+          <div className="p-6 md:p-7 flex flex-col flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              {dateRange ? (
+                <p className="text-caption" style={{ color: "var(--text-tertiary)" }}>
+                  {dateRange}
+                </p>
+              ) : (
+                <span />
+              )}
+              <div className="flex items-center gap-1.5">
+                {project.is_featured && (
+                  <span className="badge badge-default text-[10px]">
+                    Featured
+                  </span>
+                )}
+                <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>
+                  {statusMeta.label}
+                </span>
+              </div>
+            </div>
+          <h3
+            className="font-serif text-h3 leading-snug mb-2 group-hover:text-[var(--accent)] transition-colors"
+            style={{ color: "var(--text-primary)" }}
+          >
+            {project.title}
+          </h3>
+          <p
+            className="text-body-sm mb-5 line-clamp-2 flex-1"
+            style={{ color: "var(--text-secondary)", lineHeight: "1.65" }}
+          >
+            {project.tagline || project.description}
+          </p>
+
+          {chips.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mt-auto">
+              {chips.slice(0, 4).map((t) => (
+                <span key={t} className="tag text-[11px] px-2.5 py-0.5">
+                  {t}
+                </span>
+              ))}
+              {chips.length > 4 && (
+                <span className="tag text-[11px] px-2.5 py-0.5">
+                  +{chips.length - 4}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </Link>
+
+      <div
+        className="flex items-center justify-between px-6 md:px-7 py-4 border-t"
+        style={{ borderColor: "var(--border)" }}
+      >
+        <Link href={`/projects/${project.slug}`} className="btn-text text-[13px]">
+          Read case study
+          <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+        <ProjectActionLinks project={project} />
+      </div>
+    </article>
+  );
+}
+
+function ProjectActionLinks({ project }: { project: Project }) {
+  if (!project.repo_url && !project.demo_url) return null;
+  return (
+    <div className="flex items-center gap-1.5">
+      {project.repo_url && (
+        <a
+          href={project.repo_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} on GitHub`}
+          className="flex items-center justify-center w-8 h-8 rounded-md transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]"
+          style={{ color: "var(--text-tertiary)" }}
+        >
+          <Github size={14} />
+        </a>
+      )}
+      {project.demo_url && (
+        <a
+          href={project.demo_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.title} live demo`}
+          className="flex items-center justify-center w-8 h-8 rounded-md transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]"
+          style={{ color: "var(--text-tertiary)" }}
+        >
+          <ExternalLink size={14} />
+        </a>
+      )}
+    </div>
   );
 }

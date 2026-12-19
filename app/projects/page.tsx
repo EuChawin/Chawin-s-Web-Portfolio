@@ -3,7 +3,7 @@ import { getPublishedProjects } from "@/lib/supabase/queries";
 import { ProjectsList } from "./_components/ProjectsList";
 
 export const metadata = {
-  title: "Projects | Chawin Phaikeaw",
+  title: "Projects",
   description: "A collection of things I've built — from robotics systems to web applications.",
 };
 

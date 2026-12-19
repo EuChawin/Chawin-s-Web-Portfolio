@@ -4,46 +4,103 @@ import { ArrowRight } from "lucide-react";
 import { RECOMMENDATIONS } from "@/lib/data/recommendations-data";
 import { RecommenderAvatar } from "@/components/ui/RecommenderAvatar";
 
+function getPullQuote(text: string, maxLen = 240): string {
+  const sentences = text.match(/[^.!?]+[.!?]+/g) ?? [text];
+  let out = "";
+  for (const s of sentences) {
+    if (out.length + s.length > maxLen && out.length > 0) break;
+    out += s;
+  }
+  return out.trim();
+}
+
 export function RecommendationsPreviewSection() {
   const previewRecs = RECOMMENDATIONS.slice(0, 2);
 
   return (
-    <section className="section-padding bg-[var(--bg-surface)] border-t" style={{ borderColor: "var(--border)" }}>
+    <section
+      className="section-padding border-t"
+      style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
+    >
       <div className="container-main">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <p className="section-label mb-3">Testimonials</p>
-              <h2 className="font-serif text-h2 leading-tight" style={{ color: "var(--text-primary)" }}>
+              <h2
+                className="font-serif text-h1 leading-tight"
+                style={{ color: "var(--text-primary)" }}
+              >
                 Words From Mentors.
               </h2>
             </div>
-            <Link href="/recommendations" className="btn-ghost shrink-0">
-              View All Recommendations <ArrowRight size={16} />
+            <Link href="/recommendations" className="btn-text shrink-0">
+              View all recommendations
+              <ArrowRight size={15} />
             </Link>
           </div>
         </Reveal>
 
         <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {previewRecs.map((rec) => (
-            <StaggerItem key={rec.id}>
-              <div className="card p-8 border border-[var(--border)] rounded-2xl bg-[var(--bg)] h-full flex flex-col hover:shadow-md transition-shadow">
-                <div className="relative mb-8 flex-1">
-                  <span className="absolute -top-4 -left-4 text-5xl opacity-10 font-serif" style={{ color: "var(--text-primary)" }}>"</span>
-                  <p className="text-body-sm leading-relaxed relative z-10 italic" style={{ color: "var(--text-primary)" }}>
-                    "{rec.text}"
-                  </p>
-                </div>
-                <div className="flex items-center gap-4 mt-auto">
-                  <RecommenderAvatar name={rec.name} initials={rec.initials} image={rec.image} size="sm" />
-                  <div>
-                    <h4 className="font-medium text-sm" style={{ color: "var(--text-primary)" }}>{rec.name}</h4>
-                    <p className="text-xs" style={{ color: "var(--text-secondary)" }}>{rec.position}, {rec.organization}</p>
+          {previewRecs.map((rec) => {
+            const excerpt = getPullQuote(rec.text);
+            return (
+              <StaggerItem key={rec.id}>
+                <article
+                  className="p-8 border rounded-2xl h-full flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--accent)]/40"
+                  style={{
+                    background: "var(--bg)",
+                    borderColor: "var(--border)",
+                    boxShadow: "var(--shadow-sm)",
+                  }}
+                >
+                  <blockquote
+                    className="font-serif text-[1.35rem] leading-snug mb-8 flex-1"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    &ldquo;{excerpt}&rdquo;
+                  </blockquote>
+
+                  <div
+                    className="flex items-center justify-between gap-4 pt-5 border-t mt-auto"
+                    style={{ borderColor: "var(--border)" }}
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <RecommenderAvatar
+                        name={rec.name}
+                        initials={rec.initials}
+                        image={rec.image}
+                        size="sm"
+                      />
+                      <div className="min-w-0">
+                        <h3
+                          className="font-medium text-sm truncate"
+                          style={{ color: "var(--text-primary)" }}
+                        >
+                          {rec.name}
+                        </h3>
+                        <p
+                          className="text-xs truncate"
+                          style={{ color: "var(--text-secondary)" }}
+                        >
+                          {rec.position}
+                        </p>
+                      </div>
+                    </div>
+
+                    <Link
+                      href="/recommendations"
+                      className="text-xs font-medium shrink-0 inline-flex items-center gap-1 transition-opacity hover:opacity-75"
+                      style={{ color: "var(--accent)" }}
+                    >
+                      Read letter
+                      <ArrowRight size={12} />
+                    </Link>
                   </div>
-                </div>
-              </div>
-            </StaggerItem>
-          ))}
+                </article>
+              </StaggerItem>
+            );
+          })}
         </StaggerChildren>
       </div>
     </section>

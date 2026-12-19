@@ -130,15 +130,6 @@ export function ProfileForm({ profile }: { profile: Profile }) {
                 />
               </div>
               <div>
-                <label htmlFor="countries_count" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">Countries</label>
-                <input
-                  id="countries_count" name="countries_count" type="number" step="1" min="0"
-                  defaultValue={(profile.metadata as Record<string,unknown>)?.['countries_count'] as string || ''}
-                  placeholder="e.g. 2"
-                  className="w-full px-4 py-2.5 rounded-md border text-body-sm bg-[var(--bg)] border-[var(--border)] text-[var(--text-primary)]"
-                />
-              </div>
-              <div>
                 <label htmlFor="certifications_count" className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">Certifications</label>
                 <input
                   id="certifications_count" name="certifications_count" type="number" step="1" min="0"

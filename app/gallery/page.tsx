@@ -4,7 +4,7 @@ import { getPublicGallery, getPublishedGalleryCategories } from "@/lib/supabase/
 import { GalleryList } from "./_components/GalleryList";
 
 export const metadata: Metadata = {
-  title: "Gallery | Chawin Phaikeaw",
+  title: "Gallery",
   description: "Snapshots from the journey — Finland, university life, projects, and places in between.",
 };
 

@@ -1,0 +1,434 @@
+"use client";
+
+import { useRef, useState } from "react";
+import {
+  Linkedin,
+  Github,
+  Instagram,
+  Mail,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  Send,
+} from "lucide-react";
+
+const EMAIL_ADDRESS = "europhaikeaw@gmail.com";
+
+const socialLinks = [
+  {
+    icon: Linkedin,
+    href: "https://www.linkedin.com/in/chawin-phaikeaw-510482319/",
+    label: "LinkedIn",
+    handle: "in/chawin-phaikeaw",
+    ariaLabel: "LinkedIn profile",
+    external: true,
+  },
+  {
+    icon: Github,
+    href: "https://github.com/EuChawin",
+    label: "GitHub",
+    handle: "@EuChawin",
+    ariaLabel: "GitHub profile",
+    external: true,
+  },
+  {
+    icon: Instagram,
+    href: "https://www.instagram.com/eu.chxw_/",
+    label: "Instagram",
+    handle: "@eu.chxw_",
+    ariaLabel: "Instagram profile",
+    external: true,
+  },
+  {
+    icon: Mail,
+    href: `mailto:${EMAIL_ADDRESS}`,
+    label: "Direct Email",
+    handle: EMAIL_ADDRESS,
+    ariaLabel: `Email ${EMAIL_ADDRESS}`,
+    external: false,
+  },
+];
+
+type FieldErrors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
+
+export function ContactContent() {
+  const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [copied, setCopied] = useState(false);
+  const lastSubmittedRef = useRef<number>(0);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL_ADDRESS);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable — ignore silently
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    // Silent honeypot drop for bots
+    if (String(formData.get("_gotcha") || "").trim().length > 0) {
+      setFormState("success");
+      return;
+    }
+
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const subject = String(formData.get("subject") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    const nextErrors: FieldErrors = {};
+    if (!name) nextErrors.name = "Please enter your name.";
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+    if (!subject) nextErrors.subject = "Please add a subject.";
+    if (message.length < 5) nextErrors.message = "Please write a brief message.";
+
+    if (Object.keys(nextErrors).length > 0) {
+      setErrors(nextErrors);
+      return;
+    }
+
+    setErrors({});
+
+    const now = Date.now();
+    if (now - lastSubmittedRef.current < 15_000) {
+      return;
+    }
+
+    setFormState("submitting");
+    const formUrl = "https://formspree.io/f/mpqerpgb";
+
+    try {
+      const response = await fetch(formUrl, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+      if (response.ok) {
+        lastSubmittedRef.current = Date.now();
+        setFormState("success");
+        form.reset();
+      } else {
+        setFormState("error");
+      }
+    } catch {
+      setFormState("error");
+    }
+  };
+
+  const inputClass =
+    "w-full px-4 py-2.5 rounded-lg border text-body outline-none transition-colors duration-150 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] placeholder:text-[var(--text-tertiary)]";
+
+  return (
+    <div className="section-padding">
+      <div className="container-main">
+        <p className="section-label mb-3">Contact</p>
+        <h1
+          className="font-serif text-display leading-none mb-6"
+          style={{ color: "var(--text-primary)" }}
+        >
+          Let&apos;s connect.
+        </h1>
+        <p
+          className="text-body-lg mb-14 max-w-xl"
+          style={{ color: "var(--text-secondary)" }}
+        >
+          Whether you&apos;d like to discuss a project, share an opportunity, exchange ideas, or simply say hello, I&apos;d be happy to hear from you.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-start">
+          {/* Left: Info & Social Cards */}
+          <div className="md:col-span-5">
+            <h2
+              className="font-serif text-h3 mb-3"
+              style={{ color: "var(--text-primary)" }}
+            >
+              Let&apos;s talk.
+            </h2>
+            <p
+              className="text-body mb-7 leading-relaxed"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              The best way to reach me is through email. I&apos;ll do my best to respond as soon as possible.
+            </p>
+
+            <div className="flex flex-col gap-3">
+              {socialLinks.map(({ icon: Icon, href, label, handle, ariaLabel, external }) => (
+                <div
+                  key={label}
+                  className="group flex items-center gap-4 p-4 rounded-xl border transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--accent)]/50"
+                  style={{
+                    background: "var(--bg-surface)",
+                    borderColor: "var(--border)",
+                    boxShadow: "var(--shadow-sm)",
+                  }}
+                >
+                  <a
+                    href={href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    aria-label={ariaLabel}
+                    className="flex items-center gap-4 flex-1 min-w-0"
+                  >
+                    <div
+                      className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors group-hover:text-[var(--accent)] group-hover:bg-[var(--accent-muted)]"
+                      style={{
+                        background: "var(--bg-surface-2)",
+                        color: "var(--text-secondary)",
+                      }}
+                    >
+                      <Icon size={18} />
+                    </div>
+                    <div className="min-w-0">
+                      <p
+                        className="text-body-sm font-medium"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        {label}
+                      </p>
+                      <p
+                        className="text-caption truncate"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        {handle}
+                      </p>
+                    </div>
+                  </a>
+
+                  {!external ? (
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-label="Copy email address"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-xs font-medium shrink-0 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                      style={{
+                        borderColor: "var(--border)",
+                        background: "var(--bg)",
+                        color: copied ? "var(--accent)" : "var(--text-secondary)",
+                      }}
+                    >
+                      {copied ? <Check size={12} /> : <Copy size={12} />}
+                      {copied ? "Copied" : "Copy"}
+                    </button>
+                  ) : (
+                    <ArrowUpRight
+                      size={16}
+                      className="shrink-0 opacity-60 group-hover:opacity-100 group-hover:text-[var(--accent)] transition-all"
+                      style={{ color: "var(--text-tertiary)" }}
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Form */}
+          <div className="md:col-span-7">
+            <div
+              className="rounded-2xl border p-6 md:p-8"
+              style={{
+                background: "var(--bg-surface)",
+                borderColor: "var(--border)",
+                boxShadow: "var(--shadow-md)",
+              }}
+            >
+              {formState === "success" ? (
+                <div className="py-12 text-center flex flex-col items-center">
+                  <div
+                    className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
+                    style={{
+                      background: "var(--accent-muted)",
+                      color: "var(--accent)",
+                    }}
+                  >
+                    <Send size={24} />
+                  </div>
+                  <h3
+                    className="font-serif text-h2 mb-3"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    Message sent!
+                  </h3>
+                  <p
+                    className="text-body-lg mb-8 max-w-xs mx-auto"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    Thanks for reaching out. I&apos;ll get back to you as soon as possible.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setFormState("idle")}
+                    className="btn-ghost"
+                  >
+                    Send another message
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+                  <input
+                    type="text"
+                    name="_gotcha"
+                    className="hidden"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                  />
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="contact-name"
+                        className="text-caption uppercase tracking-wider font-medium"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        Name <span style={{ color: "var(--accent)" }}>*</span>
+                      </label>
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        required
+                        maxLength={100}
+                        placeholder="Your name"
+                        onChange={() => errors.name && setErrors((e) => ({ ...e, name: undefined }))}
+                        className={inputClass}
+                        style={{
+                          background: "var(--bg)",
+                          borderColor: errors.name ? "#EF4444" : "var(--border)",
+                          color: "var(--text-primary)",
+                        }}
+                      />
+                      {errors.name && (
+                        <p className="text-xs text-red-500">{errors.name}</p>
+                      )}
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="contact-email"
+                        className="text-caption uppercase tracking-wider font-medium"
+                        style={{ color: "var(--text-secondary)" }}
+                      >
+                        Email Address <span style={{ color: "var(--accent)" }}>*</span>
+                      </label>
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        required
+                        maxLength={150}
+                        placeholder="you@example.com"
+                        onChange={() => errors.email && setErrors((e) => ({ ...e, email: undefined }))}
+                        className={inputClass}
+                        style={{
+                          background: "var(--bg)",
+                          borderColor: errors.email ? "#EF4444" : "var(--border)",
+                          color: "var(--text-primary)",
+                        }}
+                      />
+                      {errors.email && (
+                        <p className="text-xs text-red-500">{errors.email}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="contact-subject"
+                      className="text-caption uppercase tracking-wider font-medium"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      Subject <span style={{ color: "var(--accent)" }}>*</span>
+                    </label>
+                    <input
+                      id="contact-subject"
+                      name="subject"
+                      type="text"
+                      required
+                      maxLength={200}
+                      placeholder="What's this about?"
+                      onChange={() => errors.subject && setErrors((e) => ({ ...e, subject: undefined }))}
+                      className={inputClass}
+                      style={{
+                        background: "var(--bg)",
+                        borderColor: errors.subject ? "#EF4444" : "var(--border)",
+                        color: "var(--text-primary)",
+                      }}
+                    />
+                    {errors.subject && (
+                      <p className="text-xs text-red-500">{errors.subject}</p>
+                    )}
+                  </div>
+
+                  <div className="flex flex-col gap-1.5 mb-1">
+                    <label
+                      htmlFor="contact-message"
+                      className="text-caption uppercase tracking-wider font-medium"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      Message <span style={{ color: "var(--accent)" }}>*</span>
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      required
+                      maxLength={3000}
+                      rows={6}
+                      placeholder="Tell me about your project, idea, or opportunity..."
+                      onChange={() => errors.message && setErrors((e) => ({ ...e, message: undefined }))}
+                      className={`${inputClass} resize-none`}
+                      style={{
+                        background: "var(--bg)",
+                        borderColor: errors.message ? "#EF4444" : "var(--border)",
+                        color: "var(--text-primary)",
+                      }}
+                    />
+                    {errors.message && (
+                      <p className="text-xs text-red-500">{errors.message}</p>
+                    )}
+                  </div>
+
+                  {formState === "error" && (
+                    <p className="text-body-sm text-red-500">
+                      Something went wrong. Please try again later or email me directly.
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={formState === "submitting"}
+                    className="btn-primary w-full justify-center disabled:opacity-60"
+                  >
+                    {formState === "submitting" ? (
+                      <span>Sending...</span>
+                    ) : (
+                      <>
+                        Send Message <ArrowRight size={15} />
+                      </>
+                    )}
+                  </button>
+
+                  <p
+                    className="text-caption text-center mt-2"
+                    style={{ color: "var(--text-tertiary)" }}
+                  >
+                    Powered by Formspree. No data is stored on this server.
+                  </p>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

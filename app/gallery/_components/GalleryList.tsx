@@ -4,7 +4,8 @@ import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/utils'
-import { X, Loader2 } from 'lucide-react'
+import { X, Loader2, Camera, ArrowRight } from 'lucide-react'
+import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import type { GalleryCategoryDB } from '@/lib/types/database'
 import type { GalleryItem } from '@/lib/types'
@@ -83,6 +84,52 @@ export function GalleryList({
 
   const featuredItems = items.filter(item => item.is_featured)
   const regularItems = items.filter(item => !item.is_featured)
+
+  // Editorial empty state when no gallery items have been published yet
+  if (initialItems.length === 0 && items.length === 0 && !isLoadingMore && categories.length === 0) {
+    return (
+      <div
+        className="rounded-2xl border p-12 md:p-20 text-center flex flex-col items-center"
+        style={{
+          background: 'var(--bg-surface)',
+          borderColor: 'var(--border)',
+          boxShadow: 'var(--shadow-sm)',
+        }}
+      >
+        <div
+          className="w-16 h-16 rounded-2xl border flex items-center justify-center mb-6"
+          style={{
+            background: 'var(--bg)',
+            borderColor: 'var(--border)',
+            color: 'var(--accent)',
+          }}
+        >
+          <Camera size={26} />
+        </div>
+        <h2
+          className="font-serif text-h2 mb-3"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          Moments in curation.
+        </h2>
+        <p
+          className="text-body max-w-md mb-8 leading-relaxed"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          I&apos;m currently organizing visual highlights from Thailand, Finland (Aalto University), competitions, and engineering builds. Until then, explore my activities and stories.
+        </p>
+        <div className="flex flex-wrap items-center justify-center gap-3.5">
+          <Link href="/activities" className="btn-primary">
+            Explore Activities
+            <ArrowRight size={14} />
+          </Link>
+          <Link href="/blog" className="btn-ghost">
+            Read the Blog
+          </Link>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <>

@@ -4,8 +4,10 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://euchawin.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://chawin.dev"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     template: "%s | Chawin Phaikeaw",
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://chawin.dev",
+    url: siteUrl,
     siteName: "Chawin Phaikeaw",
     title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     description:

@@ -17,23 +17,29 @@ export function Reveal({
   direction = "up",
 }: RevealProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px 0px" });
+  const isInView = useInView(ref, {
+    once: true,
+    amount: "some",
+    margin: "0px 0px 80px 0px",
+  });
+
+  const safeDelay = Math.min(delay, 0.2);
 
   return (
     <motion.div
       ref={ref}
       initial={{
         opacity: 0,
-        y: direction === "up" ? 24 : 0,
+        y: direction === "up" ? 12 : 0,
       }}
       animate={
         isInView
           ? { opacity: 1, y: 0 }
-          : { opacity: 0, y: direction === "up" ? 24 : 0 }
+          : { opacity: 0, y: direction === "up" ? 12 : 0 }
       }
       transition={{
-        duration: 0.7,
-        delay,
+        duration: 0.45,
+        delay: safeDelay,
         ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
@@ -49,9 +55,17 @@ interface StaggerProps {
   staggerDelay?: number;
 }
 
-export function StaggerChildren({ children, className, staggerDelay = 0.08 }: StaggerProps) {
+export function StaggerChildren({
+  children,
+  className,
+  staggerDelay = 0.05,
+}: StaggerProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px 0px" });
+  const isInView = useInView(ref, {
+    once: true,
+    amount: "some",
+    margin: "0px 0px 80px 0px",
+  });
 
   return (
     <motion.div
@@ -69,15 +83,21 @@ export function StaggerChildren({ children, className, staggerDelay = 0.08 }: St
   );
 }
 
-export function StaggerItem({ children, className }: { children: ReactNode; className?: string }) {
+export function StaggerItem({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 12 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+          transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] },
         },
       }}
       className={className}

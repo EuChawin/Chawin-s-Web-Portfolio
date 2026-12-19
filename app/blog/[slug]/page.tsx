@@ -5,6 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import type { Metadata } from "next";
 import { getBlogPostBySlug, getPublishedBlogPosts } from "@/lib/supabase/queries";
 import { ViewCounter } from "../_components/ViewCounter";
+import { sanitizeHtml } from "@/lib/security/validation";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -89,7 +90,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <Reveal delay={0.2}>
           <div 
              className="prose-portfolio max-w-none" 
-             dangerouslySetInnerHTML={{ __html: post.content || "" }} 
+             dangerouslySetInnerHTML={{ __html: sanitizeHtml(post.content || "") }} 
           />
         </Reveal>
 

@@ -1,70 +1,77 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { requireAdmin } from '@/lib/auth/admin'
 import { createClient } from '@/lib/supabase/server'
-import { adminGetTimeline } from '@/lib/supabase/admin-queries'
+import { isValidUuid, safeActionError } from '@/lib/security/validation'
 
-async function requireAuth() {
-  const supabase = await createClient()
-  const { data: { user }, error } = await supabase.auth.getUser()
-  if (error || !user) throw new Error('Unauthorized')
-  if (process.env.ADMIN_EMAIL && user.email !== process.env.ADMIN_EMAIL) {
-    throw new Error('Unauthorized: Admin email mismatch')
-  }
-  return user
-}
+const VALID_TYPES = [
+  'education', 'work', 'project', 'life', 'award', 'travel', 'certification',
+] as const
 
 export async function addTimelineItem(formData: FormData) {
-  await requireAuth()
+  await requireAdmin()
   const supabase = await createClient()
 
+  const typeRaw = String(formData.get('type') || 'life')
+  const type = (VALID_TYPES as readonly string[]).includes(typeRaw) ? typeRaw : 'life'
+
   const { error } = await supabase.from('timeline').insert({
-    title:         formData.get('title') as string,
-    organization:  formData.get('organization') as string,
-    type:          formData.get('type') as string,
-    description:   formData.get('description') as string || undefined,
-    location:      formData.get('location') as string || undefined,
-    start_date:    formData.get('start_date') as string,
-    end_date:      formData.get('end_date') as string || undefined,
-    is_current:    formData.get('is_current') === 'on',
-    is_published:  formData.get('is_published') === 'on',
+    title: String(formData.get('title') || '').trim().slice(0, 200),
+    organization: String(formData.get('organization') || '').trim().slice(0, 200) || null,
+    type: type as (typeof VALID_TYPES)[number],
+    description: String(formData.get('description') || '').trim().slice(0, 5000) || undefined,
+    location: String(formData.get('location') || '').trim().slice(0, 120) || undefined,
+    start_date: String(formData.get('start_date') || '').trim(),
+    end_date: String(formData.get('end_date') || '').trim() || undefined,
+    is_current: formData.get('is_current') === 'on',
+    is_published: formData.get('is_published') === 'on',
   })
 
-  if (error) return { error: error.message }
+  if (error) return { error: safeActionError('addTimelineItem', error) }
   revalidatePath('/admin/timeline')
   revalidatePath('/')
   return { success: true }
 }
 
 export async function updateTimelineItem(id: string, formData: FormData) {
-  await requireAuth()
+  await requireAdmin()
+  if (!isValidUuid(id)) return { error: 'Invalid timeline item ID.' }
+
   const supabase = await createClient()
 
-  const { error } = await supabase.from('timeline').update({
-    title:         formData.get('title') as string,
-    organization:  formData.get('organization') as string,
-    type:          formData.get('type') as string,
-    description:   formData.get('description') as string || null,
-    location:      formData.get('location') as string || null,
-    start_date:    formData.get('start_date') as string,
-    end_date:      formData.get('end_date') as string || null,
-    is_current:    formData.get('is_current') === 'on',
-    is_published:  formData.get('is_published') === 'on',
-  }).eq('id', id)
+  const typeRaw = String(formData.get('type') || 'life')
+  const type = (VALID_TYPES as readonly string[]).includes(typeRaw) ? typeRaw : 'life'
 
-  if (error) return { error: error.message }
+  const { error } = await supabase
+    .from('timeline')
+    .update({
+      title: String(formData.get('title') || '').trim().slice(0, 200),
+      organization: String(formData.get('organization') || '').trim().slice(0, 200) || null,
+      type: type as (typeof VALID_TYPES)[number],
+      description: String(formData.get('description') || '').trim().slice(0, 5000) || null,
+      location: String(formData.get('location') || '').trim().slice(0, 120) || null,
+      start_date: String(formData.get('start_date') || '').trim(),
+      end_date: String(formData.get('end_date') || '').trim() || null,
+      is_current: formData.get('is_current') === 'on',
+      is_published: formData.get('is_published') === 'on',
+    })
+    .eq('id', id)
+
+  if (error) return { error: safeActionError('updateTimelineItem', error) }
   revalidatePath('/admin/timeline')
   revalidatePath('/')
   return { success: true }
 }
 
 export async function deleteTimelineItem(id: string) {
-  await requireAuth()
-  const supabase = await createClient()
+  await requireAdmin()
+  if (!isValidUuid(id)) return { error: 'Invalid timeline item ID.' }
 
+  const supabase = await createClient()
   const { error } = await supabase.from('timeline').delete().eq('id', id)
-  if (error) return { error: error.message }
-  
+  if (error) return { error: safeActionError('deleteTimelineItem', error) }
+
   revalidatePath('/admin/timeline')
   revalidatePath('/')
   return { success: true }

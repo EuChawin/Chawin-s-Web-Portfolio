@@ -1,10 +1,10 @@
 // ============================================================
 // middleware.ts — Next.js Middleware
-// Protects all /admin/** routes with Supabase session check.
-// Uses email/password auth — no OAuth.
+// Protects all /admin/** routes with strict Supabase session + admin claim check.
 // ============================================================
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import { isAuthorizedAdmin } from '@/lib/auth/admin'
 
 export async function middleware(request: NextRequest) {
   // Pass pathname as a header so server layouts can read it
@@ -25,7 +25,7 @@ export async function middleware(request: NextRequest) {
           cookiesToSet.forEach(({ name, value }) =>
             request.cookies.set(name, value)
           )
-          supabaseResponse = NextResponse.next({ request })
+          supabaseResponse = NextResponse.next({ request: { headers: requestHeaders } })
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
           )
@@ -44,21 +44,14 @@ export async function middleware(request: NextRequest) {
   // ── Protect /admin/** (except the login page itself) ────────
   if (pathname.startsWith('/admin') && pathname !== '/admin/login') {
     if (!user) {
-      // Not logged in → send to login
       return NextResponse.redirect(new URL('/admin/login', request.url))
     }
 
-    // Optional: restrict to a single admin email
-    if (process.env.ADMIN_EMAIL && user.email !== process.env.ADMIN_EMAIL) {
-      // Wrong account — sign out server-side and reject
-      await supabase.auth.signOut()
+    if (!isAuthorizedAdmin(user)) {
+      await supabase.auth.signOut({ scope: 'global' })
       return NextResponse.redirect(new URL('/admin/login?error=unauthorized', request.url))
     }
   }
-
-  // NOTE: We intentionally do NOT auto-redirect logged-in users away from /admin/login.
-  // If you are already logged in, just navigate directly to /admin.
-  // This prevents redirect loops during development and session edge cases.
 
   return supabaseResponse
 }

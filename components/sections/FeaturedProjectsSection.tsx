@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, Github, ExternalLink } from "lucide-react";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
+import { formatDateRange, getProjectStatusMeta } from "@/lib/utils/format";
 import type { Project } from "@/lib/types/database";
 
 export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
@@ -32,16 +33,16 @@ export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
         </div>
 
         {/* Project cards */}
-        <StaggerChildren className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <StaggerChildren className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {projects.map((project) => (
             <StaggerItem key={project.id}>
               <ProjectCard project={project} />
             </StaggerItem>
           ))}
           {projects.length === 0 && (
-             <div className="col-span-full py-12 text-center text-[var(--text-tertiary)] italic border border-dashed border-[var(--border)] rounded-xl">
-               No featured projects found.
-             </div>
+            <div className="col-span-full py-12 text-center text-[var(--text-tertiary)] italic border border-dashed border-[var(--border)] rounded-xl">
+              No featured projects found.
+            </div>
           )}
         </StaggerChildren>
 
@@ -60,99 +61,119 @@ export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
 }
 
 function ProjectCard({ project }: { project: Project }) {
+  const statusMeta = getProjectStatusMeta(project.status);
+  const dateRange = formatDateRange(
+    project.start_date,
+    project.end_date,
+    project.status === "in_progress" && !project.end_date
+  );
+  const chips = Array.from(
+    new Set([...(project.tech_stack || []), ...(project.tags || [])])
+  );
+
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group block rounded-xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 h-full flex flex-col"
+    <article
+      className="group rounded-2xl border overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[var(--accent)]/40 h-full flex flex-col"
       style={{
         background: "var(--bg-surface)",
         borderColor: "var(--border)",
         boxShadow: "var(--shadow-sm)",
       }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-md)";
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.boxShadow = "var(--shadow-sm)";
-      }}
     >
-      {/* Image placeholder */}
-      <div
-        className="relative w-full h-44 overflow-hidden"
-        style={{ background: "var(--bg-surface-2)" }}
-      >
-        {project.cover_image_url ? (
-            <Image 
-              src={project.cover_image_url} 
-              alt={project.title} 
-              fill 
-              className="object-cover transition-transform duration-500 group-hover:scale-105" 
-            />
-        ) : (
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="text-4xl opacity-20">⬡</span>
-            </div>
-        )}
-        
-        {/* Status badge */}
-        <div className="absolute top-3 right-3">
-          <span
-            className={cn(
-              "badge text-[10px]",
-              project.status === "completed" ? "badge-success" : "badge-warning"
-            )}
+      <Link href={`/projects/${project.slug}`} className="flex flex-col flex-1">
+          {/* Clean, unobstructed image frame */}
+          <div
+            className="relative w-full aspect-[16/10] overflow-hidden"
+            style={{ background: "var(--bg-surface-2)" }}
           >
-            {project.status === "completed" ? "Completed" : "In Progress"}
-          </span>
-        </div>
-      </div>
+            {project.cover_image_url ? (
+              <Image
+                src={project.cover_image_url}
+                alt={project.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-500 ease-apple group-hover:scale-105"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="font-serif text-4xl opacity-20">
+                  {project.title.slice(0, 1)}
+                </span>
+              </div>
+            )}
+          </div>
 
-      {/* Content */}
-      <div className="p-5 flex flex-col flex-1">
-        <h3
-          className="font-medium text-body-lg mb-2 transition-colors duration-150 group-hover:text-[var(--accent)]"
-          style={{ color: "var(--text-primary)" }}
-        >
-          {project.title}
-        </h3>
-        <p
-          className="text-body-sm mb-4 line-clamp-2"
-          style={{ color: "var(--text-secondary)", lineHeight: "1.6" }}
-        >
-          {project.tagline || project.description}
-        </p>
+          {/* Content */}
+          <div className="p-6 flex flex-col flex-1">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              {dateRange ? (
+                <p className="text-caption" style={{ color: "var(--text-tertiary)" }}>
+                  {dateRange}
+                </p>
+              ) : (
+                <span />
+              )}
+              <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>
+                {statusMeta.label}
+              </span>
+            </div>
+          <h3
+            className="font-serif text-[1.45rem] leading-snug mb-2 transition-colors duration-150 group-hover:text-[var(--accent)]"
+            style={{ color: "var(--text-primary)" }}
+          >
+            {project.title}
+          </h3>
+          <p
+            className="text-body-sm mb-4 line-clamp-2 flex-1"
+            style={{ color: "var(--text-secondary)", lineHeight: "1.65" }}
+          >
+            {project.tagline || project.description}
+          </p>
 
-        {/* Tags */}
-        <div className="flex flex-wrap gap-1.5 mb-4 mt-auto">
-          {project.tags?.slice(0, 3).map((tag) => (
-            <span key={tag} className="tag text-[11px] px-2 py-0.5">
-              {tag}
-            </span>
-          ))}
-          {(project.tags?.length || 0) > 3 && (
-            <span className="tag text-[11px] px-2 py-0.5">
-              +{(project.tags?.length || 0) - 3}
-            </span>
+          {chips.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mt-auto pt-2">
+              {chips.slice(0, 3).map((chip) => (
+                <span key={chip} className="tag text-[11px] px-2.5 py-0.5">
+                  {chip}
+                </span>
+              ))}
+              {chips.length > 3 && (
+                <span className="tag text-[11px] px-2.5 py-0.5">
+                  +{chips.length - 3}
+                </span>
+              )}
+            </div>
           )}
         </div>
+      </Link>
 
-        {/* Links row */}
-        <div className="flex items-center justify-between pt-3 border-t mt-auto" style={{ borderColor: "var(--border)" }}>
-          <span className="btn-text text-[13px]">
-            View project <ArrowRight size={12} />
-          </span>
-          <div className="flex items-center gap-2">
+      {/* Footer row (sibling anchors, no nested <a>!) */}
+      <div
+        className="flex items-center justify-between gap-2 px-6 py-4 border-t"
+        style={{ borderColor: "var(--border)" }}
+      >
+        <Link
+          href={`/projects/${project.slug}`}
+          className="btn-text text-[13px] whitespace-nowrap shrink-0 group/link"
+        >
+          Case study
+          <ArrowRight
+            size={13}
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
+          />
+        </Link>
+        {(project.repo_url || project.demo_url) && (
+          <div className="flex items-center gap-1 shrink-0">
             {project.repo_url && (
               <a
                 href={project.repo_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                aria-label="GitHub"
-                className="flex items-center justify-center w-7 h-7 rounded-md transition-colors duration-150 hover:bg-[var(--bg-surface-2)]"
+                aria-label={`${project.title} on GitHub`}
+                className="flex items-center justify-center w-8 h-8 rounded-md transition-colors duration-150 hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]"
                 style={{ color: "var(--text-tertiary)" }}
               >
-                <Github size={13} />
+                <Github size={14} />
               </a>
             )}
             {project.demo_url && (
@@ -160,17 +181,16 @@ function ProjectCard({ project }: { project: Project }) {
                 href={project.demo_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={(e) => e.stopPropagation()}
-                aria-label="Demo"
-                className="flex items-center justify-center w-7 h-7 rounded-md transition-colors duration-150 hover:bg-[var(--bg-surface-2)]"
+                aria-label={`${project.title} live demo`}
+                className="flex items-center justify-center w-8 h-8 rounded-md transition-colors duration-150 hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]"
                 style={{ color: "var(--text-tertiary)" }}
               >
-                <ExternalLink size={13} />
+                <ExternalLink size={14} />
               </a>
             )}
           </div>
-        </div>
+        )}
       </div>
-    </Link>
+    </article>
   );
 }

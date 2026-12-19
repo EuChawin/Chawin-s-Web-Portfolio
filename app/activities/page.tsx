@@ -4,7 +4,7 @@ import { getPublishedActivities } from "@/lib/supabase/queries";
 import { ActivitiesList } from "./_components/ActivitiesList";
 
 export const metadata: Metadata = {
-  title: "Activities | Chawin Phaikeaw",
+  title: "Activities",
   description: "Leadership, competition, international programs, and community — the experiences that shaped who I am beyond the classroom.",
 };
 

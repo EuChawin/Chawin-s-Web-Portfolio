@@ -382,10 +382,13 @@ export type Database = {
         Update: Partial<{ activity_id: string; skill_id: string }>
       }
     }
+    Views: {
+      [_ in never]: never
+    }
     Functions: {
       increment_blog_view_count: {
         Args: { post_slug: string }
-        Returns: void
+        Returns: undefined
       }
       get_published_blog_posts: {
         Args: {
@@ -409,7 +412,12 @@ export type Database = {
         }>
       }
     }
-    Enums: {}
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
   }
 }
 

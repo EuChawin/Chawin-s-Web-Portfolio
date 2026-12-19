@@ -84,7 +84,18 @@ export function CurrentlyManager({ items }: { items: Currently[] }) {
                    <input name="title" required placeholder="What are you doing? (e.g., Reading 'Dune')" className="w-full px-3 py-2 rounded border bg-white dark:bg-black/50" />
                 </div>
                 <div>
-                   <input name="url" placeholder="Optional URL" className="w-full px-3 py-2 rounded border bg-white dark:bg-black/50" />
+                   <select name="category" defaultValue="working_on" className="w-full px-3 py-2 rounded border bg-white dark:bg-black/50">
+                     <option value="working_on">Working On</option>
+                     <option value="building">Building</option>
+                     <option value="learning">Learning</option>
+                     <option value="reading">Reading</option>
+                     <option value="exploring">Exploring</option>
+                     <option value="watching">Watching</option>
+                     <option value="listening">Listening</option>
+                   </select>
+                </div>
+                <div>
+                   <input name="url" type="url" placeholder="Optional URL" className="w-full px-3 py-2 rounded border bg-white dark:bg-black/50" />
                 </div>
                 <div>
                    <input name="emoji" placeholder="Emoji (e.g., 📖)" className="w-full px-3 py-2 rounded border bg-white dark:bg-black/50" />
@@ -114,7 +125,18 @@ export function CurrentlyManager({ items }: { items: Currently[] }) {
                        <input name="title" required defaultValue={item.title} className="w-full px-3 py-2 rounded border bg-[var(--bg)]" />
                     </div>
                     <div>
-                       <input name="url" defaultValue={item.url || ''} placeholder="URL" className="w-full px-3 py-2 rounded border bg-[var(--bg)]" />
+                       <select name="category" defaultValue={item.category || 'working_on'} className="w-full px-3 py-2 rounded border bg-[var(--bg)]">
+                         <option value="working_on">Working On</option>
+                         <option value="building">Building</option>
+                         <option value="learning">Learning</option>
+                         <option value="reading">Reading</option>
+                         <option value="exploring">Exploring</option>
+                         <option value="watching">Watching</option>
+                         <option value="listening">Listening</option>
+                       </select>
+                    </div>
+                    <div>
+                       <input name="url" type="url" defaultValue={item.url || ''} placeholder="URL" className="w-full px-3 py-2 rounded border bg-[var(--bg)]" />
                     </div>
                     <div>
                        <input name="emoji" defaultValue={item.emoji || ''} placeholder="Emoji" className="w-full px-3 py-2 rounded border bg-[var(--bg)]" />

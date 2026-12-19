@@ -1,118 +1,173 @@
 import type { Metadata } from "next";
+import { Code2, Cpu, Wrench, Compass } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "Skills",
-  description: "Technical and professional skills of Chawin Phaikeaw across programming, AI, robotics, and leadership.",
+  description:
+    "Technical and professional skills of Chawin Phaikeaw across programming, AI, robotics, and leadership.",
 };
 
-const HARDCODED_SKILLS = [
+const SKILL_CATEGORIES = [
   {
     name: "Programming",
-    emoji: "💻",
-    description: "Languages and technologies I've used across projects, coursework, and self-learning.",
-    skills: ["Python", "JavaScript", "HTML", "CSS", "SQL"],
+    Icon: Code2,
+    description:
+      "Languages and web foundations used across projects, coursework, and self-learning.",
+    skills: ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "SQL"],
   },
   {
     name: "AI & Engineering",
-    emoji: "🧠",
-    description: "Areas I've explored through projects, competitions, and hands-on experimentation.",
-    skills: ["Machine Learning", "Computer Vision", "Data Analysis", "Arduino", "AI Prototyping", "Prompt Engineering"],
+    Icon: Cpu,
+    description:
+      "Areas explored through projects, competitions, and hands-on prototyping.",
+    skills: [
+      "Machine Learning",
+      "Computer Vision",
+      "Data Analysis",
+      "Arduino",
+      "AI Prototyping",
+      "Prompt Engineering",
+    ],
   },
   {
-    name: "Tools & Technologies",
-    emoji: "🛠️",
-    description: "Technologies I've used to build, deploy, and manage projects.",
+    name: "Tools & Platforms",
+    Icon: Wrench,
+    description:
+      "Modern stack and workflows used to build, ship, and maintain applications.",
     skills: ["Git & GitHub", "Supabase", "Next.js", "Tailwind CSS", "Vercel"],
   },
   {
-    name: "Professional Skills",
-    emoji: "🎯",
-    description: "Skills developed through real experience leading teams and organizing events.",
-    skills: ["Leadership", "Public Speaking", "Teamwork", "Event Organization", "Project Management", "Problem Solving"],
+    name: "Leadership & Collaboration",
+    Icon: Compass,
+    description:
+      "Capabilities shaped through leading teams, speaking on stage, and organizing events.",
+    skills: [
+      "Leadership",
+      "Public Speaking",
+      "Teamwork",
+      "Event Organization",
+      "Project Management",
+      "Problem Solving",
+    ],
   },
 ];
 
 const INTERESTS = [
-  "Artificial Intelligence", "Robotics", "Entrepreneurship", "Investing",
-  "Piano", "Guitar", "Badminton", "Basketball"
+  "Artificial Intelligence",
+  "Robotics",
+  "Entrepreneurship",
+  "Investing",
+  "Piano",
+  "Guitar",
+  "Badminton",
+  "Basketball",
 ];
 
 export default function SkillsPage() {
   return (
     <div className="section-padding">
       <div className="container-main">
-        <Reveal><p className="section-label mb-3">Capabilities</p></Reveal>
+        <Reveal>
+          <p className="section-label mb-3">Capabilities</p>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h1
+            className="font-serif text-display leading-none mb-5"
+            style={{ color: "var(--text-primary)" }}
+          >
+            Skills.
+          </h1>
+        </Reveal>
         <Reveal delay={0.1}>
-          <h1 className="font-serif text-display leading-none mb-6" style={{ color: "var(--text-primary)" }}>Skills.</h1>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <p className="text-body-lg mb-4 max-w-xl" style={{ color: "var(--text-secondary)" }}>
-            Technical and professional skills I've developed through projects, coursework, competitions, leadership roles, and hands-on experience.
+          <p
+            className="text-body-lg mb-3 max-w-xl"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            Technical and professional skills I&apos;ve developed through projects, coursework, competitions, leadership roles, and hands-on experience.
           </p>
         </Reveal>
-        <Reveal delay={0.2}>
-          <p className="text-body-sm mb-16 italic" style={{ color: "var(--text-tertiary)" }}>
-            Skills are best demonstrated through projects, not bar charts.
-          </p>
-        </Reveal>
+        <p
+          className="text-body-sm mb-14 italic"
+          style={{ color: "var(--text-tertiary)" }}
+        >
+          Skills are best demonstrated through projects, not bar charts.
+        </p>
 
-        <div className="flex flex-col gap-12">
-          {HARDCODED_SKILLS.map((category, i) => (
-            <Reveal key={category.name} delay={i * 0.05}>
-              <div>
-                {/* Category header */}
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="text-2xl">{category.emoji}</span>
-                  <h2 className="font-serif text-h3" style={{ color: "var(--text-primary)" }}>{category.name}</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+          {SKILL_CATEGORIES.map(({ name, Icon, description, skills }) => (
+            <section
+              key={name}
+              className="rounded-2xl border p-7 flex flex-col"
+              style={{
+                background: "var(--bg-surface)",
+                borderColor: "var(--border)",
+                boxShadow: "var(--shadow-sm)",
+              }}
+            >
+              <div className="flex items-center gap-3.5 mb-3">
+                <div
+                  className="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0"
+                  style={{
+                    background: "var(--bg)",
+                    borderColor: "var(--border)",
+                    color: "var(--accent)",
+                  }}
+                >
+                  <Icon size={18} />
                 </div>
-                <p className="text-body-sm mb-5 ml-9" style={{ color: "var(--text-tertiary)" }}>{category.description}</p>
-
-                {/* Skill chips */}
-                <div className="ml-9 flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="skill-chip"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-
-                {i < HARDCODED_SKILLS.length - 1 && (
-                  <div className="divider mt-10" />
-                )}
+                <h2
+                  className="font-serif text-h3 leading-tight"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {name}
+                </h2>
               </div>
-            </Reveal>
+
+              <p
+                className="text-body-sm mb-6 leading-relaxed"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {description}
+              </p>
+
+              <div className="flex flex-wrap gap-2 mt-auto">
+                {skills.map((skill) => (
+                  <span key={skill} className="skill-chip">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
 
-        <div className="mt-20">
-          <Reveal delay={0.3}>
-            <h2 className="font-serif text-h2 mb-4" style={{ color: "var(--text-primary)" }}>Interests & Hobbies.</h2>
-            <p className="text-body-sm mb-6 max-w-xl" style={{ color: "var(--text-secondary)" }}>
-              Outside of academics and technology, I enjoy music, sports, investing, and exploring new ideas. These interests help me stay curious, creative, and balanced.
-            </p>
+        <section
+          className="pt-14 border-t"
+          style={{ borderColor: "var(--border)" }}
+        >
+          <p className="section-label mb-3">Beyond Engineering</p>
+          <h2
+            className="font-serif text-h2 mb-3"
+            style={{ color: "var(--text-primary)" }}
+          >
+            Interests & Hobbies.
+          </h2>
+          <p
+            className="text-body-sm mb-7 max-w-xl leading-relaxed"
+            style={{ color: "var(--text-secondary)" }}
+          >
+            Outside of academics and technology, I enjoy music, sports, investing, and exploring new ideas. These interests help me stay curious, creative, and balanced.
+          </p>
 
-            <div className="flex flex-wrap gap-3">
-              {INTERESTS.map((interest) => (
-                <span
-                  key={interest}
-                  className="px-4 py-2 rounded-full text-sm font-medium transition-colors"
-                  style={{
-                    backgroundColor: "var(--bg-surface-2)",
-                    color: "var(--text-primary)",
-                    border: "1px solid var(--border)"
-                  }}
-                >
-                  {interest}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-
+          <div className="flex flex-wrap gap-2.5">
+            {INTERESTS.map((interest) => (
+              <span key={interest} className="skill-chip">
+                {interest}
+              </span>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

@@ -78,16 +78,18 @@ export default async function BlogPage() {
           </Reveal>
         )}
 
-        {/* Category filter (Visual only in server component, full interactivity would require client component, but let's keep it simple for now) */}
-        <Reveal delay={0.25}>
-          <div className="flex flex-wrap gap-2 mb-8">
-            {categories.map((cat) => (
-              <span key={cat} className="px-4 py-1.5 rounded-full text-body-sm font-medium border border-[var(--border)] text-[var(--text-secondary)] cursor-default">
-                {cat}
-              </span>
-            ))}
-          </div>
-        </Reveal>
+        {/* Category filter (only shown when 2+ real categories exist) */}
+        {categories.length > 2 && (
+          <Reveal delay={0.15}>
+            <div className="flex flex-wrap gap-2 mb-8">
+              {categories.map((cat) => (
+                <span key={cat} className="px-4 py-1.5 rounded-full text-body-sm font-medium border border-[var(--border)] text-[var(--text-secondary)] cursor-default">
+                  {cat}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        )}
 
         {/* Post grid */}
         <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 gap-6">

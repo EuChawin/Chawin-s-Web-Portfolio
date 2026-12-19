@@ -1,20 +1,22 @@
 import { MetadataRoute } from 'next';
 import { getPublishedProjects, getPublishedBlogPosts } from '@/lib/supabase/queries';
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://chawin.co';
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://euchawin.vercel.app';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Base static routes
   const routes = [
     '',
+    '/about',
     '/projects',
     '/activities',
     '/blog',
     '/certifications',
     '/achievements',
+    '/skills',
     '/gallery',
     '/resume',
-    '/contact'
+    '/recommendations',
+    '/contact',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date().toISOString(),
@@ -22,8 +24,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === '' ? 1 : 0.8,
   }));
 
-  // Dynamic projects
-  const projects = await getPublishedProjects();
+  const [projects, posts] = await Promise.all([
+    getPublishedProjects(),
+    getPublishedBlogPosts(),
+  ]);
+
   const projectRoutes = projects.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: project.updated_at || project.created_at || new Date().toISOString(),
@@ -31,8 +36,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  // Dynamic blog posts
-  const posts = await getPublishedBlogPosts();
   const postRoutes = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: post.updated_at || post.published_at || new Date().toISOString(),

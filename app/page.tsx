@@ -10,7 +10,7 @@ import { RecommendationsPreviewSection } from "@/components/sections/Recommendat
 import { getProfile, getCurrentlyItems, getPublishedTimeline, getFeaturedProjects } from "@/lib/supabase/queries";
 
 export const metadata: Metadata = {
-  title: "Chawin Phaikeaw Portfolio",
+  title: { absolute: "Chawin Phaikeaw — Computer Engineering Student & Builder" },
   description:
     "Portfolio of Chawin Phaikeaw, a Computer Engineering student who enjoys exploring the intersection of technology, innovation, and entrepreneurship.",
 };
@@ -18,10 +18,12 @@ export const metadata: Metadata = {
 export const revalidate = 3600; // ISR revalidate every hour
 
 export default async function HomePage() {
-  const profile = await getProfile();
-  const currentlyItems = await getCurrentlyItems();
-  const timelineItems = await getPublishedTimeline();
-  const featuredProjects = await getFeaturedProjects();
+  const [profile, currentlyItems, timelineItems, featuredProjects] = await Promise.all([
+    getProfile(),
+    getCurrentlyItems(),
+    getPublishedTimeline(),
+    getFeaturedProjects(),
+  ]);
 
   return (
     <>

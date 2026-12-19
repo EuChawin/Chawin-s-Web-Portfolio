@@ -1,87 +1,105 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { requireAdmin } from '@/lib/auth/admin'
 import { createClient } from '@/lib/supabase/server'
 import { uploadFile } from '@/lib/supabase/storage'
-import { adminGetResumeFiles } from '@/lib/supabase/admin-queries'
+import {
+  isValidUuid,
+  validateUploadFile,
+  sanitizeFilename,
+  safeActionError,
+} from '@/lib/security/validation'
 
-async function requireAuth() {
-  const supabase = await createClient()
-  const { data: { user }, error } = await supabase.auth.getUser()
-  if (error || !user) throw new Error('Unauthorized')
-  if (process.env.ADMIN_EMAIL && user.email !== process.env.ADMIN_EMAIL) {
-    throw new Error('Unauthorized: Admin email mismatch')
-  }
-  return user
-}
+const MAX_RESUME_BYTES = 10 * 1024 * 1024
 
 export async function uploadResumeFile(formData: FormData) {
-  await requireAuth()
+  await requireAdmin()
   const supabase = await createClient()
 
-  const file = formData.get('file') as File
+  const file = formData.get('file') as File | null
   if (!file) return { error: 'No file provided' }
-  if (file.type !== 'application/pdf') return { error: 'Only PDF files are allowed' }
 
-  // Generate a path: YYYY-MM-DD-filename.pdf
+  const check = validateUploadFile(file, ['application/pdf'], MAX_RESUME_BYTES)
+  if (!check.ok) return { error: check.error }
+
   const dateStr = new Date().toISOString().split('T')[0]
-  const fileName = `${dateStr}-${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`
+  const safeName = sanitizeFilename(file.name, 'resume.pdf')
+  const fileName = `${dateStr}-${safeName.toLowerCase().endsWith('.pdf') ? safeName : `${safeName}.pdf`}`
   const path = `versions/${fileName}`
 
-  // Upload to secure bucket
   const result = await uploadFile('resume-files', path, file, 'application/pdf')
-  if ('error' in result) return { error: result.error }
+  if ('error' in result) return { error: safeActionError('uploadResumeFile.upload', result.error) }
 
-  // Record in DB
-  const { data, error } = await supabase.from('resume_files').insert({
-    file_name:  file.name,
-    file_url:   result.url,
-    label:      formData.get('label') as string || file.name,
-    notes:      formData.get('version_notes') as string || null,
-    file_size_bytes: file.size,
-    is_active:  formData.get('is_active') === 'true',
-  }).select().single()
+  const { data, error } = await supabase
+    .from('resume_files')
+    .insert({
+      file_name: safeName,
+      file_url: result.url,
+      label: String(formData.get('label') || safeName).trim().slice(0, 120),
+      notes: String(formData.get('version_notes') || '').trim().slice(0, 1000) || null,
+      file_size_bytes: file.size,
+      is_active: formData.get('is_active') === 'true',
+    })
+    .select()
+    .single()
 
-  if (error) return { error: error.message }
-  
+  if (error) return { error: safeActionError('uploadResumeFile', error) }
+
   revalidatePath('/admin/resume')
-  revalidatePath('/resume') // In case we show a download link
+  revalidatePath('/resume')
   return { data }
 }
 
 export async function setActiveResumeFile(id: string) {
-  await requireAuth()
+  await requireAdmin()
+  if (!isValidUuid(id)) return { error: 'Invalid resume file ID.' }
+
   const supabase = await createClient()
-  
-  // The trigger ensure_single_active_resume will automatically set others to inactive
-  const { error } = await supabase.from('resume_files').update({ is_active: true }).eq('id', id)
-  
-  if (error) return { error: error.message }
+  const { error } = await supabase
+    .from('resume_files')
+    .update({ is_active: true })
+    .eq('id', id)
+
+  if (error) return { error: safeActionError('setActiveResumeFile', error) }
   revalidatePath('/admin/resume')
   revalidatePath('/resume')
   return { success: true }
 }
 
 export async function deleteResumeFile(id: string) {
-  await requireAuth()
+  await requireAdmin()
+  if (!isValidUuid(id)) return { error: 'Invalid resume file ID.' }
+
   const supabase = await createClient()
+  const { data: fileItem } = await supabase
+    .from('resume_files')
+    .select('file_url, is_active')
+    .eq('id', id)
+    .single()
 
-  // 1. Get the file to find its storage path
-  const { data: fileItem } = await supabase.from('resume_files').select('storage_path, is_active').eq('id', id).single()
-  
-  if (fileItem?.is_active) {
-     return { error: 'Cannot delete the active resume. Set another file as active first.' }
+  if (!fileItem) {
+    return { error: 'Resume file not found.' }
   }
 
-  // 2. Try to clean up storage
-  if (fileItem?.storage_path) {
-      await supabase.storage.from('resume-files').remove([fileItem.storage_path])
+  if (fileItem.is_active) {
+    return { error: 'Cannot delete the active resume. Set another file as active first.' }
   }
 
-  // 3. Delete from DB
+  if (fileItem.file_url) {
+    const parts = fileItem.file_url.split('/resume-files/')
+    if (parts.length > 1) {
+      const storagePath = parts[1].split('?')[0]
+      if (storagePath) {
+        await supabase.storage.from('resume-files').remove([storagePath])
+      }
+    }
+  }
+
   const { error } = await supabase.from('resume_files').delete().eq('id', id)
-  if (error) return { error: error.message }
+  if (error) return { error: safeActionError('deleteResumeFile', error) }
 
   revalidatePath('/admin/resume')
+  revalidatePath('/resume')
   return { success: true }
 }

@@ -32,33 +32,46 @@ const panels = [
 
 export function StorytellingSection() {
   return (
-    <section className="section-padding" style={{ borderTop: "1px solid var(--border)" }}>
+    <section className="section-padding">
       <div className="container-main">
         {panels.map((panel, i) => (
           <div
             key={panel.label}
-            className={`grid grid-cols-1 md:grid-cols-12 gap-8 py-16 md:py-24 ${i < panels.length - 1 ? "border-b" : ""
-              }`}
+            className={`grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-10 md:py-14 ${
+              i < panels.length - 1 ? "border-b" : ""
+            }`}
             style={{ borderColor: "var(--border)" }}
           >
             {/* Label column */}
-            <div className="md:col-span-3">
+            <div className="md:col-span-3 flex items-start">
               <Reveal delay={0}>
-                <p className="section-label">{String(i + 1).padStart(2, "0")} — {panel.label}</p>
+                <div className="flex items-center gap-3">
+                  <span
+                    className="font-mono text-caption font-medium"
+                    style={{ color: "var(--accent)" }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className="w-5 h-px"
+                    style={{ background: "var(--border)" }}
+                  />
+                  <span className="section-label">{panel.label}</span>
+                </div>
               </Reveal>
             </div>
 
             {/* Content column */}
             <div className="md:col-span-9 md:col-start-4">
-              <Reveal delay={0.1}>
+              <Reveal delay={0.05}>
                 <h2
-                  className="font-serif text-h1 mb-6 leading-tight"
+                  className="font-serif text-h2 md:text-h1 mb-4 leading-tight"
                   style={{ color: "var(--text-primary)" }}
                 >
                   {panel.headline}
                 </h2>
               </Reveal>
-              <Reveal delay={0.2}>
+              <Reveal delay={0.1}>
                 <p
                   className="text-body-lg max-w-prose"
                   style={{ color: "var(--text-secondary)", lineHeight: "1.75" }}

@@ -1,28 +1,51 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { createClient } from '@/lib/supabase/server';
+import { NextRequest, NextResponse } from 'next/server'
+import { createAdminClient } from '@/lib/supabase/admin'
+import { isValidSlug } from '@/lib/security/validation'
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit'
 
-export async function POST(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-  const slug = searchParams.get('slug');
+export async function POST(request: NextRequest) {
+  const { searchParams } = new URL(request.url)
+  const slug = searchParams.get('slug')
 
-  if (!slug) {
-    return NextResponse.json({ error: 'Missing slug' }, { status: 400 });
+  if (!isValidSlug(slug)) {
+    return NextResponse.json({ error: 'Invalid slug' }, { status: 400 })
   }
 
-  // Use service role key to bypass RLS for incrementing view count since anon user might not have update rights
-  const supabase = await createClient();
-
-  // Supabase RPC is best for atomic increment, but if we don't have an RPC, we can just fetch and update
-  // We didn't define an RPC in schema, so we do it in 2 steps, or use service role if needed.
-  // Actually, anon user might not even have UPDATE permission. 
-  // For atomic increments without RPC, we can just do a simple read then write.
-  // This is technically susceptible to race conditions but fine for a simple view counter.
-  
-  const { data: post } = await supabase.from('blog_posts').select('id, view_count').eq('slug', slug).single();
-  
-  if (post) {
-     await supabase.from('blog_posts').update({ view_count: (post.view_count || 0) + 1 }).eq('id', post.id);
+  const ip = getClientIp(request)
+  const ipLimit = checkRateLimit(`blog-view-ip:${ip}`, {
+    limit: 30,
+    windowMs: 60_000,
+  })
+  if (!ipLimit.allowed) {
+    return NextResponse.json(
+      { error: 'Too many requests' },
+      { status: 429, headers: { 'Retry-After': String(ipLimit.retryAfterSec) } }
+    )
   }
 
-  return NextResponse.json({ success: true });
+  // Deduplicate per IP + post for 10 minutes
+  const dedupe = checkRateLimit(`blog-view:${ip}:${slug}`, {
+    limit: 1,
+    windowMs: 600_000,
+  })
+  if (!dedupe.allowed) {
+    return NextResponse.json({ success: true })
+  }
+
+  try {
+    const supabase = createAdminClient()
+    const rpc = supabase.rpc.bind(supabase) as unknown as (
+      fn: 'increment_blog_view_count',
+      args: { post_slug: string }
+    ) => Promise<{ error: { message: string } | null }>
+    const { error } = await rpc('increment_blog_view_count', { post_slug: slug })
+    if (error) {
+      console.error('[api/blog/view] RPC error:', error)
+      return NextResponse.json({ error: 'Unable to record view' }, { status: 500 })
+    }
+    return NextResponse.json({ success: true })
+  } catch (err) {
+    console.error('[api/blog/view] Unexpected error:', err)
+    return NextResponse.json({ error: 'Unable to record view' }, { status: 500 })
+  }
 }

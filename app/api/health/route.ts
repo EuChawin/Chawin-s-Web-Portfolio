@@ -1,32 +1,38 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
+import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit'
 
-// Basic health check and connection test for Supabase
 export async function GET(request: NextRequest) {
+  const ip = getClientIp(request)
+  const rl = checkRateLimit(`health:${ip}`, { limit: 60, windowMs: 60_000 })
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { status: 'rate_limited', message: 'Too many requests' },
+      { status: 429, headers: { 'Retry-After': String(rl.retryAfterSec) } }
+    )
+  }
+
   try {
     const supabase = await createClient()
-    
-    // Attempt a simple query to verify connection
-    // We use a simple select with limit 0 to avoid fetching data
     const { error } = await supabase.from('profiles').select('id').limit(0)
 
     if (error) {
-      console.error('Supabase connection error:', error)
+      console.error('[api/health] Supabase connection error:', error)
       return NextResponse.json(
-        { status: 'error', message: 'Failed to connect to Supabase', details: error.message },
+        { status: 'error', message: 'Service temporarily unavailable' },
         { status: 500 }
       )
     }
 
     return NextResponse.json({
       status: 'ok',
-      message: 'Successfully connected to Supabase',
-      timestamp: new Date().toISOString()
+      message: 'Healthy',
+      timestamp: new Date().toISOString(),
     })
-  } catch (err: any) {
-    console.error('Unexpected error checking Supabase connection:', err)
+  } catch (err) {
+    console.error('[api/health] Unexpected error:', err)
     return NextResponse.json(
-      { status: 'error', message: 'Unexpected error', details: err?.message || 'Unknown error' },
+      { status: 'error', message: 'Service temporarily unavailable' },
       { status: 500 }
     )
   }

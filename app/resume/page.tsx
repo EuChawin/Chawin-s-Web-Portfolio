@@ -1,86 +1,172 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/ui/Reveal";
-import { Download, FileText } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  Download,
+  ExternalLink,
+  FileText,
+  FolderKanban,
+  LayoutTemplate,
+  Trophy,
+} from "lucide-react";
 import { getActiveResumeFile } from "@/lib/supabase/queries";
 import { formatDateShort } from "@/lib/utils/slug";
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: "Download or view the resume of Chawin Phaikeaw, Computer Engineering student.",
+  description:
+    "Download or view the resume of Chawin Phaikeaw, Computer Engineering student.",
 };
 
 export const revalidate = 3600;
 
+function formatFileSize(bytes: number | null | undefined): string {
+  if (!bytes || bytes <= 0) return "";
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+const quickLinks = [
+  { href: "/projects", label: "Projects", desc: "Technical builds & case studies", Icon: FolderKanban },
+  { href: "/activities", label: "Activities", desc: "Leadership, camps & events", Icon: LayoutTemplate },
+  { href: "/achievements", label: "Achievements", desc: "Awards & recognition", Icon: Trophy },
+  { href: "/certifications", label: "Certifications", desc: "Verified credentials", Icon: Award },
+];
+
 export default async function ResumePage() {
   const activeResume = await getActiveResumeFile();
+  const sizeLabel = formatFileSize(activeResume?.file_size_bytes);
 
   return (
     <div className="section-padding">
-      <div className="container-main max-w-4xl">
-        <Reveal><p className="section-label mb-3">CV</p></Reveal>
-        <Reveal delay={0.1}>
-          <h1 className="font-serif text-display leading-none mb-4" style={{ color: "var(--text-primary)" }}>Resume.</h1>
-        </Reveal>
-        <Reveal delay={0.15}>
-          <p className="text-body-lg mb-3" style={{ color: "var(--text-secondary)" }}>
-            My full curriculum vitae, including education, projects, leadership experiences, and achievements.
-          </p>
-        </Reveal>
-        <Reveal delay={0.2}>
-          <p className="text-body-sm mb-10" style={{ color: "var(--text-tertiary)" }}>
-            {activeResume ? `Last updated: ${formatDateShort(activeResume.created_at)}` : "Last updated: Resume currently being updated."}
-          </p>
-        </Reveal>
+      <div className="w-full max-w-4xl mx-auto px-6 md:px-10">
+        <p className="section-label mb-3">CV</p>
+        <h1
+          className="font-serif text-display leading-none mb-4"
+          style={{ color: "var(--text-primary)" }}
+        >
+          Resume.
+        </h1>
+        <p
+          className="text-body-lg mb-10 max-w-2xl"
+          style={{ color: "var(--text-secondary)" }}
+        >
+          My full curriculum vitae covering education, engineering projects, leadership roles, international programs, and achievements.
+        </p>
 
-        {/* Action buttons */}
-        <Reveal delay={0.25}>
-          <div className="flex flex-wrap gap-4 mb-12">
-            <a
-              href={activeResume ? "/api/resume/download" : "#"}
-              className={`btn-primary ${!activeResume ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}`}
-            >
-              <Download size={15} />
-              Download PDF
-            </a>
-            <a
-              href={activeResume ? "/api/resume/view" : "#"}
-              target={activeResume ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              className={`btn-ghost ${!activeResume ? 'opacity-50 cursor-not-allowed pointer-events-none' : ''}`}
-            >
-              <FileText size={15} />
-              Open in new tab
-            </a>
-          </div>
-        </Reveal>
-
-        {/* PDF embed / placeholder */}
-        <Reveal delay={0.3}>
-          <div
-            className="w-full rounded-xl border overflow-hidden bg-[var(--bg-surface)]"
-            style={{ borderColor: "var(--border)", minHeight: "700px" }}
-          >
-            {activeResume ? (
-              <iframe src="/api/resume/view" className="w-full" style={{ height: "700px" }} title="Resume PDF" />
-            ) : (
+        {/* Clean Document Card (avoids native Chromium PDF plugin z-index occlusion over sticky navbar) */}
+        <section
+          className="rounded-2xl border p-8 md:p-10 mb-12"
+          style={{
+            background: "var(--bg-surface)",
+            borderColor: "var(--border)",
+            boxShadow: "var(--shadow-sm)",
+          }}
+        >
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="flex items-start gap-5">
               <div
-                className="w-full flex flex-col items-center justify-center gap-4"
+                className="w-14 h-16 rounded-xl border flex items-center justify-center shrink-0"
                 style={{
-                  height: "700px",
-                  background: "var(--bg-surface)",
+                  background: "var(--bg)",
+                  borderColor: "var(--border)",
+                  color: "var(--accent)",
                 }}
               >
-                <FileText size={48} style={{ color: "var(--text-tertiary)" }} />
-                <p className="font-medium" style={{ color: "var(--text-secondary)" }}>
-                  Resume PDF will appear here
-                </p>
-                <p className="text-body-sm text-center max-w-xs" style={{ color: "var(--text-tertiary)" }}>
-                  My resume is currently being updated and will be available here soon.
+                <FileText size={26} />
+              </div>
+              <div>
+                <p className="section-label mb-1.5">Curriculum Vitae · PDF</p>
+                <h2
+                  className="font-serif text-h3 leading-snug mb-1"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {activeResume?.file_name || "Chawin Phaikeaw Resume.pdf"}
+                </h2>
+                <p className="text-body-sm" style={{ color: "var(--text-secondary)" }}>
+                  {activeResume
+                    ? `Updated ${formatDateShort(activeResume.created_at)}${sizeLabel ? ` · ${sizeLabel}` : ""}`
+                    : "Resume currently being updated."}
                 </p>
               </div>
-            )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href={activeResume ? "/api/resume/download" : "#"}
+                className={`btn-primary whitespace-nowrap ${
+                  !activeResume ? "opacity-50 cursor-not-allowed pointer-events-none" : ""
+                }`}
+              >
+                <Download size={15} />
+                Download PDF
+              </a>
+              <a
+                href={activeResume ? "/api/resume/view" : "#"}
+                target={activeResume ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className={`btn-ghost whitespace-nowrap ${
+                  !activeResume ? "opacity-50 cursor-not-allowed pointer-events-none" : ""
+                }`}
+              >
+                <ExternalLink size={15} />
+                View PDF
+              </a>
+            </div>
           </div>
-        </Reveal>
+
+          {activeResume && (
+            <p
+              className="text-caption mt-6 pt-5 border-t"
+              style={{ borderColor: "var(--border)", color: "var(--text-tertiary)" }}
+            >
+              Opens cleanly in your browser&apos;s native PDF reader for full-resolution viewing, printing, and text selection.
+            </p>
+          )}
+        </section>
+
+        {/* Explore Supporting Sections */}
+        <div>
+          <p className="section-label mb-5">Explore in Detail</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {quickLinks.map(({ href, label, desc, Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="group rounded-xl border p-5 flex items-center gap-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--accent)]/40 hover:shadow-sm"
+                style={{
+                  background: "var(--bg-surface)",
+                  borderColor: "var(--border)",
+                }}
+              >
+                <div
+                  className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
+                  style={{
+                    background: "var(--bg)",
+                    border: "1px solid var(--border)",
+                    color: "var(--accent)",
+                  }}
+                >
+                  <Icon size={18} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-medium text-body-sm" style={{ color: "var(--text-primary)" }}>
+                    {label}
+                  </p>
+                  <p className="text-caption truncate" style={{ color: "var(--text-secondary)" }}>
+                    {desc}
+                  </p>
+                </div>
+                <ArrowRight
+                  size={15}
+                  className="shrink-0 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:text-[var(--accent)] transition-all"
+                  style={{ color: "var(--text-tertiary)" }}
+                />
+              </Link>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

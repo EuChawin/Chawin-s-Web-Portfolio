@@ -11,56 +11,85 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
   const lastName = profile?.full_name?.split(" ").slice(1).join(" ") || "Phaikeaw";
 
   return (
-    <section className="min-h-[90vh] flex items-center section-padding">
+    <section className="md:min-h-[85vh] flex items-center pt-10 pb-16 md:py-20">
       <div className="container-main w-full">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center">
           {/* Text side */}
-          <div className="order-2 md:order-1">
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="section-label mb-4"
-            >
-              Portfolio
-            </motion.p>
+          <div className="md:col-span-7">
+            {/* Mobile compact inline portrait + heading */}
+            <div className="flex items-center gap-4 mb-5 md:block md:mb-0">
+              <div
+                className="relative w-16 h-16 rounded-2xl overflow-hidden border shrink-0 md:hidden bg-[var(--bg-surface-2)]"
+                style={{ borderColor: "var(--border)" }}
+              >
+                {profile?.avatar_url ? (
+                  <Image
+                    src={profile.avatar_url}
+                    alt={profile.full_name || "Profile Photo"}
+                    fill
+                    className="object-cover"
+                    priority
+                    sizes="64px"
+                  />
+                ) : (
+                  <div
+                    className="absolute inset-0 flex items-center justify-center font-serif text-xl"
+                    style={{ color: "var(--text-tertiary)" }}
+                  >
+                    {firstName[0]}
+                    {lastName[0]}
+                  </div>
+                )}
+              </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              <div>
+                <motion.p
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+                  className="section-label mb-1.5 md:mb-4"
+                >
+                  Portfolio
+                </motion.p>
+
+                <motion.h1
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                  className="font-serif text-[2.75rem] leading-[1.02] sm:text-[3.5rem] md:text-display md:leading-none md:mb-5"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {firstName}
+                  <br />
+                  {lastName}
+                </motion.h1>
+              </div>
+            </div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif text-display leading-none mb-4"
+              transition={{ duration: 0.5, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="text-body-lg font-medium mb-2.5"
               style={{ color: "var(--text-primary)" }}
-            >
-              {firstName}
-              <br />
-              {lastName}
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="text-body-lg mb-2"
-              style={{ color: "var(--text-secondary)" }}
             >
               {profile?.headline || "Computer Engineering Student"}
             </motion.p>
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="text-body-lg mb-10 whitespace-pre-wrap"
-              style={{ color: "var(--text-tertiary)" }}
+              transition={{ duration: 0.5, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+              className="text-body-lg mb-9 max-w-xl whitespace-pre-wrap leading-relaxed"
+              style={{ color: "var(--text-secondary)" }}
             >
               {profile?.bio_short || "Tech Enthusiast · Builder · Global Explorer"}
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-wrap items-center gap-4"
+              transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="flex flex-wrap items-center gap-3.5"
             >
               <Link href="/projects" className="btn-primary">
                 View Projects
@@ -73,23 +102,20 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
             </motion.div>
           </div>
 
-          {/* Photo side */}
+          {/* Desktop editorial portrait frame */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="order-1 md:order-2 flex justify-center md:justify-end"
+            transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="hidden md:flex md:col-span-5 justify-end"
           >
             <div className="relative">
               <div
-                className="absolute inset-0 rounded-full scale-105 opacity-20"
+                className="relative w-72 lg:w-80 aspect-[4/5] rounded-[28px] overflow-hidden border bg-[var(--bg-surface-2)]"
                 style={{
-                  background: `radial-gradient(circle, var(--accent) 0%, transparent 70%)`,
+                  borderColor: "var(--border)",
+                  boxShadow: "var(--shadow-lg)",
                 }}
-              />
-              <div
-                className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-2 bg-[var(--bg-surface-2)]"
-                style={{ borderColor: "var(--border)" }}
               >
                 {profile?.avatar_url ? (
                   <Image
@@ -98,17 +124,27 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                     fill
                     className="object-cover"
                     priority
-                    sizes="(max-width: 768px) 256px, 320px"
+                    sizes="(max-width: 1024px) 288px, 320px"
                   />
                 ) : (
                   <div
-                    className="absolute inset-0 flex items-center justify-center font-serif text-6xl"
+                    className="absolute inset-0 flex items-center justify-center font-serif text-7xl"
                     style={{ color: "var(--text-tertiary)" }}
                   >
-                    {firstName[0]}{lastName[0]}
+                    {firstName[0]}
+                    {lastName[0]}
                   </div>
                 )}
               </div>
+              {profile?.location && (
+                <div
+                  className="mt-4 flex items-center justify-end gap-2 text-caption"
+                  style={{ color: "var(--text-tertiary)" }}
+                >
+                  <span className="live-dot" />
+                  <span>{profile.location}</span>
+                </div>
+              )}
             </div>
           </motion.div>
         </div>
@@ -116,8 +152,8 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-          className="flex justify-center mt-20"
+          transition={{ delay: 0.7, duration: 0.5 }}
+          className="hidden md:flex justify-center mt-16"
         >
           <div className="flex flex-col items-center gap-2">
             <p className="section-label">Scroll to explore</p>
