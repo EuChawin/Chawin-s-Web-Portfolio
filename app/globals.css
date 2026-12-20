@@ -329,4 +329,5 @@
 .prose-portfolio img {
   border-radius: 12px;
   margin: 2rem 0;
+  border: 1px solid var(--border);
 }
