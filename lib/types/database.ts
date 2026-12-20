@@ -16,6 +16,18 @@ export interface ProjectSection {
   visible: boolean
 }
 
+export interface ProjectMetric {
+  label: string
+  value: string
+  note?: string
+}
+
+export interface ProjectFigure {
+  url: string
+  caption: string
+  alt: string
+}
+
 export type Json =
   | string
   | number

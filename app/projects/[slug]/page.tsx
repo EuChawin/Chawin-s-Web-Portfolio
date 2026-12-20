@@ -1,11 +1,11 @@
-import { ArrowLeft, Github, ExternalLink, Calendar } from "lucide-react";
+import { ArrowLeft, Github, ExternalLink, Calendar, FileText } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/supabase/queries";
 import { formatDateRange, getProjectStatusMeta } from "@/lib/utils/format";
 import { cn } from "@/lib/utils";
-import type { ProjectSection } from "@/lib/types/database";
+import type { ProjectSection, ProjectMetric, ProjectFigure } from "@/lib/types/database";
 
 export async function generateMetadata({
   params,
@@ -60,8 +60,14 @@ export default async function ProjectDetailPage({
     new Set([...(project.tech_stack || []), ...(project.tags || [])])
   );
 
-  const sections: ProjectSection[] =
-    (project.metadata as { sections?: ProjectSection[] } | null)?.sections || [];
+  const meta = project.metadata as {
+    sections?: ProjectSection[];
+    metrics?: ProjectMetric[];
+    figures?: ProjectFigure[];
+  } | null;
+  const sections: ProjectSection[] = meta?.sections || [];
+  const metrics: ProjectMetric[] = meta?.metrics || [];
+  const figures: ProjectFigure[] = meta?.figures || [];
   const visibleSections = sections
     .filter((s) => s.visible && s.content?.trim().length > 0)
     .sort((a, b) => a.order - b.order);
@@ -125,7 +131,10 @@ export default async function ProjectDetailPage({
 
         {/* Hero Cover */}
         <div
-          className="relative w-full aspect-[16/9] max-h-[500px] rounded-2xl overflow-hidden mb-14 shadow-md flex items-center justify-center"
+          className={cn(
+            "relative w-full aspect-[16/9] max-h-[500px] rounded-2xl overflow-hidden shadow-md flex items-center justify-center",
+            metrics.length > 0 ? "mb-8" : "mb-14"
+          )}
           style={{
             background: "var(--bg-surface-2)",
             border: "1px solid var(--border)",
@@ -146,6 +155,44 @@ export default async function ProjectDetailPage({
             </span>
           )}
         </div>
+
+        {/* Optional Key Metrics Strip */}
+        {metrics.length > 0 && (
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            {metrics.map((m, idx) => (
+              <div
+                key={`${m.label}-${idx}`}
+                className="rounded-2xl border p-5 flex flex-col justify-between"
+                style={{
+                  background: "var(--bg-surface)",
+                  borderColor: "var(--border)",
+                  boxShadow: "var(--shadow-sm)",
+                }}
+              >
+                <p
+                  className="text-caption uppercase tracking-wider font-medium mb-2"
+                  style={{ color: "var(--accent)" }}
+                >
+                  {m.label}
+                </p>
+                <p
+                  className="font-serif text-2xl md:text-[1.75rem] leading-tight tabular-nums"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  {m.value}
+                </p>
+                {m.note && (
+                  <p
+                    className="text-caption mt-2 leading-snug"
+                    style={{ color: "var(--text-tertiary)" }}
+                  >
+                    {m.note}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
 
         {/* Body + Sticky Sidebar (no opacity-0 gating on reading prose!) */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
@@ -205,6 +252,62 @@ export default async function ProjectDetailPage({
                 </div>
               </section>
             ))}
+
+            {figures.length > 0 && (
+              <section
+                className={cn(
+                  "pb-10",
+                  visibleSections.length > 0 ? "pt-10 border-t" : ""
+                )}
+                style={{ borderColor: "var(--border)" }}
+              >
+                <p
+                  className="font-mono text-caption font-medium mb-2.5"
+                  style={{ color: "var(--accent)" }}
+                >
+                  {String(visibleSections.length + 1).padStart(2, "0")}
+                </p>
+                <h2
+                  className="font-serif text-h2 mb-6"
+                  style={{ color: "var(--text-primary)" }}
+                >
+                  Analysis & Visual Evidence
+                </h2>
+                <div className="space-y-8">
+                  {figures.map((fig, idx) => (
+                    <figure
+                      key={`${fig.url}-${idx}`}
+                      className="rounded-2xl border overflow-hidden"
+                      style={{
+                        background: "var(--bg-surface)",
+                        borderColor: "var(--border)",
+                        boxShadow: "var(--shadow-sm)",
+                      }}
+                    >
+                      <div className="bg-white p-3 sm:p-4">
+                        <Image
+                          src={fig.url}
+                          alt={fig.alt}
+                          width={1400}
+                          height={800}
+                          className="w-full h-auto rounded-lg"
+                          sizes="(max-width: 768px) 100vw, 66vw"
+                        />
+                      </div>
+                      <figcaption
+                        className="px-5 py-4 text-body-sm leading-relaxed border-t"
+                        style={{
+                          color: "var(--text-secondary)",
+                          borderColor: "var(--border)",
+                        }}
+                      >
+                        {fig.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
 
           {/* Sticky Sidebar */}
@@ -267,7 +370,7 @@ export default async function ProjectDetailPage({
                 )}
               </div>
 
-              {(project.repo_url || project.demo_url) && (
+              {(project.repo_url || project.demo_url || project.case_study_url) && (
                 <>
                   <div className="divider mb-6" />
                   <div className="flex flex-col gap-3">
@@ -279,6 +382,16 @@ export default async function ProjectDetailPage({
                         className="btn-ghost w-full justify-center whitespace-nowrap"
                       >
                         <Github size={14} /> GitHub Repo
+                      </a>
+                    )}
+                    {project.case_study_url && (
+                      <a
+                        href={project.case_study_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-ghost w-full justify-center whitespace-nowrap"
+                      >
+                        <FileText size={14} /> Presentation Deck
                       </a>
                     )}
                     {project.demo_url && (

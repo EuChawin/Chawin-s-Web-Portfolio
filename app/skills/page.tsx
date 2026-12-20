@@ -23,8 +23,10 @@ const SKILL_CATEGORIES = [
       "Areas explored through projects, competitions, and hands-on prototyping.",
     skills: [
       "Machine Learning",
-      "Computer Vision",
+      "Feature Engineering",
       "Data Analysis",
+      "Business Analytics",
+      "Computer Vision",
       "Arduino",
       "AI Prototyping",
       "Prompt Engineering",
@@ -35,7 +37,15 @@ const SKILL_CATEGORIES = [
     Icon: Wrench,
     description:
       "Modern stack and workflows used to build, ship, and maintain applications.",
-    skills: ["Git & GitHub", "Supabase", "Next.js", "Tailwind CSS", "Vercel"],
+    skills: [
+      "Git & GitHub",
+      "XGBoost & LightGBM",
+      "Scikit-learn & Pandas",
+      "Supabase",
+      "Next.js",
+      "Tailwind CSS",
+      "Vercel",
+    ],
   },
   {
     name: "Leadership & Collaboration",
