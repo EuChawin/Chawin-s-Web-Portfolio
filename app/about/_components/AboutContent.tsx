@@ -3,6 +3,7 @@
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
 import {
   ArrowRight,
+  ArrowUpRight,
   Cpu,
   Brain,
   Rocket,
@@ -13,6 +14,7 @@ import {
   Target,
 } from "lucide-react";
 import Link from "next/link";
+import { ORIGOFORM_URL } from "@/lib/studio/data";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
 
@@ -235,9 +237,15 @@ export function AboutContent() {
             <Link href="/projects" className="btn-primary">
               {t.ctaProjects} <ArrowRight size={14} />
             </Link>
-            <Link href="/studio" className="btn-ghost">
-              {lang === "th" ? "เยี่ยมชม Studio Chawin" : "Visit Studio Chawin"}
-            </Link>
+            <a
+              href={ORIGOFORM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost"
+            >
+              {lang === "th" ? "เยี่ยมชม Origoform" : "Visit Origoform"}
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
             <Link href="/contact" className="btn-text px-2 py-2">
               {t.ctaContact}
             </Link>

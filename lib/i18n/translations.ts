@@ -27,14 +27,14 @@ export const TRANSLATIONS = {
     },
     footer: {
       subtitle:
-        "Computer Engineering student at KMITL · Founder of Studio Chawin · Bangkok & Worldwide.",
+        "Computer Engineering student at KMITL · Founder of Origoform · Bangkok & Worldwide.",
       groups: {
-        studio: "Studio Chawin",
+        studio: "Origoform",
         portfolio: "Portfolio",
         background: "Background",
       },
       links: {
-        studio: "Studio",
+        studio: "Origoform",
         demos: "Demos",
         services: "Services",
         start: "Start a Project",
@@ -50,8 +50,8 @@ export const TRANSLATIONS = {
         certifications: "Certifications",
         resume: "Resume",
       },
-      copyright: "© {year} Chawin Phaikeaw · Studio Chawin.",
-      tagline: "Clean websites · No agency bloat",
+      copyright: "© {year} Chawin Phaikeaw · Founder of Origoform.",
+      tagline: "First-principles engineering · Bangkok & Worldwide",
     },
     common: {
       backToBlog: "Back to Blog",
@@ -72,7 +72,7 @@ export const TRANSLATIONS = {
       hero: {
         label: "Portfolio",
         headlineFallback: "Computer Engineering Student",
-        bioFallback: "Computer Engineering student at KMITL building ML systems, software products, and design-led websites through Studio Chawin.",
+        bioFallback: "Computer Engineering student at KMITL building ML systems, software products, and founder of Origoform.",
         viewProjects: "View Projects",
         resume: "Resume",
         availablePrefix: "Available for select website projects via",
@@ -87,10 +87,10 @@ export const TRANSLATIONS = {
         projects: "Projects",
       },
       studioBand: {
-        heading: "Available for select freelance & studio projects.",
+        heading: "Founder of Origoform.",
         bodyPrefix: "Clean landing pages, personal portfolios, and small business websites via ",
-        bodySuffix: "—modern, mobile-ready, and priced simply.",
-        visitStudio: "Visit Studio Chawin",
+        bodySuffix: " — built from first principles with transparent starter pricing.",
+        visitStudio: "Visit Origoform",
         servicesPricing: "Services & Pricing",
         startProject: "Start a Project",
       },
@@ -421,9 +421,9 @@ export const TRANSLATIONS = {
       title: "Let's connect.",
       subtitle:
         "Whether you'd like to discuss a project, share an opportunity, exchange ideas, or simply say hello, I'd be happy to hear from you.",
-      bannerLabel: "Studio Chawin",
+      bannerLabel: "Origoform",
       bannerBody:
-        "Looking to hire Studio Chawin for a website, portfolio, or landing page?",
+        "Looking to work with Origoform on a website, portfolio, or landing page?",
       bannerCta: "Start a Project",
       leftTitle: "Let's talk.",
       leftBody:
@@ -461,7 +461,7 @@ export const TRANSLATIONS = {
         "My interest in technology started with a simple curiosity about how things work. Over time, that curiosity led me to programming, artificial intelligence, engineering projects, and opportunities to work with people from different backgrounds. Whether I'm building a prototype, learning a new concept, or leading a team project, I see every experience as a chance to grow and understand the world a little better.",
         "Throughout my journey, I've had the opportunity to participate in academic programs, competitions, leadership roles, and international experiences. Each one has helped shape not only my technical interests but also the way I approach problem-solving, collaboration, and lifelong learning.",
         "Today, I'm particularly interested in artificial intelligence, robotics, software development, and the ways technology can be applied to solve real-world problems. At the same time, I'm equally fascinated by innovation, business, and how great ideas are transformed into meaningful products and experiences.",
-        "I'm building Studio Chawin alongside my Computer Engineering degree at KMITL — taking on select websites, portfolios, and custom technical prototypes while continuing to explore AI, machine learning, and product engineering.",
+        "I'm building Origoform alongside my Computer Engineering degree at KMITL — taking on select websites, portfolios, and custom technical prototypes while continuing to explore AI, machine learning, and product engineering.",
       ],
       quickFactsLabel: "Quick facts",
       quickFacts: [
@@ -734,14 +734,14 @@ export const TRANSLATIONS = {
     },
     footer: {
       subtitle:
-        "นักศึกษาวิศวกรรมคอมพิวเตอร์ KMITL · ผู้ก่อตั้ง Studio Chawin · กรุงเทพฯ และรับงานออนไลน์ทั่วโลก",
+        "นักศึกษาวิศวกรรมคอมพิวเตอร์ KMITL · ผู้ก่อตั้ง Origoform · กรุงเทพฯ และรับงานออนไลน์ทั่วโลก",
       groups: {
-        studio: "Studio Chawin",
+        studio: "Origoform",
         portfolio: "พอร์ตโฟลิโอ",
         background: "ประวัติและผลงาน",
       },
       links: {
-        studio: "สตูดิโอ",
+        studio: "Origoform",
         demos: "ตัวอย่างเว็บ",
         services: "บริการและราคา",
         start: "เริ่มโปรเจกต์",
@@ -757,8 +757,8 @@ export const TRANSLATIONS = {
         certifications: "ใบรับรอง",
         resume: "เรซูเม่",
       },
-      copyright: "© {year} ชวิน ไพรเขียว · Studio Chawin",
-      tagline: "เว็บสะอาดตา โหลดไว · คุยตรง ไม่ผ่านเอเจนซี่",
+      copyright: "© {year} ชวิน ไพรเขียว · ผู้ก่อตั้ง Origoform",
+      tagline: "สร้างจากพื้นฐานที่ถูกต้อง · กรุงเทพฯ และทั่วโลก",
     },
     common: {
       backToBlog: "กลับไปหน้าบทความ",
@@ -795,11 +795,11 @@ export const TRANSLATIONS = {
         projects: "โปรเจกต์",
       },
       studioBand: {
-        heading: "เปิดรับทำเว็บไซต์จำนวนจำกัด",
+        heading: "ผู้ก่อตั้ง Origoform",
         bodyPrefix:
           "รับทำ Landing Page, พอร์ตโฟลิโอส่วนตัว และเว็บไซต์ธุรกิจขนาดเล็กผ่าน ",
-        bodySuffix: " — ดีไซน์สวย รองรับมือถือ และราคาเริ่มต้นจับต้องได้",
-        visitStudio: "ไปที่ Studio Chawin",
+        bodySuffix: " — สร้างจากพื้นฐานที่ถูกต้อง รองรับมือถือ และราคาชัดเจน",
+        visitStudio: "ไปที่ Origoform",
         servicesPricing: "ดูบริการและราคา",
         startProject: "เริ่มโปรเจกต์",
       },
@@ -1133,9 +1133,9 @@ export const TRANSLATIONS = {
       title: "ทักมาคุยกันได้ครับ",
       subtitle:
         "ไม่ว่าจะอยากคุยเรื่องโปรเจกต์ ชวนร่วมงาน แลกเปลี่ยนไอเดีย หรือแค่ทักทาย ยินดีคุยเสมอครับ",
-      bannerLabel: "Studio Chawin",
+      bannerLabel: "Origoform",
       bannerBody:
-        "สนใจจ้าง Studio Chawin ทำเว็บไซต์ พอร์ตโฟลิโอ หรือ Landing Page อยู่ใช่ไหมครับ?",
+        "สนใจร่วมงานกับ Origoform ทำเว็บไซต์ พอร์ตโฟลิโอ หรือ Landing Page อยู่ใช่ไหมครับ?",
       bannerCta: "เริ่มโปรเจกต์",
       leftTitle: "ทักมาได้เลยครับ",
       leftBody:
@@ -1175,7 +1175,7 @@ export const TRANSLATIONS = {
         "ความสนใจด้านเทคโนโลยีของผมเริ่มจากเรื่องง่าย ๆ แค่อยากรู้ว่าสิ่งรอบตัวทำงานยังไง จากจุดนั้นก็ค่อย ๆ พาผมมาสู่การเขียนโปรแกรม AI งานโปรเจกต์วิศวกรรม และได้ร่วมงานกับคนที่มาจากหลากหลายสาย ไม่ว่าจะเป็นการลองทำต้นแบบ ศึกษาเรื่องใหม่ ๆ หรือเป็นคนช่วยประสานงานในทีม ทุกครั้งผมมองว่าเป็นโอกาสให้ได้เรียนรู้และเข้าใจโลกมากขึ้นอีกนิด",
         "ที่ผ่านมา ผมมีโอกาสได้ลองทำหลายอย่าง ทั้งโครงการวิชาการ การแข่งขัน กิจกรรมที่ได้รับบทบาทผู้นำ และโครงการแลกเปลี่ยนในต่างประเทศ ประสบการณ์เหล่านี้ไม่ได้แค่ช่วยฝึกทักษะด้านเทคนิค แต่ยังช่วยขัดเกลาวิธีคิดแก้ปัญหา การทำงานร่วมกับคนอื่น และนิสัยการเรียนรู้ที่ไม่หยุดนิ่งด้วย",
         "ช่วงนี้ผมสนใจเป็นพิเศษเรื่อง AI หุ่นยนต์ การพัฒนาซอฟต์แวร์ และการเอาเทคโนโลยีมาแก้ปัญหาที่เกิดขึ้นจริง ขณะเดียวกันก็สนใจเรื่องนวัตกรรมและการทำธุรกิจ อยากรู้ว่าไอเดียดี ๆ ถูกปั้นให้กลายเป็นสินค้าหรือบริการที่คนใช้จริงได้ยังไง",
-        "ตอนนี้ผมทำ Studio Chawin ควบคู่กับการเรียนวิศวกรรมคอมพิวเตอร์ที่ สจล. (KMITL) รับทำเว็บไซต์ พอร์ตโฟลิโอ และต้นแบบงานเทคนิคเฉพาะทางจำนวนจำกัด ควบคู่ไปกับการศึกษาและทดลองด้าน AI, Machine Learning และการพัฒนาผลิตภัณฑ์จริง",
+        "ตอนนี้ผมทำ Origoform ควบคู่กับการเรียนวิศวกรรมคอมพิวเตอร์ที่ สจล. (KMITL) รับทำเว็บไซต์ พอร์ตโฟลิโอ และต้นแบบงานเทคนิคเฉพาะทางจำนวนจำกัด ควบคู่ไปกับการศึกษาและทดลองด้าน AI, Machine Learning และการพัฒนาผลิตภัณฑ์จริง",
       ],
       quickFactsLabel: "ข้อมูลโดยย่อ",
       quickFacts: [

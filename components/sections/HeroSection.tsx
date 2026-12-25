@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, ArrowUpRight, FileText } from "lucide-react";
+import { ORIGOFORM_URL } from "@/lib/studio/data";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
 import type { Profile } from "@/lib/types/database";
@@ -95,8 +96,10 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
             </div>
 
             <div className="mt-6">
-              <Link
-                href="/studio"
+              <a
+                href={ORIGOFORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-body-sm transition-colors hover:text-[var(--accent)]"
                 style={{ color: "var(--text-secondary)" }}
               >
@@ -104,11 +107,11 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                 <span>
                   {t.availablePrefix}{" "}
                   <span className="font-medium" style={{ color: "var(--text-primary)" }}>
-                    Studio Chawin
+                    Origoform
                   </span>
                 </span>
-                <ArrowRight size={13} className="shrink-0" style={{ color: "var(--accent)" }} />
-              </Link>
+                <ArrowUpRight size={13} aria-hidden="true" className="shrink-0" style={{ color: "var(--accent)" }} />
+              </a>
             </div>
           </div>
 

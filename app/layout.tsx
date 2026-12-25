@@ -16,16 +16,15 @@ export const metadata: Metadata = {
     template: "%s | Chawin Phaikeaw",
   },
   description:
-    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL building ML systems, software products, and design-led websites via Studio Chawin.",
+    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL building ML systems, software products, and founder of Origoform.",
   keywords: [
     "Chawin Phaikeaw",
     "EuChawin",
-    "Studio Chawin",
+    "Origoform",
     "Computer Engineering KMITL",
     "Machine Learning Thailand",
     "Web developer Bangkok",
     "Next.js websites",
-    "Independent web studio",
   ],
   authors: [{ name: "Chawin Phaikeaw", url: siteUrl }],
   creator: "Chawin Phaikeaw",
@@ -39,13 +38,13 @@ export const metadata: Metadata = {
     siteName: STUDIO_CONFIG.founderName,
     title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     description:
-      "Computer Engineering student at KMITL building ML systems, software products, and design-led websites via Studio Chawin.",
+      "Computer Engineering student at KMITL building ML systems, software products, and founder of Origoform.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     description:
-      "Computer Engineering student at KMITL building ML systems, software products, and design-led websites via Studio Chawin.",
+      "Computer Engineering student at KMITL building ML systems, software products, and founder of Origoform.",
   },
   robots: {
     index: true,
@@ -66,7 +65,7 @@ const personJsonLd = {
   name: STUDIO_CONFIG.founderName,
   alternateName: "ชวิน ไพรเขียว",
   url: siteUrl,
-  jobTitle: "Computer Engineering Student & Founder of Studio Chawin",
+  jobTitle: "Computer Engineering Student & Founder of Origoform",
   email: `mailto:${STUDIO_CONFIG.email}`,
   affiliation: {
     "@type": "CollegeOrUniversity",

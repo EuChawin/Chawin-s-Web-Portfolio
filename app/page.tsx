@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     absolute: "Chawin Phaikeaw — Computer Engineering Student & Builder",
   },
   description:
-    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL building ML systems, software products, and design-led websites via Studio Chawin.",
+    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL building ML systems, software products, and founder of Origoform.",
 };
 
 export const revalidate = 3600;

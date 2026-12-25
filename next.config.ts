@@ -23,6 +23,10 @@ const securityHeaders = [
   { key: "Content-Security-Policy", value: contentSecurityPolicy },
 ];
 
+const origoformUrl = (
+  process.env.NEXT_PUBLIC_ORIGOFORM_URL || "https://origoform.vercel.app"
+).replace(/\/+$/, "");
+
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
@@ -37,6 +41,17 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com",
       },
     ],
+  },
+  async redirects() {
+    return [
+      { source: "/studio", destination: `${origoformUrl}`, permanent: true },
+      { source: "/studio/:path*", destination: `${origoformUrl}/:path*`, permanent: true },
+      { source: "/demos", destination: `${origoformUrl}/demos`, permanent: true },
+      { source: "/demos/:path*", destination: `${origoformUrl}/demos/:path*`, permanent: true },
+      { source: "/services", destination: `${origoformUrl}/services`, permanent: true },
+      { source: "/services/:path*", destination: `${origoformUrl}/services/:path*`, permanent: true },
+      { source: "/start", destination: `${origoformUrl}/start`, permanent: true },
+    ];
   },
   async headers() {
     return [

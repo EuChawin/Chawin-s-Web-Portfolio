@@ -1,16 +1,20 @@
 import type { EngagementType } from "@/lib/types/database";
 
+export const ORIGOFORM_URL = (
+  process.env.NEXT_PUBLIC_ORIGOFORM_URL || "https://origoform.vercel.app"
+).replace(/\/+$/, "");
+
 export const STUDIO_CONFIG = {
-  name: "Studio Chawin",
-  shortName: "Studio Chawin",
+  name: "Origoform",
+  shortName: "Origoform",
   founderName: "Chawin Phaikeaw",
   founderRole: "Founder & Computer Engineering Student, KMITL",
-  tagline: "Design-led websites, engineered from scratch — fast, maintainable, and 100% owned by you.",
+  tagline: "First-principles digital products, shaped cleanly — fast, maintainable, and 100% owned by you.",
   location: "Bangkok, Thailand · Working Worldwide",
   email: "europhaikeaw@gmail.com",
   /** Set once your Fastwork Thailand seller profile/gig URL is published. */
   fastworkUrl: null as string | null,
-  /** Set once your official Studio Chawin LINE OA link / ID is ready. */
+  /** Set once your official Origoform LINE OA link / ID is ready. */
   lineUrl: null as string | null,
   lineId: null as string | null,
   responseTime: "24–48 hours",

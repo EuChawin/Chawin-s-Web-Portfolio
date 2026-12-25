@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
-import { STUDIO_CONFIG } from "@/lib/studio/data";
+import { ORIGOFORM_URL, STUDIO_CONFIG } from "@/lib/studio/data";
 import { SAFE_EMAIL_REGEX } from "@/lib/security/validation";
 
 const EMAIL_ADDRESS = STUDIO_CONFIG.email;
@@ -198,10 +198,15 @@ export function ContactContent() {
               {t.bannerBody}
             </p>
           </div>
-          <Link href="/start" className="btn-primary text-sm shrink-0 justify-center">
+          <a
+            href={`${ORIGOFORM_URL}/start`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary text-sm shrink-0 justify-center"
+          >
             {t.bannerCta}
-            <ArrowRight size={14} />
-          </Link>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-start">
