@@ -292,7 +292,7 @@ export function MaisonAuraDemo() {
         />
         <div className="relative z-10 h-full max-w-6xl mx-auto px-5 md:px-10 flex flex-col justify-end pb-14 md:pb-20 text-white">
           <p className="text-[11px] uppercase tracking-[0.26em] text-white/80 mb-4">
-            Botanical Head Spa &amp; Salon · Thonglor (Sample)
+            Botanical Head Spa &amp; Salon · Thonglor
           </p>
           <h1
             className="text-[2.75rem] sm:text-[4rem] md:text-[4.8rem] leading-[1.03] font-light max-w-3xl mb-5"
@@ -620,7 +620,7 @@ export function MaisonAuraDemo() {
             <div className="pt-4 space-y-3 text-sm" style={{ color: "#5C544D" }}>
               <p className="flex items-start gap-2.5">
                 <MapPin size={16} className="shrink-0 mt-0.5" style={{ color: "#8A715C" }} />
-                <span>88 Thonglor Soi 10, Watthana, Bangkok (Sample)</span>
+                <span>88 Thonglor Soi 10, Watthana, Bangkok</span>
               </p>
               <p className="flex items-start gap-2.5">
                 <Clock size={16} className="shrink-0 mt-0.5" style={{ color: "#8A715C" }} />

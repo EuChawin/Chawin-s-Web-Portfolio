@@ -15,7 +15,6 @@ import {
 import { cn } from "@/lib/utils";
 
 type CurrencyView = "both" | "THB" | "USD";
-const CURRENCY_STORAGE_KEY = "studio_chawin_currency";
 
 export function ServicesCatalog() {
   const { lang } = useLanguage();
@@ -26,35 +25,14 @@ export function ServicesCatalog() {
   const faqs = getLocalizedFaqs(lang);
 
   const [currency, setCurrency] = useState<CurrencyView>(lang === "th" ? "THB" : "USD");
-  const [hasExplicitCurrency, setHasExplicitCurrency] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
-    try {
-      const saved = window.sessionStorage.getItem(CURRENCY_STORAGE_KEY);
-      if (saved === "both" || saved === "THB" || saved === "USD") {
-        setCurrency(saved);
-        setHasExplicitCurrency(true);
-      }
-    } catch {
-      // sessionStorage unavailable
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!hasExplicitCurrency) {
-      setCurrency(lang === "th" ? "THB" : "USD");
-    }
-  }, [lang, hasExplicitCurrency]);
+    setCurrency(lang === "th" ? "THB" : "USD");
+  }, [lang]);
 
   const handleCurrencyChange = (next: CurrencyView) => {
     setCurrency(next);
-    setHasExplicitCurrency(true);
-    try {
-      window.sessionStorage.setItem(CURRENCY_STORAGE_KEY, next);
-    } catch {
-      // sessionStorage unavailable
-    }
   };
 
   const renderPrice = (thb: string, usd: string) => {

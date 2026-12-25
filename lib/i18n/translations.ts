@@ -278,7 +278,7 @@ export const TRANSLATIONS = {
         },
         {
           title: "Payment Milestones & Extras",
-          body: "Direct projects use a 50/50 split: 50% deposit to begin and 50% upon live preview approval before handover. Optional monthly care (฿1,200–฿2,500/mo) covers small text/photo edits and upkeep; extra features are quoted upfront.",
+          body: "Direct projects use a 50/50 split: 50% deposit to begin and 50% upon live preview approval before handover. Optional monthly care ($50–$120/mo) covers small text/photo edits and upkeep; extra features are quoted upfront.",
         },
       ],
       scopeLabel: "Honest Scope",
@@ -626,7 +626,7 @@ export const TRANSLATIONS = {
       label: "Website Demonstrations",
       title: "Demos.",
       subtitle:
-        "Three complete, interactive concept websites—each with its own visual identity, typography, palette, and user journey. Explore them live before we talk.",
+        "Four complete, interactive concept websites—each with its own visual identity, typography, palette, and user journey. Explore them live before we talk.",
       disclaimer:
         "These are self-initiated concept demonstrations with fictional brands, sample pricing, and simulated forms—not real client engagements.",
       conceptBadge: "Concept Demo",
@@ -634,7 +634,7 @@ export const TRANSLATIONS = {
       openDemo: "Open Live Demo",
       requestSimilar: "Request Similar",
       filters: {
-        all: "All (3)",
+        all: "All (4)",
         cafe: "Café & F&B",
         salon: "Salon & Head Spa",
         service: "Architecture & Services",
@@ -1361,7 +1361,7 @@ export const TRANSLATIONS = {
       openDemo: "เปิดดูเว็บตัวอย่าง",
       requestSimilar: "อยากได้สไตล์นี้",
       filters: {
-        all: "ทั้งหมด (3)",
+        all: "ทั้งหมด (4)",
         cafe: "คาเฟ่และร้านอาหาร",
         salon: "ซาลอนและเฮดสปา",
         service: "สถาปัตยกรรมและบริการ",

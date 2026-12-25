@@ -32,7 +32,7 @@ const DEMO_BUSINESS_TYPE_MAP: Record<string, string> = {
   kestrel: "Startup / SaaS Product",
 };
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://euchawin.vercel.app";
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://euchawin.vercel.app").replace(/\/+$/, "");
 
 type FieldErrors = Partial<
   Record<"name" | "email" | "project_summary" | "service_type", string>

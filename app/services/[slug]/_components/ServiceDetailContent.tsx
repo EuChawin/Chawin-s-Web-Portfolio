@@ -90,16 +90,10 @@ export function ServiceDetailContent({
             >
               <p className="section-label mb-3">{t.services.detail.startingRange}</p>
               <p
-                className="font-serif text-[1.85rem] leading-tight tabular-nums mb-1"
+                className="font-serif text-[1.85rem] leading-tight tabular-nums mb-5"
                 style={{ color: "var(--text-primary)" }}
               >
-                {service.rangeThb}
-              </p>
-              <p
-                className="text-body-sm tabular-nums mb-5"
-                style={{ color: "var(--text-tertiary)" }}
-              >
-                {t.services.detail.international} {service.rangeUsd}
+                {lang === "th" ? service.rangeThb : service.rangeUsd}
               </p>
               <div
                 className="flex justify-between text-body-sm py-3 border-t border-b mb-6"
@@ -182,7 +176,7 @@ export function ServiceDetailContent({
                   className="text-body-sm font-semibold tabular-nums mb-4"
                   style={{ color: "var(--accent)" }}
                 >
-                  {pkg.priceThb} · {pkg.priceUsd}
+                  {lang === "th" ? pkg.priceThb : pkg.priceUsd}
                 </p>
                 <p
                   className="text-body-sm leading-relaxed mb-5"
