@@ -6,10 +6,15 @@ import { ArrowRight, Github, ExternalLink } from "lucide-react";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 import { formatDateRange, getProjectStatusMeta } from "@/lib/utils/format";
-import { getEngagementMeta } from "@/lib/studio/data";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
+import { getLocalizedEngagementMeta } from "@/lib/i18n/studio-localized";
 import type { Project } from "@/lib/types/database";
 
 export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).home.featuredProjects;
+
   return (
     <section className="section-padding" style={{ borderTop: "1px solid var(--border)" }}>
       <div className="container-main">
@@ -17,17 +22,17 @@ export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
         <div className="flex items-end justify-between mb-12">
           <div>
             <Reveal>
-              <p className="section-label mb-3">Work</p>
+              <p className="section-label mb-3">{t.label}</p>
             </Reveal>
             <Reveal delay={0.1}>
               <h2 className="font-serif text-h1" style={{ color: "var(--text-primary)" }}>
-                Featured Projects.
+                {t.headline}
               </h2>
             </Reveal>
           </div>
           <Reveal delay={0.15}>
             <Link href="/projects" className="btn-text hidden md:inline-flex">
-              View all
+              {t.viewAll}
               <ArrowRight size={14} />
             </Link>
           </Reveal>
@@ -42,7 +47,7 @@ export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
           ))}
           {projects.length === 0 && (
             <div className="col-span-full py-12 text-center text-[var(--text-tertiary)] italic border border-dashed border-[var(--border)] rounded-xl">
-              No featured projects found.
+              {t.empty}
             </div>
           )}
         </StaggerChildren>
@@ -51,7 +56,7 @@ export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
         <Reveal delay={0.3}>
           <div className="mt-10 md:hidden">
             <Link href="/projects" className="btn-ghost w-full justify-center">
-              View all projects
+              {t.viewAllMobile}
               <ArrowRight size={14} />
             </Link>
           </div>
@@ -62,7 +67,10 @@ export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
 }
 
 function ProjectCard({ project }: { project: Project }) {
+  const { lang } = useLanguage();
+  const tCommon = getTranslations(lang).common;
   const statusMeta = getProjectStatusMeta(project.status);
+  const statusLabel = tCommon.status[project.status] || statusMeta.label;
   const dateRange = formatDateRange(
     project.start_date,
     project.end_date,
@@ -71,12 +79,13 @@ function ProjectCard({ project }: { project: Project }) {
   const chips = Array.from(
     new Set([...(project.tech_stack || []), ...(project.tags || [])])
   );
-  const engagement = getEngagementMeta(
-    (project.metadata as Record<string, unknown> | null)?.engagement_type
+  const engagement = getLocalizedEngagementMeta(
+    (project.metadata as Record<string, unknown> | null)?.engagement_type,
+    lang
   );
   const showStatusBadge =
     !engagement ||
-    engagement.shortLabel.toLowerCase() !== statusMeta.label.toLowerCase();
+    engagement.shortLabel.toLowerCase() !== statusLabel.toLowerCase();
 
   return (
     <article
@@ -128,7 +137,7 @@ function ProjectCard({ project }: { project: Project }) {
                 )}
                 {showStatusBadge && (
                   <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>
-                    {statusMeta.label}
+                    {statusLabel}
                   </span>
                 )}
               </div>
@@ -172,7 +181,7 @@ function ProjectCard({ project }: { project: Project }) {
           href={`/projects/${project.slug}`}
           className="btn-text text-[13px] whitespace-nowrap shrink-0 group/link"
         >
-          Case study
+          {tCommon.caseStudy}
           <ArrowRight
             size={13}
             className="transition-transform duration-200 group-hover:translate-x-0.5"

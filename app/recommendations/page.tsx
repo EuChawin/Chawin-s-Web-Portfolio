@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
+import { StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
+import { LocalizedPageHeader } from "@/components/ui/LocalizedPageHeader";
 import { RECOMMENDATIONS } from "@/lib/data/recommendations-data";
 import { RecommenderAvatar } from "@/components/ui/RecommenderAvatar";
 
@@ -18,25 +19,7 @@ export default function RecommendationsPage() {
   return (
     <div className="section-padding">
       <div className="container-main">
-        <Reveal>
-          <p className="section-label mb-3">Testimonials</p>
-        </Reveal>
-        <Reveal delay={0.06}>
-          <h1
-            className="font-serif text-display leading-none mb-6"
-            style={{ color: "var(--text-primary)" }}
-          >
-            Recommendations.
-          </h1>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p
-            className="text-body-lg mb-14 max-w-xl"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            A few words from the mentors and educators who have helped shape my academic and personal journey.
-          </p>
-        </Reveal>
+        <LocalizedPageHeader pageKey="recommendations" subtitleMaxWidth="max-w-xl" />
 
         <StaggerChildren className="grid grid-cols-1 gap-7">
           {RECOMMENDATIONS.map((rec) => {

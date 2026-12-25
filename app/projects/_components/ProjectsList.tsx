@@ -7,7 +7,9 @@ import Image from "next/image";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 import { formatDateRange, getProjectStatusMeta } from "@/lib/utils/format";
-import { getEngagementMeta } from "@/lib/studio/data";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
+import { getLocalizedEngagementMeta } from "@/lib/i18n/studio-localized";
 import type { Project } from "@/lib/types/database";
 
 const STATUS_FILTER_ORDER = ["all", "completed", "concept", "in_progress"] as const;
@@ -15,6 +17,10 @@ const EXCLUDED_TECH_TAGS = new Set(["concept", "completed", "in progress"]);
 const DEFAULT_VISIBLE_TAGS = 8;
 
 export function ProjectsList({ initialProjects }: { initialProjects: Project[] }) {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).projects;
+  const tCommon = getTranslations(lang).common;
+
   const [search, setSearch] = useState("");
   const [activeStatus, setActiveStatus] = useState<string>("all");
   const [activeTag, setActiveTag] = useState<string>("All");
@@ -28,10 +34,13 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
     });
     return STATUS_FILTER_ORDER.filter((s) => s === "all" || (counts[s] || 0) > 0).map((s) => ({
       value: s,
-      label: s === "all" ? "All" : getProjectStatusMeta(s).label,
+      label:
+        s === "all"
+          ? t.allStatus
+          : tCommon.status[s] || getProjectStatusMeta(s).label,
       count: counts[s] || 0,
     }));
-  }, [initialProjects]);
+  }, [initialProjects, t.allStatus, tCommon.status]);
 
   // Extract unique tags & tech_stack sorted by frequency descending (excluding status duplicates)
   const allTags = useMemo(() => {
@@ -39,9 +48,9 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
     initialProjects.forEach((p) => {
       const uniqueForProject = new Set([...(p.tags || []), ...(p.tech_stack || [])]);
       uniqueForProject.forEach((raw) => {
-        const t = raw.trim();
-        if (!t || EXCLUDED_TECH_TAGS.has(t.toLowerCase())) return;
-        counts.set(t, (counts.get(t) || 0) + 1);
+        const tag = raw.trim();
+        if (!tag || EXCLUDED_TECH_TAGS.has(tag.toLowerCase())) return;
+        counts.set(tag, (counts.get(tag) || 0) + 1);
       });
     });
     return Array.from(counts.entries())
@@ -68,8 +77,8 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
         p.title.toLowerCase().includes(q) ||
         (p.tagline || "").toLowerCase().includes(q) ||
         (p.description || "").toLowerCase().includes(q) ||
-        (p.tags || []).some((t) => t.toLowerCase().includes(q)) ||
-        (p.tech_stack || []).some((t) => t.toLowerCase().includes(q));
+        (p.tags || []).some((tag) => tag.toLowerCase().includes(q)) ||
+        (p.tech_stack || []).some((tag) => tag.toLowerCase().includes(q));
       const matchStatus = activeStatus === "all" || p.status === activeStatus;
       const combined = [...(p.tags || []), ...(p.tech_stack || [])];
       const matchTag = activeTag === "All" || combined.includes(activeTag);
@@ -100,7 +109,7 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
               />
               <input
                 type="text"
-                placeholder="Search projects..."
+                placeholder={t.searchPlaceholder}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-lg border text-body-sm outline-none transition-all duration-200 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
@@ -146,7 +155,7 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
                     : "border-[var(--border)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
                 )}
               >
-                All Technologies
+                {t.allTech}
               </button>
               {visibleTags.map((tag) => (
                 <button
@@ -175,7 +184,9 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
                     color: "var(--text-tertiary)",
                   }}
                 >
-                  {showAllTags ? "Show fewer" : `+ More tags (${hiddenTagCount})`}
+                  {showAllTags
+                    ? t.showFewer
+                    : `${t.moreTagsPrefix}${hiddenTagCount}${t.moreTagsSuffix}`}
                 </button>
               )}
             </div>
@@ -204,7 +215,7 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
             style={{ borderColor: "var(--border)" }}
           >
             <p className="text-body-lg mb-3" style={{ color: "var(--text-secondary)" }}>
-              No projects match your current filters.
+              {t.empty}
             </p>
             <button
               type="button"
@@ -215,7 +226,7 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
               }}
               className="btn-text"
             >
-              Reset filters
+              {t.resetFilters}
             </button>
           </div>
         </Reveal>
@@ -225,7 +236,10 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
 }
 
 function SpotlightProjectCard({ project }: { project: Project }) {
+  const { lang } = useLanguage();
+  const tCommon = getTranslations(lang).common;
   const statusMeta = getProjectStatusMeta(project.status);
+  const statusLabel = tCommon.status[project.status] || statusMeta.label;
   const dateRange = formatDateRange(
     project.start_date,
     project.end_date,
@@ -234,12 +248,13 @@ function SpotlightProjectCard({ project }: { project: Project }) {
   const chips = Array.from(
     new Set([...(project.tech_stack || []), ...(project.tags || [])])
   );
-  const engagement = getEngagementMeta(
-    (project.metadata as Record<string, unknown> | null)?.engagement_type
+  const engagement = getLocalizedEngagementMeta(
+    (project.metadata as Record<string, unknown> | null)?.engagement_type,
+    lang
   );
   const showStatusBadge =
     !engagement ||
-    engagement.shortLabel.toLowerCase() !== statusMeta.label.toLowerCase();
+    engagement.shortLabel.toLowerCase() !== statusLabel.toLowerCase();
 
   return (
     <Reveal delay={0.1} className="mb-8">
@@ -284,12 +299,12 @@ function SpotlightProjectCard({ project }: { project: Project }) {
                 {project.is_featured && (
                   <span className="inline-flex items-center gap-1 badge badge-default">
                     <Sparkles size={10} />
-                    Featured
+                    {tCommon.featured}
                   </span>
                 )}
                 {showStatusBadge && (
                   <span className={cn("badge", statusMeta.badgeClass)}>
-                    {statusMeta.label}
+                    {statusLabel}
                   </span>
                 )}
               </div>
@@ -315,9 +330,9 @@ function SpotlightProjectCard({ project }: { project: Project }) {
 
               {chips.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-6">
-                  {chips.slice(0, 4).map((t) => (
-                    <span key={t} className="tag text-[11px] px-2.5 py-0.5">
-                      {t}
+                  {chips.slice(0, 4).map((tChip) => (
+                    <span key={tChip} className="tag text-[11px] px-2.5 py-0.5">
+                      {tChip}
                     </span>
                   ))}
                 </div>
@@ -329,7 +344,7 @@ function SpotlightProjectCard({ project }: { project: Project }) {
               style={{ borderColor: "var(--border)" }}
             >
               <Link href={`/projects/${project.slug}`} className="btn-text">
-                Read case study
+                {tCommon.readCaseStudy}
                 <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
               </Link>
               <ProjectActionLinks project={project} />
@@ -342,7 +357,10 @@ function SpotlightProjectCard({ project }: { project: Project }) {
 }
 
 function ProjectGridCard({ project }: { project: Project }) {
+  const { lang } = useLanguage();
+  const tCommon = getTranslations(lang).common;
   const statusMeta = getProjectStatusMeta(project.status);
+  const statusLabel = tCommon.status[project.status] || statusMeta.label;
   const dateRange = formatDateRange(
     project.start_date,
     project.end_date,
@@ -351,12 +369,13 @@ function ProjectGridCard({ project }: { project: Project }) {
   const chips = Array.from(
     new Set([...(project.tech_stack || []), ...(project.tags || [])])
   );
-  const engagement = getEngagementMeta(
-    (project.metadata as Record<string, unknown> | null)?.engagement_type
+  const engagement = getLocalizedEngagementMeta(
+    (project.metadata as Record<string, unknown> | null)?.engagement_type,
+    lang
   );
   const showStatusBadge =
     !engagement ||
-    engagement.shortLabel.toLowerCase() !== statusMeta.label.toLowerCase();
+    engagement.shortLabel.toLowerCase() !== statusLabel.toLowerCase();
 
   return (
     <article
@@ -389,28 +408,28 @@ function ProjectGridCard({ project }: { project: Project }) {
           )}
         </div>
 
-          <div className="p-6 md:p-7 flex flex-col flex-1">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              {dateRange ? (
-                <p className="text-caption" style={{ color: "var(--text-tertiary)" }}>
-                  {dateRange}
-                </p>
-              ) : (
-                <span />
+        <div className="p-6 md:p-7 flex flex-col flex-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            {dateRange ? (
+              <p className="text-caption" style={{ color: "var(--text-tertiary)" }}>
+                {dateRange}
+              </p>
+            ) : (
+              <span />
+            )}
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {engagement && (
+                <span className={cn("badge text-[10px]", engagement.className)}>
+                  {engagement.shortLabel}
+                </span>
               )}
-              <div className="flex items-center gap-1.5 flex-wrap">
-                {engagement && (
-                  <span className={cn("badge text-[10px]", engagement.className)}>
-                    {engagement.shortLabel}
-                  </span>
-                )}
-                {showStatusBadge && (
-                  <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>
-                    {statusMeta.label}
-                  </span>
-                )}
-              </div>
+              {showStatusBadge && (
+                <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>
+                  {statusLabel}
+                </span>
+              )}
             </div>
+          </div>
           <h3
             className="font-serif text-h3 leading-snug mb-2 group-hover:text-[var(--accent)] transition-colors"
             style={{ color: "var(--text-primary)" }}
@@ -426,9 +445,9 @@ function ProjectGridCard({ project }: { project: Project }) {
 
           {chips.length > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-auto">
-              {chips.slice(0, 4).map((t) => (
-                <span key={t} className="tag text-[11px] px-2.5 py-0.5">
-                  {t}
+              {chips.slice(0, 4).map((tChip) => (
+                <span key={tChip} className="tag text-[11px] px-2.5 py-0.5">
+                  {tChip}
                 </span>
               ))}
               {chips.length > 4 && (
@@ -446,7 +465,7 @@ function ProjectGridCard({ project }: { project: Project }) {
         style={{ borderColor: "var(--border)" }}
       >
         <Link href={`/projects/${project.slug}`} className="btn-text text-[13px]">
-          Read case study
+          {tCommon.readCaseStudy}
           <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
         <ProjectActionLinks project={project} />

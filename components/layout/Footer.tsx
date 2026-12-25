@@ -1,36 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { Github, Linkedin, Instagram, Mail } from "lucide-react";
 import { STUDIO_CONFIG } from "@/lib/studio/data";
-
-const footerGroups = [
-  {
-    heading: "Studio Chawin",
-    links: [
-      { href: "/studio", label: "Studio" },
-      { href: "/services", label: "Services" },
-      { href: "/start", label: "Start a Project" },
-      { href: "/contact", label: "Contact" },
-    ],
-  },
-  {
-    heading: "Portfolio",
-    links: [
-      { href: "/", label: "Home" },
-      { href: "/projects", label: "Projects" },
-      { href: "/blog", label: "Blog" },
-      { href: "/about", label: "About" },
-    ],
-  },
-  {
-    heading: "Background",
-    links: [
-      { href: "/activities", label: "Activities" },
-      { href: "/skills", label: "Skills" },
-      { href: "/certifications", label: "Certifications" },
-      { href: "/resume", label: "Resume" },
-    ],
-  },
-];
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 
 const socialLinks = [
   { icon: Linkedin, href: STUDIO_CONFIG.socials.linkedin, label: "LinkedIn" },
@@ -41,6 +15,38 @@ const socialLinks = [
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).footer;
+
+  const footerGroups = [
+    {
+      heading: t.groups.studio,
+      links: [
+        { href: "/studio", label: t.links.studio },
+        { href: "/services", label: t.links.services },
+        { href: "/start", label: t.links.start },
+        { href: "/contact", label: t.links.contact },
+      ],
+    },
+    {
+      heading: t.groups.portfolio,
+      links: [
+        { href: "/", label: t.links.home },
+        { href: "/projects", label: t.links.projects },
+        { href: "/blog", label: t.links.blog },
+        { href: "/about", label: t.links.about },
+      ],
+    },
+    {
+      heading: t.groups.background,
+      links: [
+        { href: "/activities", label: t.links.activities },
+        { href: "/skills", label: t.links.skills },
+        { href: "/certifications", label: t.links.certifications },
+        { href: "/resume", label: t.links.resume },
+      ],
+    },
+  ];
 
   return (
     <footer
@@ -64,7 +70,7 @@ export function Footer() {
               className="mt-2.5 text-body-sm leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              Computer Engineering student at KMITL · Founder of {STUDIO_CONFIG.name} · Bangkok &amp; Worldwide.
+              {t.subtitle}
             </p>
 
             <div className="flex items-center gap-2.5 mt-6">
@@ -113,10 +119,10 @@ export function Footer() {
 
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <p className="text-body-sm" style={{ color: "var(--text-tertiary)" }}>
-            © {year} {STUDIO_CONFIG.founderName} · {STUDIO_CONFIG.name}.
+            {t.copyright.replace("{year}", String(year))}
           </p>
           <p className="text-body-sm" style={{ color: "var(--text-tertiary)" }}>
-            Clean websites · No agency bloat
+            {t.tagline}
           </p>
         </div>
       </div>

@@ -3,6 +3,8 @@
 import { useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 import type { Profile } from "@/lib/types/database";
 
 interface Milestone {
@@ -12,7 +14,10 @@ interface Milestone {
   decimals: number;
 }
 
-function buildMilestones(profile: Profile | null): Milestone[] {
+function buildMilestones(
+  profile: Profile | null,
+  labels: { gpa: string; ielts: string; certs: string; projects: string }
+): Milestone[] {
   const meta = (profile?.metadata as Record<string, unknown> | null) ?? {};
   const parseNum = (v: unknown, fallback: number) => {
     const n = parseFloat(String(v ?? ""));
@@ -25,10 +30,10 @@ function buildMilestones(profile: Profile | null): Milestone[] {
   const projects = parseNum(meta["projects_count"], 6);
 
   return [
-    { numericValue: gpa, suffix: "", label: "GPA", decimals: 1 },
-    { numericValue: ielts, suffix: "", label: "IELTS Score", decimals: 1 },
-    { numericValue: certs, suffix: "+", label: "Certifications", decimals: 0 },
-    { numericValue: projects, suffix: "+", label: "Projects", decimals: 0 },
+    { numericValue: gpa, suffix: "", label: labels.gpa, decimals: 1 },
+    { numericValue: ielts, suffix: "", label: labels.ielts, decimals: 1 },
+    { numericValue: certs, suffix: "+", label: labels.certs, decimals: 0 },
+    { numericValue: projects, suffix: "+", label: labels.projects, decimals: 0 },
   ];
 }
 
@@ -81,7 +86,9 @@ function CountUp({
 }
 
 export function MilestonesStrip({ profile }: { profile: Profile | null }) {
-  const milestones = buildMilestones(profile);
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).home.milestones;
+  const milestones = buildMilestones(profile, t);
 
   return (
     <section
@@ -93,7 +100,7 @@ export function MilestonesStrip({ profile }: { profile: Profile | null }) {
     >
       <div className="container-main">
         <Reveal className="mb-10">
-          <p className="section-label">By the numbers</p>
+          <p className="section-label">{t.label}</p>
         </Reveal>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-8 md:gap-0 md:divide-x divide-[var(--border)]">
           {milestones.map((m, i) => (

@@ -36,8 +36,8 @@ const config: Config = {
         "warning": "#B45309",
       },
       fontFamily: {
-        serif: ["Instrument Serif", "Georgia", "serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        serif: ["Instrument Serif", "IBM Plex Sans Thai", "Georgia", "serif"],
+        sans: ["Inter", "IBM Plex Sans Thai", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "Fira Code", "monospace"],
       },
       fontSize: {

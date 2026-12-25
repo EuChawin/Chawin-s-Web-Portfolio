@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
 import { ArrowRight } from "lucide-react";
 import { RECOMMENDATIONS } from "@/lib/data/recommendations-data";
 import { RecommenderAvatar } from "@/components/ui/RecommenderAvatar";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 
 function getPullQuote(text: string, maxLen = 240): string {
   const sentences = text.match(/[^.!?]+[.!?]+/g) ?? [text];
@@ -16,6 +20,8 @@ function getPullQuote(text: string, maxLen = 240): string {
 
 export function RecommendationsPreviewSection() {
   const previewRecs = RECOMMENDATIONS.slice(0, 2);
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).home.recommendationsPreview;
 
   return (
     <section
@@ -26,16 +32,21 @@ export function RecommendationsPreviewSection() {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="section-label mb-3">Academic & Mentor Recommendations</p>
+              <p className="section-label mb-3">{t.label}</p>
               <h2
                 className="font-serif text-h1 leading-tight"
                 style={{ color: "var(--text-primary)" }}
               >
-                Words From Mentors.
+                {t.headline}
               </h2>
+              {t.originalNote && (
+                <p className="text-caption mt-2" style={{ color: "var(--text-tertiary)" }}>
+                  {t.originalNote}
+                </p>
+              )}
             </div>
             <Link href="/recommendations" className="btn-text shrink-0">
-              View all recommendations
+              {t.viewAll}
               <ArrowRight size={15} />
             </Link>
           </div>
@@ -93,7 +104,7 @@ export function RecommendationsPreviewSection() {
                       className="text-xs font-medium shrink-0 inline-flex items-center gap-1 transition-opacity hover:opacity-75 self-start sm:self-end"
                       style={{ color: "var(--accent)" }}
                     >
-                      Read letter
+                      {t.readLetter}
                       <ArrowRight size={12} />
                     </Link>
                   </div>

@@ -6,32 +6,38 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { STUDIO_CONFIG } from "@/lib/studio/data";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
-
-const primaryLinks = [
-  { href: "/studio", label: "Studio" },
-  { href: "/services", label: "Services" },
-  { href: "/projects", label: "Projects" },
-  { href: "/blog", label: "Blog" },
-];
-
-const moreLinks = [
-  { href: "/about", label: "About" },
-  { href: "/activities", label: "Activities" },
-  { href: "/skills", label: "Skills" },
-  { href: "/achievements", label: "Achievements" },
-  { href: "/certifications", label: "Certifications" },
-  { href: "/recommendations", label: "Recommendations" },
-  { href: "/resume", label: "Resume" },
-  { href: "/contact", label: "Contact" },
-];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const pathname = usePathname();
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).nav;
+
+  const primaryLinks = [
+    { href: "/studio", label: t.studio },
+    { href: "/services", label: t.services },
+    { href: "/projects", label: t.projects },
+    { href: "/blog", label: t.blog },
+  ];
+
+  const moreLinks = [
+    { href: "/about", label: t.about },
+    { href: "/activities", label: t.activities },
+    { href: "/skills", label: t.skills },
+    { href: "/achievements", label: t.achievements },
+    { href: "/certifications", label: t.certifications },
+    { href: "/recommendations", label: t.recommendations },
+    { href: "/resume", label: t.resume },
+    { href: "/contact", label: t.contact },
+  ];
+
   const isMoreActive = moreLinks.some((l) => l.href === pathname);
 
   useEffect(() => {
@@ -79,7 +85,7 @@ export function Navbar() {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="font-serif text-[1.2rem] font-normal tracking-tight transition-opacity hover:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm whitespace-nowrap"
+            className="font-serif text-[1.2rem] font-normal tracking-tight transition-opacity hover:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm whitespace-nowrap shrink-0"
             style={{ color: "var(--text-primary)" }}
           >
             Chawin<span style={{ color: "var(--accent)" }}>.</span>
@@ -92,7 +98,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "px-3.5 py-2 rounded-md text-body-sm font-medium transition-colors duration-150",
+                  "px-3.5 py-2 rounded-md text-body-sm font-medium transition-colors duration-150 whitespace-nowrap",
                   isLinkActive(link.href)
                     ? "text-[var(--text-primary)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -109,13 +115,13 @@ export function Navbar() {
                 onClick={() => setMoreOpen(!moreOpen)}
                 aria-expanded={moreOpen}
                 className={cn(
-                  "px-3.5 py-2 rounded-md text-body-sm font-medium transition-colors duration-150 inline-flex items-center gap-1",
+                  "px-3.5 py-2 rounded-md text-body-sm font-medium transition-colors duration-150 inline-flex items-center gap-1 whitespace-nowrap",
                   isMoreActive
                     ? "text-[var(--text-primary)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 )}
               >
-                <span>More</span>
+                <span>{t.more}</span>
                 <ChevronDown
                   size={14}
                   className={cn(
@@ -136,7 +142,7 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 6 }}
                       transition={{ duration: 0.14, ease: "easeOut" }}
-                      className="absolute right-0 top-full mt-2 w-52 z-20 rounded-xl border py-1.5"
+                      className="absolute right-0 top-full mt-2 w-56 z-20 rounded-xl border py-1.5"
                       style={{
                         background: "var(--bg-surface)",
                         borderColor: "var(--border)",
@@ -165,21 +171,22 @@ export function Navbar() {
           </div>
 
           {/* Right side */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <Link
               href="/start"
               className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-medium text-white transition-all duration-150 hover:brightness-95 whitespace-nowrap"
               style={{ backgroundColor: "var(--btn-primary-bg)" }}
             >
-              Start a Project
+              {t.startProject}
               <ArrowRight size={13} />
             </Link>
+            <LanguageToggle />
             <ThemeToggle />
             {/* Mobile hamburger */}
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={menuOpen ? t.closeMenu : t.openMenu}
               aria-expanded={menuOpen}
               className="flex md:hidden items-center justify-center w-9 h-9 rounded-md transition-colors duration-150 hover:bg-[var(--bg-surface-2)] focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
             >
@@ -209,7 +216,7 @@ export function Navbar() {
                 className="flex flex-col gap-1 pb-6 border-b"
                 style={{ borderColor: "var(--border)" }}
               >
-                <p className="section-label mb-2">Explore</p>
+                <p className="section-label mb-2">{t.explore}</p>
                 {primaryLinks.map((link) => (
                   <Link
                     key={link.href}
@@ -231,7 +238,7 @@ export function Navbar() {
                 className="py-6 border-b"
                 style={{ borderColor: "var(--border)" }}
               >
-                <p className="section-label mb-3">More</p>
+                <p className="section-label mb-3">{t.more}</p>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                   {moreLinks.map((link) => (
                     <Link
@@ -252,11 +259,19 @@ export function Navbar() {
               </div>
 
               <div className="py-6 flex flex-col gap-3">
-                <Link href="/start" onClick={() => setMenuOpen(false)} className="btn-primary w-full justify-center">
-                  Start a Project <ArrowRight size={15} />
+                <Link
+                  href="/start"
+                  onClick={() => setMenuOpen(false)}
+                  className="btn-primary w-full justify-center"
+                >
+                  {t.startProject} <ArrowRight size={15} />
                 </Link>
-                <Link href="/contact" onClick={() => setMenuOpen(false)} className="btn-ghost w-full justify-center">
-                  General Contact
+                <Link
+                  href="/contact"
+                  onClick={() => setMenuOpen(false)}
+                  className="btn-ghost w-full justify-center"
+                >
+                  {t.generalContact}
                 </Link>
               </div>
 
@@ -264,7 +279,7 @@ export function Navbar() {
                 className="mt-auto pt-6 border-t"
                 style={{ borderColor: "var(--border)" }}
               >
-                <p className="section-label mb-3">Connect</p>
+                <p className="section-label mb-3">{t.connect}</p>
                 <div className="flex flex-wrap gap-6">
                   {[
                     { label: "LinkedIn", href: STUDIO_CONFIG.socials.linkedin },

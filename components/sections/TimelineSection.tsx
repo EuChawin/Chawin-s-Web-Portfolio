@@ -4,6 +4,8 @@ import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, MapPin } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 import type { TimelineItem } from "@/lib/types/database";
 import { cn } from "@/lib/utils";
 import { formatDateRange } from "@/lib/utils/format";
@@ -40,13 +42,17 @@ const orderedFilters = [
 ];
 
 export function TimelineSection({ items }: { items: TimelineItem[] }) {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).home.timeline;
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const visibleFilters = useMemo(() => {
     const present = new Set(items.map((i) => i.type));
-    return orderedFilters.filter((f) => f.value === "all" || present.has(f.value as TimelineItem["type"]));
-  }, [items]);
+    return orderedFilters
+      .filter((f) => f.value === "all" || present.has(f.value as TimelineItem["type"]))
+      .map((f) => ({ value: f.value, label: t.filterLabels[f.value] || f.label }));
+  }, [items, t.filterLabels]);
 
   const filtered = items.filter(
     (item) => activeFilter === "all" || item.type === activeFilter
@@ -56,11 +62,11 @@ export function TimelineSection({ items }: { items: TimelineItem[] }) {
     <section className="section-padding" style={{ borderTop: "1px solid var(--border)" }}>
       <div className="container-main">
         <Reveal>
-          <p className="section-label mb-3">My Journey</p>
+          <p className="section-label mb-3">{t.label}</p>
         </Reveal>
         <Reveal delay={0.1}>
           <h2 className="font-serif text-h1 mb-10" style={{ color: "var(--text-primary)" }}>
-            Milestones that shaped me.
+            {t.headline}
           </h2>
         </Reveal>
 
@@ -143,7 +149,7 @@ export function TimelineSection({ items }: { items: TimelineItem[] }) {
                             className="text-caption uppercase tracking-widest font-medium"
                             style={{ color }}
                           >
-                            {typeLabels[item.type] || item.type}
+                            {t.types[item.type] || typeLabels[item.type] || item.type}
                           </span>
                           {dateLabel && (
                             <span className="text-caption" style={{ color: "var(--text-tertiary)" }}>
@@ -216,7 +222,7 @@ export function TimelineSection({ items }: { items: TimelineItem[] }) {
 
               {filtered.length === 0 && (
                 <div className="py-8 text-center text-[var(--text-tertiary)] italic">
-                  No timeline events found.
+                  {t.empty}
                 </div>
               )}
             </motion.div>

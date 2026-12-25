@@ -4,11 +4,21 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 import type { Profile } from "@/lib/types/database";
 
 export function HeroSection({ profile }: { profile: Profile | null }) {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).home.hero;
   const firstName = profile?.full_name?.split(" ")[0] || "Chawin";
   const lastName = profile?.full_name?.split(" ").slice(1).join(" ") || "Phaikeaw";
+  const headline =
+    lang === "th" ? t.headlineFallback : profile?.headline || t.headlineFallback;
+  const bio =
+    lang === "th" ? t.bioFallback : profile?.bio_short || t.bioFallback;
+  const locationText =
+    lang === "th" ? t.locationTh : profile?.location || t.locationTh;
 
   return (
     <section className="md:min-h-[85vh] flex items-center pt-10 pb-16 md:py-20">
@@ -49,7 +59,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                   transition={{ duration: 0.4, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
                   className="section-label mb-1.5 md:mb-4"
                 >
-                  Portfolio
+                  {t.label}
                 </motion.p>
 
                 <motion.h1
@@ -73,7 +83,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
               className="text-body-lg font-medium mb-2.5"
               style={{ color: "var(--text-primary)" }}
             >
-              {profile?.headline || "Computer Engineering Student"}
+              {headline}
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
@@ -82,7 +92,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
               className="text-body-lg mb-9 max-w-xl whitespace-pre-wrap leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              {profile?.bio_short || "Tech Enthusiast · Builder · Global Explorer"}
+              {bio}
             </motion.p>
 
             <motion.div
@@ -92,12 +102,12 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
               className="flex flex-wrap items-center gap-3.5"
             >
               <Link href="/projects" className="btn-primary">
-                View Projects
+                {t.viewProjects}
                 <ArrowRight size={15} />
               </Link>
               <Link href="/resume" className="btn-ghost">
                 <Download size={15} />
-                Resume
+                {t.resume}
               </Link>
             </motion.div>
 
@@ -114,7 +124,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
               >
                 <span className="live-dot shrink-0" />
                 <span>
-                  Available for select website projects via{" "}
+                  {t.availablePrefix}{" "}
                   <span className="font-medium" style={{ color: "var(--text-primary)" }}>
                     Studio Chawin
                   </span>
@@ -158,13 +168,13 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                   </div>
                 )}
               </div>
-              {profile?.location && (
+              {locationText && (
                 <div
                   className="mt-4 flex items-center justify-end gap-2 text-caption"
                   style={{ color: "var(--text-tertiary)" }}
                 >
                   <span className="live-dot" />
-                  <span>{profile.location}</span>
+                  <span>{locationText}</span>
                 </div>
               )}
             </div>
@@ -178,7 +188,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
           className="hidden md:flex justify-center mt-16"
         >
           <div className="flex flex-col items-center gap-2">
-            <p className="section-label">Scroll to explore</p>
+            <p className="section-label">{t.scrollExplore}</p>
             <motion.div
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}

@@ -13,47 +13,52 @@ import {
   Copy,
   Send,
 } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 
 const EMAIL_ADDRESS = "europhaikeaw@gmail.com";
-
-const socialLinks = [
-  {
-    icon: Linkedin,
-    href: "https://www.linkedin.com/in/chawin-phaikeaw-510482319/",
-    label: "LinkedIn",
-    handle: "in/chawin-phaikeaw",
-    ariaLabel: "LinkedIn profile",
-    external: true,
-  },
-  {
-    icon: Github,
-    href: "https://github.com/EuChawin",
-    label: "GitHub",
-    handle: "@EuChawin",
-    ariaLabel: "GitHub profile",
-    external: true,
-  },
-  {
-    icon: Instagram,
-    href: "https://www.instagram.com/eu.chxw_/",
-    label: "Instagram",
-    handle: "@eu.chxw_",
-    ariaLabel: "Instagram profile",
-    external: true,
-  },
-  {
-    icon: Mail,
-    href: `mailto:${EMAIL_ADDRESS}`,
-    label: "Direct Email",
-    handle: EMAIL_ADDRESS,
-    ariaLabel: `Email ${EMAIL_ADDRESS}`,
-    external: false,
-  },
-];
 
 type FieldErrors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 
 export function ContactContent() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).contact;
+
+  const socialLinks = [
+    {
+      icon: Linkedin,
+      href: "https://www.linkedin.com/in/chawin-phaikeaw-510482319/",
+      label: "LinkedIn",
+      handle: "in/chawin-phaikeaw",
+      ariaLabel: "LinkedIn profile",
+      external: true,
+    },
+    {
+      icon: Github,
+      href: "https://github.com/EuChawin",
+      label: "GitHub",
+      handle: "@EuChawin",
+      ariaLabel: "GitHub profile",
+      external: true,
+    },
+    {
+      icon: Instagram,
+      href: "https://www.instagram.com/eu.chxw_/",
+      label: "Instagram",
+      handle: "@eu.chxw_",
+      ariaLabel: "Instagram profile",
+      external: true,
+    },
+    {
+      icon: Mail,
+      href: `mailto:${EMAIL_ADDRESS}`,
+      label: t.directEmail,
+      handle: EMAIL_ADDRESS,
+      ariaLabel: `Email ${EMAIL_ADDRESS}`,
+      external: false,
+    },
+  ];
+
   const [formState, setFormState] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [copied, setCopied] = useState(false);
@@ -86,12 +91,12 @@ export function ContactContent() {
     const message = String(formData.get("message") || "").trim();
 
     const nextErrors: FieldErrors = {};
-    if (!name) nextErrors.name = "Please enter your name.";
+    if (!name) nextErrors.name = t.errors.name;
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      nextErrors.email = "Please enter a valid email address.";
+      nextErrors.email = t.errors.email;
     }
-    if (!subject) nextErrors.subject = "Please add a subject.";
-    if (message.length < 5) nextErrors.message = "Please write a brief message.";
+    if (!subject) nextErrors.subject = t.errors.subject;
+    if (message.length < 5) nextErrors.message = t.errors.message;
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
@@ -132,18 +137,18 @@ export function ContactContent() {
   return (
     <div className="section-padding">
       <div className="container-main">
-        <p className="section-label mb-3">Contact</p>
+        <p className="section-label mb-3">{t.label}</p>
         <h1
           className="font-serif text-display leading-none mb-6"
           style={{ color: "var(--text-primary)" }}
         >
-          Let&apos;s connect.
+          {t.title}
         </h1>
         <p
           className="text-body-lg mb-10 max-w-xl"
           style={{ color: "var(--text-secondary)" }}
         >
-          Whether you&apos;d like to discuss a project, share an opportunity, exchange ideas, or simply say hello, I&apos;d be happy to hear from you.
+          {t.subtitle}
         </p>
 
         {/* Studio Inquiry CTA Banner */}
@@ -155,13 +160,13 @@ export function ContactContent() {
           }}
         >
           <div>
-            <p className="section-label mb-1">Studio Chawin</p>
+            <p className="section-label mb-1">{t.bannerLabel}</p>
             <p className="text-body-sm md:text-body" style={{ color: "var(--text-primary)" }}>
-              Looking to hire Studio Chawin for a website, portfolio, or landing page?
+              {t.bannerBody}
             </p>
           </div>
           <Link href="/start" className="btn-primary text-sm shrink-0 justify-center">
-            Start a Project
+            {t.bannerCta}
             <ArrowRight size={14} />
           </Link>
         </div>
@@ -173,13 +178,13 @@ export function ContactContent() {
               className="font-serif text-h3 mb-3"
               style={{ color: "var(--text-primary)" }}
             >
-              Let&apos;s talk.
+              {t.leftTitle}
             </h2>
             <p
               className="text-body mb-7 leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              The best way to reach me is through email. I&apos;ll do my best to respond as soon as possible.
+              {t.leftBody}
             </p>
 
             <div className="flex flex-col gap-3">
@@ -238,7 +243,7 @@ export function ContactContent() {
                       }}
                     >
                       {copied ? <Check size={12} /> : <Copy size={12} />}
-                      {copied ? "Copied" : "Copy"}
+                      {copied ? t.copied : t.copy}
                     </button>
                   ) : (
                     <ArrowUpRight
@@ -277,20 +282,20 @@ export function ContactContent() {
                     className="font-serif text-h2 mb-3"
                     style={{ color: "var(--text-primary)" }}
                   >
-                    Message sent!
+                    {t.successTitle}
                   </h3>
                   <p
                     className="text-body-lg mb-8 max-w-xs mx-auto"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    Thanks for reaching out. I&apos;ll get back to you as soon as possible.
+                    {t.successBody}
                   </p>
                   <button
                     type="button"
                     onClick={() => setFormState("idle")}
                     className="btn-ghost"
                   >
-                    Send another message
+                    {t.sendAnother}
                   </button>
                 </div>
               ) : (
@@ -311,7 +316,7 @@ export function ContactContent() {
                         className="text-caption uppercase tracking-wider font-medium"
                         style={{ color: "var(--text-secondary)" }}
                       >
-                        Name <span style={{ color: "var(--accent)" }}>*</span>
+                        {t.nameLabel} <span style={{ color: "var(--accent)" }}>*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -319,7 +324,7 @@ export function ContactContent() {
                         type="text"
                         required
                         maxLength={100}
-                        placeholder="Your name"
+                        placeholder={t.namePlaceholder}
                         onChange={() => errors.name && setErrors((e) => ({ ...e, name: undefined }))}
                         className={inputClass}
                         style={{
@@ -339,7 +344,7 @@ export function ContactContent() {
                         className="text-caption uppercase tracking-wider font-medium"
                         style={{ color: "var(--text-secondary)" }}
                       >
-                        Email Address <span style={{ color: "var(--accent)" }}>*</span>
+                        {t.emailLabel} <span style={{ color: "var(--accent)" }}>*</span>
                       </label>
                       <input
                         id="contact-email"
@@ -347,7 +352,7 @@ export function ContactContent() {
                         type="email"
                         required
                         maxLength={150}
-                        placeholder="you@example.com"
+                        placeholder={t.emailPlaceholder}
                         onChange={() => errors.email && setErrors((e) => ({ ...e, email: undefined }))}
                         className={inputClass}
                         style={{
@@ -368,7 +373,7 @@ export function ContactContent() {
                       className="text-caption uppercase tracking-wider font-medium"
                       style={{ color: "var(--text-secondary)" }}
                     >
-                      Subject <span style={{ color: "var(--accent)" }}>*</span>
+                      {t.subjectLabel} <span style={{ color: "var(--accent)" }}>*</span>
                     </label>
                     <input
                       id="contact-subject"
@@ -376,7 +381,7 @@ export function ContactContent() {
                       type="text"
                       required
                       maxLength={200}
-                      placeholder="What's this about?"
+                      placeholder={t.subjectPlaceholder}
                       onChange={() => errors.subject && setErrors((e) => ({ ...e, subject: undefined }))}
                       className={inputClass}
                       style={{
@@ -396,7 +401,7 @@ export function ContactContent() {
                       className="text-caption uppercase tracking-wider font-medium"
                       style={{ color: "var(--text-secondary)" }}
                     >
-                      Message <span style={{ color: "var(--accent)" }}>*</span>
+                      {t.messageLabel} <span style={{ color: "var(--accent)" }}>*</span>
                     </label>
                     <textarea
                       id="contact-message"
@@ -404,7 +409,7 @@ export function ContactContent() {
                       required
                       maxLength={3000}
                       rows={6}
-                      placeholder="Tell me about your project, idea, or opportunity..."
+                      placeholder={t.messagePlaceholder}
                       onChange={() => errors.message && setErrors((e) => ({ ...e, message: undefined }))}
                       className={`${inputClass} resize-none`}
                       style={{
@@ -420,7 +425,7 @@ export function ContactContent() {
 
                   {formState === "error" && (
                     <p className="text-body-sm text-red-500">
-                      Something went wrong. Please try again later or email me directly.
+                      {t.errorMsg}
                     </p>
                   )}
 
@@ -430,10 +435,10 @@ export function ContactContent() {
                     className="btn-primary w-full justify-center disabled:opacity-60"
                   >
                     {formState === "submitting" ? (
-                      <span>Sending...</span>
+                      <span>{t.sendingBtn}</span>
                     ) : (
                       <>
-                        Send Message <ArrowRight size={15} />
+                        {t.sendBtn} <ArrowRight size={15} />
                       </>
                     )}
                   </button>
@@ -442,7 +447,7 @@ export function ContactContent() {
                     className="text-caption text-center mt-2"
                     style={{ color: "var(--text-tertiary)" }}
                   >
-                    Powered by Formspree. No data is stored on this server.
+                    {t.formNote}
                   </p>
                 </form>
               )}

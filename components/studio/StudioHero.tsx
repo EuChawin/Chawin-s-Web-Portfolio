@@ -3,24 +3,13 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { STUDIO_CONFIG } from "@/lib/studio/data";
-
-const PRINCIPLES = [
-  {
-    label: "Direct Communication",
-    detail: "Chat directly with me from first message to final launch—no middlemen.",
-  },
-  {
-    label: "Clear Fixed Scope",
-    detail: "Plain written deliverables, timeline, and honest starter pricing before you commit.",
-  },
-  {
-    label: "Full Ownership",
-    detail: "Your domain, hosting, and GitHub repository stay 100% in your hands.",
-  },
-];
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 
 export function StudioHero() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).studio.hero;
+
   return (
     <section className="pt-14 pb-16 md:pt-24 md:pb-24">
       <div className="container-main">
@@ -40,7 +29,7 @@ export function StudioHero() {
               className="font-mono text-[11px] uppercase tracking-[0.1em] font-medium"
               style={{ color: "var(--text-secondary)" }}
             >
-              {STUDIO_CONFIG.name} · Bangkok & Worldwide
+              {t.badge}
             </span>
           </motion.div>
 
@@ -51,9 +40,9 @@ export function StudioHero() {
             className="font-serif text-[2.75rem] leading-[1.06] sm:text-[3.75rem] md:text-[4.65rem] md:leading-[1.04] tracking-[-0.025em] mb-7"
             style={{ color: "var(--text-primary)" }}
           >
-            Clean, fast websites and portfolios, built{" "}
+            {t.titleBefore}
             <span className="italic" style={{ color: "var(--accent)" }}>
-              simply.
+              {t.titleItalic}
             </span>
           </motion.h1>
 
@@ -64,7 +53,7 @@ export function StudioHero() {
             className="text-body-lg md:text-[1.2rem] max-w-2xl leading-relaxed mb-10"
             style={{ color: "var(--text-secondary)" }}
           >
-            A solo web studio by Chawin Phaikeaw helping individuals, founders, and small businesses launch modern landing pages, personal portfolios, and clean business websites—without agency prices or clunky templates.
+            {t.subtitle}
           </motion.p>
 
           <motion.div
@@ -74,11 +63,11 @@ export function StudioHero() {
             className="flex flex-wrap items-center gap-4 mb-16"
           >
             <Link href="/start" className="btn-primary">
-              Start a Project
+              {t.primaryCta}
               <ArrowRight size={15} />
             </Link>
             <Link href="/services" className="btn-ghost">
-              Explore Services
+              {t.secondaryCta}
             </Link>
           </motion.div>
         </div>
@@ -91,7 +80,7 @@ export function StudioHero() {
           className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 pt-10 border-t md:divide-x"
           style={{ borderColor: "var(--border)" }}
         >
-          {PRINCIPLES.map((item, idx) => (
+          {t.principles.map((item, idx) => (
             <div
               key={item.label}
               className="md:px-8 md:first:pl-0 md:last:pr-0 flex items-start gap-3"

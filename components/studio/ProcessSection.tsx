@@ -1,7 +1,15 @@
+"use client";
+
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
-import { STUDIO_PROCESS } from "@/lib/studio/data";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
+import { getLocalizedProcess } from "@/lib/i18n/studio-localized";
 
 export function ProcessSection() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).studio.process;
+  const process = getLocalizedProcess(lang);
+
   return (
     <section
       id="process"
@@ -14,14 +22,14 @@ export function ProcessSection() {
       <div className="container-main">
         <div className="max-w-2xl mb-14">
           <Reveal>
-            <p className="section-label mb-3">How We Work</p>
+            <p className="section-label mb-3">{t.label}</p>
           </Reveal>
           <Reveal delay={0.08}>
             <h2
               className="font-serif text-h1 leading-tight mb-3"
               style={{ color: "var(--text-primary)" }}
             >
-              A calm, predictable four-step build process.
+              {t.headline}
             </h2>
           </Reveal>
           <Reveal delay={0.14}>
@@ -29,13 +37,13 @@ export function ProcessSection() {
               className="text-body-lg leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              Simple steps from first message to live site—with a real preview link before you pay the final half.
+              {t.subtitle}
             </p>
           </Reveal>
         </div>
 
         <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {STUDIO_PROCESS.map((item) => (
+          {process.map((item) => (
             <StaggerItem key={item.step}>
               <div
                 className="rounded-2xl border p-6 md:p-7 h-full flex flex-col"

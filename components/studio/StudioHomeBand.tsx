@@ -1,9 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { STUDIO_CONFIG } from "@/lib/studio/data";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 
 export function StudioHomeBand() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).home.studioBand;
+
   return (
     <section
       className="py-14 md:py-20 border-b"
@@ -24,30 +31,30 @@ export function StudioHomeBand() {
                 className="font-serif text-h2 leading-tight mb-3"
                 style={{ color: "var(--text-primary)" }}
               >
-                Available for select freelance &amp; studio projects.
+                {t.heading}
               </h2>
               <p
                 className="text-body-lg leading-relaxed"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Clean landing pages, personal portfolios, and small business websites via{" "}
+                {t.bodyPrefix}
                 <span className="font-medium" style={{ color: "var(--text-primary)" }}>
                   {STUDIO_CONFIG.name}
                 </span>
-                —modern, mobile-ready, and priced simply.
+                {t.bodySuffix}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link href="/studio" className="btn-primary">
-                Visit {STUDIO_CONFIG.name}
+                {t.visitStudio}
                 <ArrowRight size={15} />
               </Link>
               <Link href="/services" className="btn-ghost">
-                Services &amp; Pricing
+                {t.servicesPricing}
               </Link>
               <Link href="/start" className="btn-text px-2 py-2">
-                Start a Project
+                {t.startProject}
               </Link>
             </div>
           </div>

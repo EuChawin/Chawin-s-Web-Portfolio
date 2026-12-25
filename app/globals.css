@@ -60,7 +60,21 @@
   body {
     background-color: var(--bg);
     color: var(--text-primary);
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'IBM Plex Sans Thai', system-ui, sans-serif;
+  }
+
+  /* Thai script legibility: prevent clipped vowels/tone marks & awkward tracking */
+  html[lang="th"] .leading-none {
+    line-height: 1.28;
+  }
+  html[lang="th"] .font-serif {
+    line-height: 1.28;
+    letter-spacing: -0.005em;
+  }
+  html[lang="th"] .section-label,
+  html[lang="th"] .badge {
+    letter-spacing: 0.02em;
+    text-transform: none;
   }
 
   ::selection {

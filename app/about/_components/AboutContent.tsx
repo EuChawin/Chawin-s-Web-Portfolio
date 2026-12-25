@@ -1,0 +1,220 @@
+"use client";
+
+import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
+import {
+  ArrowRight,
+  Cpu,
+  Brain,
+  Rocket,
+  BookOpen,
+  Plane,
+  Globe,
+  FlaskConical,
+  Target,
+} from "lucide-react";
+import Link from "next/link";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
+
+const INTEREST_ICONS = [Cpu, Brain, Rocket, BookOpen, Plane, Globe, FlaskConical, Target];
+
+export function AboutContent() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).about;
+
+  return (
+    <div className="section-padding">
+      <div className="container-main">
+        {/* Page heading */}
+        <Reveal>
+          <p className="section-label mb-3">{t.label}</p>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h1
+            className="font-serif text-display mb-14 max-w-3xl leading-none"
+            style={{ color: "var(--text-primary)" }}
+          >
+            {t.title}
+          </h1>
+        </Reveal>
+
+        {/* Statement */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-20">
+          <div className="md:col-span-7 space-y-5">
+            {t.paragraphs.map((p, idx) => (
+              <p
+                key={idx}
+                className="text-body-lg"
+                style={{ color: "var(--text-secondary)", lineHeight: "1.75" }}
+              >
+                {p}
+              </p>
+            ))}
+          </div>
+          <div className="md:col-span-4 md:col-start-9">
+            <Reveal delay={0.1}>
+              <div
+                className="rounded-2xl border p-6 md:p-7"
+                style={{
+                  background: "var(--bg-surface)",
+                  borderColor: "var(--border)",
+                  boxShadow: "var(--shadow-sm)",
+                }}
+              >
+                <p className="section-label mb-5">{t.quickFactsLabel}</p>
+                <div className="flex flex-col">
+                  {t.quickFacts.map(({ label, value }) => (
+                    <div
+                      key={label}
+                      className="flex items-start justify-between gap-4 py-3 border-b last:border-0"
+                      style={{ borderColor: "var(--border)" }}
+                    >
+                      <span
+                        className="text-caption uppercase tracking-wider shrink-0 pt-0.5"
+                        style={{ color: "var(--text-tertiary)" }}
+                      >
+                        {label}
+                      </span>
+                      <span
+                        className="text-body-sm font-medium text-right"
+                        style={{ color: "var(--text-primary)" }}
+                      >
+                        {value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+
+        {/* Values */}
+        <div className="mb-20">
+          <Reveal>
+            <p className="section-label mb-8">{t.valuesLabel}</p>
+          </Reveal>
+          <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {t.values.map((v) => (
+              <StaggerItem key={v.title}>
+                <div
+                  className="rounded-2xl border p-7 h-full"
+                  style={{
+                    background: "var(--bg-surface)",
+                    borderColor: "var(--border)",
+                    boxShadow: "var(--shadow-sm)",
+                  }}
+                >
+                  <h2
+                    className="font-serif text-h3 mb-3"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {v.title}
+                  </h2>
+                  <p
+                    className="text-body"
+                    style={{ color: "var(--text-secondary)", lineHeight: "1.7" }}
+                  >
+                    {v.description}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerChildren>
+        </div>
+
+        {/* International — Finland highlight */}
+        <div className="mb-20">
+          <Reveal>
+            <p className="section-label mb-6">{t.intlLabel}</p>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <div
+              className="rounded-2xl border p-8 md:p-12"
+              style={{
+                background: "var(--bg-surface)",
+                borderColor: "var(--border)",
+                boxShadow: "var(--shadow-sm)",
+              }}
+            >
+              <div className="flex flex-wrap items-center gap-4 mb-6">
+                <span
+                  className="inline-flex items-center justify-center w-12 h-9 rounded-md overflow-hidden border shrink-0"
+                  style={{ borderColor: "var(--border)" }}
+                  aria-label="Flag of Finland"
+                >
+                  <svg viewBox="0 0 18 11" className="w-full h-full" aria-hidden="true">
+                    <rect width="18" height="11" fill="#FFFFFF" />
+                    <rect x="5" width="3" height="11" fill="#003580" />
+                    <rect y="4" width="18" height="3" fill="#003580" />
+                  </svg>
+                </span>
+                <div>
+                  <h2
+                    className="font-serif text-h2 leading-tight"
+                    style={{ color: "var(--text-primary)" }}
+                  >
+                    {t.intlTitle}
+                  </h2>
+                  <p
+                    className="text-body-sm mt-1"
+                    style={{ color: "var(--text-tertiary)" }}
+                  >
+                    {t.intlSub}
+                  </p>
+                </div>
+              </div>
+              <div className="space-y-4 max-w-prose">
+                <p
+                  className="text-body-lg"
+                  style={{ color: "var(--text-secondary)", lineHeight: "1.75" }}
+                >
+                  {t.intlP1}
+                </p>
+                <p
+                  className="text-body-lg"
+                  style={{ color: "var(--text-secondary)", lineHeight: "1.75" }}
+                >
+                  {t.intlP2}
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Interests */}
+        <div className="mb-16">
+          <Reveal>
+            <p className="section-label mb-6">{t.interestsLabel}</p>
+          </Reveal>
+          <div className="flex flex-wrap gap-2.5">
+            {t.interests.map((label, idx) => {
+              const Icon = INTEREST_ICONS[idx] || Target;
+              return (
+                <div key={label} className="skill-chip">
+                  <Icon size={14} style={{ color: "var(--accent)" }} />
+                  <span>{label}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="pt-12 border-t" style={{ borderColor: "var(--border)" }}>
+          <p className="text-body-lg mb-6" style={{ color: "var(--text-secondary)" }}>
+            {t.ctaText}
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Link href="/projects" className="btn-primary">
+              {t.ctaProjects} <ArrowRight size={14} />
+            </Link>
+            <Link href="/contact" className="btn-ghost">
+              {t.ctaContact}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

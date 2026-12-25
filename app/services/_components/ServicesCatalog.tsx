@@ -4,18 +4,27 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 import {
-  STUDIO_SERVICES,
-  STUDIO_ADDONS,
-  STUDIO_PROCESS,
-  STUDIO_FAQS,
-} from "@/lib/studio/data";
+  getLocalizedAddons,
+  getLocalizedFaqs,
+  getLocalizedProcess,
+  getLocalizedServices,
+} from "@/lib/i18n/studio-localized";
 import { cn } from "@/lib/utils";
 
 type CurrencyView = "both" | "THB" | "USD";
 const CURRENCY_STORAGE_KEY = "studio_chawin_currency";
 
 export function ServicesCatalog() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).services;
+  const services = getLocalizedServices(lang);
+  const addons = getLocalizedAddons(lang);
+  const process = getLocalizedProcess(lang);
+  const faqs = getLocalizedFaqs(lang);
+
   const [currency, setCurrency] = useState<CurrencyView>("both");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -48,21 +57,24 @@ export function ServicesCatalog() {
   return (
     <>
       {/* Currency switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-12 pb-6 border-b" style={{ borderColor: "var(--border)" }}>
+      <div
+        className="flex flex-wrap items-center justify-between gap-4 mb-12 pb-6 border-b"
+        style={{ borderColor: "var(--border)" }}
+      >
         <p className="text-body-sm" style={{ color: "var(--text-secondary)" }}>
-          Transparent starting ranges — final quotes follow a short written scope.
+          {t.intro}
         </p>
         <div
           className="inline-flex items-center p-1 rounded-full border"
           style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
           role="group"
-          aria-label="Currency display"
+          aria-label={t.currencyLabel}
         >
           {(
             [
-              { id: "both", label: "THB & USD" },
-              { id: "THB", label: "THB (Thailand)" },
-              { id: "USD", label: "USD (Intl.)" },
+              { id: "both", label: t.currencies.both },
+              { id: "THB", label: t.currencies.THB },
+              { id: "USD", label: t.currencies.USD },
             ] as const
           ).map((opt) => (
             <button
@@ -90,7 +102,7 @@ export function ServicesCatalog() {
 
       {/* 3 Core Service Pillars */}
       <div className="space-y-8 mb-20">
-        {STUDIO_SERVICES.map((service) => (
+        {services.map((service) => (
           <Reveal key={service.slug}>
             <article
               className="rounded-2xl border p-7 md:p-10"
@@ -117,7 +129,11 @@ export function ServicesCatalog() {
                           : "badge-default"
                       )}
                     >
-                      {service.availability}
+                      {lang === "th"
+                        ? service.availability === "Available Now"
+                          ? "เปิดรับงาน"
+                          : "เสนอราคาตามขอบเขต"
+                        : service.availability}
                     </span>
                     <span className="text-caption" style={{ color: "var(--text-tertiary)" }}>
                       {service.timeline}
@@ -145,7 +161,7 @@ export function ServicesCatalog() {
                       className="text-[11px] uppercase tracking-wider mb-1"
                       style={{ color: "var(--text-tertiary)" }}
                     >
-                      Estimated starting range
+                      {t.startingRange}
                     </p>
                     <p
                       className="font-serif text-[1.6rem] leading-tight tabular-nums"
@@ -160,21 +176,24 @@ export function ServicesCatalog() {
                       href={`/start?service=${service.slug}`}
                       className="btn-primary text-sm"
                     >
-                      Request a Quote
+                      {t.requestQuote}
                       <ArrowRight size={14} />
                     </Link>
                     <Link
                       href={`/services/${service.slug}`}
                       className="btn-ghost text-sm"
                     >
-                      Full Scope & Fit
+                      {t.fullScopeFit}
                     </Link>
                   </div>
                 </div>
 
-                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 lg:border-l lg:pl-10" style={{ borderColor: "var(--border)" }}>
+                <div
+                  className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 lg:border-l lg:pl-10"
+                  style={{ borderColor: "var(--border)" }}
+                >
                   <div>
-                    <p className="section-label mb-4">Included Deliverables</p>
+                    <p className="section-label mb-4">{t.includedDeliverables}</p>
                     <ul className="space-y-3">
                       {service.deliverables.map((item) => (
                         <li
@@ -194,7 +213,7 @@ export function ServicesCatalog() {
                   </div>
 
                   <div className="flex flex-col gap-4">
-                    <p className="section-label">Typical Packages</p>
+                    <p className="section-label">{t.typicalPackages}</p>
                     {service.packages.map((pkg) => (
                       <div
                         key={pkg.name}
@@ -229,19 +248,19 @@ export function ServicesCatalog() {
         ))}
       </div>
 
-      {/* Ongoing Care & Scoping */}
+      {/* Ongoing Care & Quick Chat */}
       <section className="mb-20">
         <Reveal>
-          <p className="section-label mb-3">Support & Advisory</p>
+          <p className="section-label mb-3">{t.addonsLabel}</p>
           <h2
             className="font-serif text-h2 mb-8"
             style={{ color: "var(--text-primary)" }}
           >
-            Ongoing Care & Quick Chat.
+            {t.addonsHeading}
           </h2>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {STUDIO_ADDONS.map((addon) => (
+          {addons.map((addon) => (
             <div
               key={addon.name}
               className="rounded-2xl border p-7 flex flex-col justify-between"
@@ -278,9 +297,9 @@ export function ServicesCatalog() {
 
       {/* Honest Capabilities Boundary */}
       <section className="mb-20 pt-14 border-t" style={{ borderColor: "var(--border)" }}>
-        <p className="section-label mb-3">Honest Scope</p>
+        <p className="section-label mb-3">{t.scopeLabel}</p>
         <h2 className="font-serif text-h2 mb-8" style={{ color: "var(--text-primary)" }}>
-          What I handle directly vs. what needs specialists.
+          {t.scopeHeading}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div
@@ -288,16 +307,10 @@ export function ServicesCatalog() {
             style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
           >
             <p className="text-body-sm font-semibold mb-4" style={{ color: "var(--text-primary)" }}>
-              What I build
+              {t.scopeYesTitle}
             </p>
             <ul className="space-y-2.5">
-              {[
-                "Clean responsive landing pages, personal portfolios, and small business websites",
-                "Modern Next.js & Tailwind CSS builds",
-                "Contact & inquiry forms routed to email or spreadsheets",
-                "Visual refreshes, mobile fixes & basic SEO setup",
-                "Deployment & full GitHub / domain handover",
-              ].map((item) => (
+              {t.scopeYes.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-2.5 text-body-sm"
@@ -314,16 +327,10 @@ export function ServicesCatalog() {
             style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
           >
             <p className="text-body-sm font-semibold mb-4" style={{ color: "var(--text-primary)" }}>
-              Outside current scope
+              {t.scopeNoTitle}
             </p>
             <ul className="space-y-2.5">
-              {[
-                "Complex custom SaaS apps, heavy backend engineering, or payment / checkout systems",
-                "Native iOS / Android apps",
-                "Custom enterprise AI/ML pipelines or large database platforms",
-                "Full brand-identity books, custom illustrations, or paid ads",
-                "Urgent 24-hour rush rebuilds",
-              ].map((item) => (
+              {t.scopeNo.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-2.5 text-body-sm"
@@ -340,12 +347,12 @@ export function ServicesCatalog() {
 
       {/* Process */}
       <section className="mb-20 pt-14 border-t" style={{ borderColor: "var(--border)" }}>
-        <p className="section-label mb-3">Process</p>
+        <p className="section-label mb-3">{t.processLabel}</p>
         <h2 className="font-serif text-h2 mb-8" style={{ color: "var(--text-primary)" }}>
-          From first message to launch.
+          {t.processHeading}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {STUDIO_PROCESS.map((p) => (
+          {process.map((p) => (
             <div
               key={p.step}
               className="rounded-xl border p-6"
@@ -367,12 +374,12 @@ export function ServicesCatalog() {
 
       {/* FAQ */}
       <section className="mb-16 pt-14 border-t" style={{ borderColor: "var(--border)" }}>
-        <p className="section-label mb-3">FAQ</p>
+        <p className="section-label mb-3">{t.faqLabel}</p>
         <h2 className="font-serif text-h2 mb-8" style={{ color: "var(--text-primary)" }}>
-          Common questions before starting.
+          {t.faqHeading}
         </h2>
         <div className="space-y-3 max-w-3xl">
-          {STUDIO_FAQS.map((faq, idx) => {
+          {faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             return (
               <div
@@ -421,13 +428,13 @@ export function ServicesCatalog() {
         style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
       >
         <h2 className="font-serif text-h2 mb-3" style={{ color: "var(--text-primary)" }}>
-          Ready to scope a project?
+          {t.closingHeading}
         </h2>
         <p className="text-body mb-7 max-w-lg mx-auto" style={{ color: "var(--text-secondary)" }}>
-          Tell me what you need and your rough budget—even if you&apos;re still exploring. You&apos;ll get an honest reply within 24–48 hours.
+          {t.closingBody}
         </p>
         <Link href="/start" className="btn-primary">
-          Start a Project
+          {t.closingCta}
           <ArrowRight size={15} />
         </Link>
       </div>

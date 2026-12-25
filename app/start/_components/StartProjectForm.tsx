@@ -13,30 +13,28 @@ import {
   Mail,
   Send,
 } from "lucide-react";
+import { STUDIO_CONFIG } from "@/lib/studio/data";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 import {
-  INQUIRY_BUDGETS,
-  INQUIRY_SOURCES,
-  INQUIRY_TIMELINES,
-  STUDIO_CONFIG,
-} from "@/lib/studio/data";
+  getLocalizedBudgets,
+  getLocalizedSources,
+  getLocalizedTimelines,
+} from "@/lib/i18n/studio-localized";
 import { cn } from "@/lib/utils";
-
-const SERVICE_OPTIONS = [
-  { id: "landing-pages", label: "Portfolio / Landing Page" },
-  { id: "business-websites", label: "Small Business Website" },
-  { id: "website-refresh", label: "Website Refresh / Fixes" },
-  { id: "care-retainer", label: "Monthly Care" },
-  { id: "other", label: "Something Else" },
-] as const;
 
 type FieldErrors = Partial<
   Record<"name" | "email" | "project_summary" | "service_type", string>
 >;
 
 export function StartProjectForm({ initialService }: { initialService?: string }) {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).start;
+  const serviceOptions = t.serviceOptions;
+
   const mappedInitial =
     initialService === "web-development" ? "business-websites" : initialService;
-  const validInitial = SERVICE_OPTIONS.some((s) => s.id === mappedInitial)
+  const validInitial = serviceOptions.some((s) => s.id === mappedInitial)
     ? mappedInitial!
     : "landing-pages";
 
@@ -53,7 +51,9 @@ export function StartProjectForm({ initialService }: { initialService?: string }
   const [copied, setCopied] = useState(false);
   const lastSubmittedRef = useRef<number>(0);
 
-  const budgetOptions = INQUIRY_BUDGETS[market];
+  const budgetOptions = getLocalizedBudgets(market, lang);
+  const timelineOptions = getLocalizedTimelines(lang);
+  const sourceOptions = getLocalizedSources(lang);
 
   const handleMarketChange = (next: "THB" | "USD") => {
     setMarket(next);
@@ -83,12 +83,12 @@ export function StartProjectForm({ initialService }: { initialService?: string }
     const gotcha = String(fd.get("_gotcha") || "").trim();
 
     const nextErrors: FieldErrors = {};
-    if (!name) nextErrors.name = "Please enter your name.";
+    if (!name) nextErrors.name = t.errors.name;
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      nextErrors.email = "Please enter a valid email address.";
+      nextErrors.email = t.errors.email;
     }
     if (projectSummary.length < 10) {
-      nextErrors.project_summary = "Please share a brief description (at least 10 characters).";
+      nextErrors.project_summary = t.errors.summary;
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -129,9 +129,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
         setBudgetRange("");
       } else {
         setServerError(
-          typeof json.error === "string"
-            ? json.error
-            : "Something went wrong. Please email directly."
+          typeof json.error === "string" ? json.error : t.errors.generic
         );
         if (json.fieldErrors && typeof json.fieldErrors === "object") {
           setErrors(json.fieldErrors);
@@ -139,7 +137,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
         setFormState("error");
       }
     } catch {
-      setServerError("Network error. Please try again or email directly.");
+      setServerError(t.errors.network);
       setFormState("error");
     }
   };
@@ -168,14 +166,13 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                 <Send size={24} />
               </div>
               <h2 className="font-serif text-h2 mb-3" style={{ color: "var(--text-primary)" }}>
-                Inquiry received.
+                {t.successTitle}
               </h2>
               <p
                 className="text-body-lg mb-8 max-w-md mx-auto leading-relaxed"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Thanks for sharing your project. I review every brief personally and will reply within{" "}
-                {STUDIO_CONFIG.responseTime} with honest feedback and next steps.
+                {t.successBody}
               </p>
               <div className="flex flex-wrap justify-center gap-3">
                 <button
@@ -183,10 +180,10 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                   onClick={() => setFormState("idle")}
                   className="btn-ghost"
                 >
-                  Submit another inquiry
+                  {t.submitAnother}
                 </button>
                 <Link href="/projects" className="btn-primary">
-                  Browse Selected Work
+                  {t.browseWork}
                   <ArrowRight size={14} />
                 </Link>
               </div>
@@ -208,10 +205,10 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                   className="text-caption uppercase tracking-wider font-medium mb-3"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  What do you need help with? <span style={{ color: "var(--accent)" }}>*</span>
+                  {t.serviceLabel} <span style={{ color: "var(--accent)" }}>*</span>
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {SERVICE_OPTIONS.map((opt) => (
+                  {serviceOptions.map((opt) => (
                     <button
                       key={opt.id}
                       type="button"
@@ -238,7 +235,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                     className="text-caption uppercase tracking-wider font-medium"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    Approximate budget range
+                    {t.budgetLabel}
                   </p>
                   <div
                     className="inline-flex p-0.5 rounded-full border"
@@ -262,27 +259,27 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                             : undefined
                         }
                       >
-                        {m === "THB" ? "Thailand (THB)" : "Intl. (USD)"}
+                        {m === "THB" ? t.marketThb : t.marketUsd}
                       </button>
                     ))}
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {budgetOptions.map((range) => (
+                  {budgetOptions.map(({ value, label }) => (
                     <button
-                      key={range}
+                      key={value}
                       type="button"
-                      aria-pressed={budgetRange === range}
-                      onClick={() => setBudgetRange(budgetRange === range ? "" : range)}
+                      aria-pressed={budgetRange === value}
+                      onClick={() => setBudgetRange(budgetRange === value ? "" : value)}
                       className={cn(
                         "px-3 py-1.5 rounded-full text-caption font-medium border transition-colors",
-                        budgetRange === range
+                        budgetRange === value
                           ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
                           : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50"
                       )}
-                      style={budgetRange === range ? undefined : { background: "var(--bg)" }}
+                      style={budgetRange === value ? undefined : { background: "var(--bg)" }}
                     >
-                      {range}
+                      {label}
                     </button>
                   ))}
                 </div>
@@ -294,24 +291,24 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                   className="text-caption uppercase tracking-wider font-medium mb-3"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  Target timeline
+                  {t.timelineLabel}
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {INQUIRY_TIMELINES.map((t) => (
+                  {timelineOptions.map(({ value, label }) => (
                     <button
-                      key={t}
+                      key={value}
                       type="button"
-                      aria-pressed={timeline === t}
-                      onClick={() => setTimeline(t)}
+                      aria-pressed={timeline === value}
+                      onClick={() => setTimeline(value)}
                       className={cn(
                         "px-3 py-1.5 rounded-full text-caption font-medium border transition-colors",
-                        timeline === t
+                        timeline === value
                           ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
                           : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50"
                       )}
-                      style={timeline === t ? undefined : { background: "var(--bg)" }}
+                      style={timeline === value ? undefined : { background: "var(--bg)" }}
                     >
-                      {t}
+                      {label}
                     </button>
                   ))}
                 </div>
@@ -325,7 +322,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                     className="text-caption uppercase tracking-wider font-medium"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    Your Name <span style={{ color: "var(--accent)" }}>*</span>
+                    {t.nameLabel} <span style={{ color: "var(--accent)" }}>*</span>
                   </label>
                   <input
                     id="start-name"
@@ -333,7 +330,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                     type="text"
                     required
                     maxLength={120}
-                    placeholder="Alex Tan"
+                    placeholder={t.namePlaceholder}
                     onChange={() => errors.name && setErrors((e) => ({ ...e, name: undefined }))}
                     className={inputClass}
                     style={{
@@ -351,7 +348,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                     className="text-caption uppercase tracking-wider font-medium"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    Email <span style={{ color: "var(--accent)" }}>*</span>
+                    {t.emailLabel} <span style={{ color: "var(--accent)" }}>*</span>
                   </label>
                   <input
                     id="start-email"
@@ -359,7 +356,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                     type="email"
                     required
                     maxLength={160}
-                    placeholder="you@company.com"
+                    placeholder={t.emailPlaceholder}
                     onChange={() => errors.email && setErrors((e) => ({ ...e, email: undefined }))}
                     className={inputClass}
                     style={{
@@ -380,14 +377,14 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                     className="text-caption uppercase tracking-wider font-medium"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    Company / Project (Optional)
+                    {t.companyLabel}
                   </label>
                   <input
                     id="start-company"
                     name="company"
                     type="text"
                     maxLength={160}
-                    placeholder="Independent / Startup / Business"
+                    placeholder={t.companyPlaceholder}
                     className={inputClass}
                     style={{
                       background: "var(--bg)",
@@ -403,14 +400,14 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                     className="text-caption uppercase tracking-wider font-medium"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    LINE ID / Phone (Optional)
+                    {t.contactHandleLabel}
                   </label>
                   <input
                     id="start-contact-handle"
                     name="contact_handle"
                     type="text"
                     maxLength={80}
-                    placeholder="@yourline or phone number"
+                    placeholder={t.contactHandlePlaceholder}
                     className={inputClass}
                     style={{
                       background: "var(--bg)",
@@ -428,7 +425,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                   className="text-caption uppercase tracking-wider font-medium"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  How did you find us? (Optional)
+                  {t.sourceLabel}
                 </label>
                 <select
                   id="start-source"
@@ -441,10 +438,10 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                     color: "var(--text-primary)",
                   }}
                 >
-                  <option value="">Select one...</option>
-                  {INQUIRY_SOURCES.map((s) => (
-                    <option key={s} value={s}>
-                      {s}
+                  <option value="">{t.sourcePlaceholder}</option>
+                  {sourceOptions.map(({ value, label }) => (
+                    <option key={value} value={value}>
+                      {label}
                     </option>
                   ))}
                 </select>
@@ -457,7 +454,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                   className="text-caption uppercase tracking-wider font-medium"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  Tell me about the project <span style={{ color: "var(--accent)" }}>*</span>
+                  {t.summaryLabel} <span style={{ color: "var(--accent)" }}>*</span>
                 </label>
                 <textarea
                   id="start-summary"
@@ -465,7 +462,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                   required
                   maxLength={4000}
                   rows={5}
-                  placeholder="What are you trying to build or fix? Any existing website links, key features, or deadlines?"
+                  placeholder={t.summaryPlaceholder}
                   onChange={() =>
                     errors.project_summary &&
                     setErrors((e) => ({ ...e, project_summary: undefined }))
@@ -492,10 +489,10 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                 className="btn-primary w-full justify-center disabled:opacity-60"
               >
                 {formState === "submitting" ? (
-                  <span>Submitting inquiry...</span>
+                  <span>{t.submittingBtn}</span>
                 ) : (
                   <>
-                    Submit Project Brief <ArrowRight size={15} />
+                    {t.submitBtn} <ArrowRight size={15} />
                   </>
                 )}
               </button>
@@ -504,7 +501,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                 className="text-caption text-center"
                 style={{ color: "var(--text-tertiary)" }}
               >
-                Stored securely in Studio Chawin&apos;s inquiry inbox. No spam, no newsletter signups.
+                {t.privacyNote}
               </p>
             </form>
           )}
@@ -520,25 +517,9 @@ export function StartProjectForm({ initialService }: { initialService?: string }
             borderColor: "var(--border)",
           }}
         >
-          <p className="section-label mb-4">What Happens Next</p>
+          <p className="section-label mb-4">{t.nextLabel}</p>
           <ol className="space-y-4">
-            {[
-              {
-                n: "01",
-                t: "Personal review",
-                d: `I read every brief myself and reply within ${STUDIO_CONFIG.responseTime}.`,
-              },
-              {
-                n: "02",
-                t: "15-min project chat",
-                d: "Quick free chat over email, LINE, or a short call to align on pages and confirm fit.",
-              },
-              {
-                n: "03",
-                t: "Written fixed-scope quote",
-                d: "Clear deliverables, timeline, milestone billing, and zero surprise fees.",
-              },
-            ].map((s) => (
+            {t.nextSteps.map((s) => (
               <li key={s.n} className="flex gap-3">
                 <span
                   className="font-mono text-caption font-medium pt-0.5 shrink-0"
@@ -569,7 +550,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
             borderColor: "var(--border)",
           }}
         >
-          <p className="section-label">Prefer Direct Contact?</p>
+          <p className="section-label">{t.directLabel}</p>
           <div className="flex flex-col gap-2.5">
             <a
               href={`mailto:${STUDIO_CONFIG.email}`}
@@ -590,7 +571,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
               }}
             >
               {copied ? <Check size={12} /> : <Copy size={12} />}
-              {copied ? "Copied" : "Copy email"}
+              {copied ? t.copied : t.copyEmail}
             </button>
           </div>
 
@@ -622,11 +603,14 @@ export function StartProjectForm({ initialService }: { initialService?: string }
               rel="noopener noreferrer"
               className="btn-ghost w-full justify-center text-xs mt-2"
             >
-              Book via Fastwork Thailand <ArrowUpRight size={13} />
+              {t.fastworkBtn} <ArrowUpRight size={13} />
             </a>
           ) : (
-            <p className="text-caption pt-2 border-t" style={{ color: "var(--text-tertiary)", borderColor: "var(--border)" }}>
-              Thai clients: escrow booking via Fastwork Thailand is opening soon—mention it in your brief if preferred.
+            <p
+              className="text-caption pt-2 border-t"
+              style={{ color: "var(--text-tertiary)", borderColor: "var(--border)" }}
+            >
+              {t.fastworkNote}
             </p>
           )}
         </div>

@@ -5,11 +5,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { Clock, ArrowRight } from "lucide-react";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
 import type { BlogPost } from "@/lib/types/database";
 
-function formatDate(d: string) {
-  return new Date(d).toLocaleDateString("en-US", {
+function formatDate(d: string, lang: "en" | "th") {
+  return new Date(d).toLocaleDateString(lang === "th" ? "th-TH" : "en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -17,6 +19,8 @@ function formatDate(d: string) {
 }
 
 export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).blog;
   const [activeCategory, setActiveCategory] = useState("All");
 
   const categories = useMemo(() => {
@@ -28,10 +32,10 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
     });
     const ordered = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
     return [
-      { key: "All", count: initialPosts.length },
-      ...ordered.map(([key, count]) => ({ key, count })),
+      { key: "All", label: t.all, count: initialPosts.length },
+      ...ordered.map(([key, count]) => ({ key, label: key, count })),
     ];
-  }, [initialPosts]);
+  }, [initialPosts, t.all]);
 
   const showFeatured = activeCategory === "All";
   const featured = showFeatured ? initialPosts.find((p) => p.is_featured) : undefined;
@@ -80,7 +84,7 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
               </div>
               <div className="p-8 md:p-10 flex flex-col justify-center">
                 <div className="flex flex-wrap items-center gap-2 mb-4">
-                  <span className="badge badge-accent">Featured</span>
+                  <span className="badge badge-accent">{t.featured}</span>
                   {featured.category && (
                     <span className="badge badge-default">{featured.category}</span>
                   )}
@@ -102,10 +106,10 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
                     className="flex items-center gap-1.5 text-caption"
                     style={{ color: "var(--text-tertiary)" }}
                   >
-                    <Clock size={12} /> {featured.reading_time_minutes} min read
+                    <Clock size={12} /> {featured.reading_time_minutes} {t.minRead}
                   </span>
                   <span className="text-caption" style={{ color: "var(--text-tertiary)" }}>
-                    {featured.published_at ? formatDate(featured.published_at) : ""}
+                    {featured.published_at ? formatDate(featured.published_at, lang) : ""}
                   </span>
                 </div>
               </div>
@@ -118,10 +122,11 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
       {categories.length > 2 && (
         <Reveal delay={0.15}>
           <div className="flex flex-wrap gap-2 mb-8">
-            {categories.map(({ key, count }) => (
+            {categories.map(({ key, label, count }) => (
               <button
                 key={key}
                 type="button"
+                aria-pressed={activeCategory === key}
                 onClick={() => setActiveCategory(key)}
                 className={cn(
                   "px-4 py-1.5 rounded-full text-body-sm font-medium border transition-all duration-200 inline-flex items-center gap-2",
@@ -130,7 +135,7 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
                     : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--text-primary)]"
                 )}
               >
-                <span>{key}</span>
+                <span>{label}</span>
                 <span className="text-[11px] opacity-70 tabular-nums">{count}</span>
               </button>
             ))}
@@ -178,7 +183,7 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
                     className="flex items-center gap-1 text-caption"
                     style={{ color: "var(--text-tertiary)" }}
                   >
-                    <Clock size={11} /> {post.reading_time_minutes} min
+                    <Clock size={11} /> {post.reading_time_minutes} {t.min}
                   </span>
                 </div>
                 <h3
@@ -195,10 +200,10 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
                 </p>
                 <div className="flex items-center justify-between mt-auto pt-4 border-t border-[var(--border)]">
                   <span className="text-caption" style={{ color: "var(--text-tertiary)" }}>
-                    {post.published_at ? formatDate(post.published_at) : ""}
+                    {post.published_at ? formatDate(post.published_at, lang) : ""}
                   </span>
                   <span className="btn-text text-[13px]">
-                    Read <ArrowRight size={12} />
+                    {t.read} <ArrowRight size={12} />
                   </span>
                 </div>
               </div>
@@ -207,7 +212,7 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
         ))}
         {initialPosts.length === 0 && (
           <div className="col-span-full py-16 text-center text-[var(--text-tertiary)] italic border border-dashed border-[var(--border)] rounded-xl">
-            No blog posts published yet.
+            {t.empty}
           </div>
         )}
       </StaggerChildren>

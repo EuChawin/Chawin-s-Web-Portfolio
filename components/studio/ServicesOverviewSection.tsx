@@ -1,10 +1,19 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
-import { STUDIO_SERVICES, STUDIO_ADDONS } from "@/lib/studio/data";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
+import { getLocalizedAddons, getLocalizedServices } from "@/lib/i18n/studio-localized";
 import { cn } from "@/lib/utils";
 
 export function ServicesOverviewSection() {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).studio.servicesOverview;
+  const services = getLocalizedServices(lang);
+  const addons = getLocalizedAddons(lang);
+
   return (
     <section
       className="section-padding border-t"
@@ -17,14 +26,14 @@ export function ServicesOverviewSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
             <Reveal>
-              <p className="section-label mb-3">What We Build</p>
+              <p className="section-label mb-3">{t.label}</p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2
                 className="font-serif text-h1 leading-tight mb-3"
                 style={{ color: "var(--text-primary)" }}
               >
-                Focused services built around real outcomes.
+                {t.headline}
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
@@ -32,20 +41,20 @@ export function ServicesOverviewSection() {
                 className="text-body-lg leading-relaxed"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Three straightforward ways to work together—focused purely on clean websites, portfolios, and refreshes.
+                {t.subtitle}
               </p>
             </Reveal>
           </div>
           <Reveal delay={0.16}>
             <Link href="/services" className="btn-text shrink-0">
-              Compare packages & pricing
+              {t.compareCta}
               <ArrowRight size={14} />
             </Link>
           </Reveal>
         </div>
 
         <StaggerChildren className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-          {STUDIO_SERVICES.map((service) => (
+          {services.map((service) => (
             <StaggerItem key={service.slug}>
               <article
                 className="rounded-2xl border p-7 md:p-8 h-full flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-[var(--accent)]/45"
@@ -70,7 +79,11 @@ export function ServicesOverviewSection() {
                         : "badge-default"
                     )}
                   >
-                    {service.availability}
+                    {lang === "th"
+                      ? service.availability === "Available Now"
+                        ? "เปิดรับงาน"
+                        : "เสนอราคาตามขอบเขต"
+                      : service.availability}
                   </span>
                 </div>
 
@@ -115,7 +128,7 @@ export function ServicesOverviewSection() {
                         className="text-[11px] uppercase tracking-wider mb-0.5"
                         style={{ color: "var(--text-tertiary)" }}
                       >
-                        Starting from
+                        {t.startingFrom}
                       </p>
                       <p
                         className="font-serif text-[1.45rem] leading-none tabular-nums"
@@ -143,7 +156,7 @@ export function ServicesOverviewSection() {
                       href={`/services/${service.slug}`}
                       className="btn-text text-[13px]"
                     >
-                      Details & scope
+                      {t.detailsScope}
                       <ArrowRight size={13} />
                     </Link>
                     <Link
@@ -151,7 +164,7 @@ export function ServicesOverviewSection() {
                       className="text-[13px] font-medium hover:underline underline-offset-4"
                       style={{ color: "var(--text-secondary)" }}
                     >
-                      Request quote
+                      {t.requestQuote}
                     </Link>
                   </div>
                 </div>
@@ -162,7 +175,7 @@ export function ServicesOverviewSection() {
 
         {/* Care retainer & Scoping session compact strip */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {STUDIO_ADDONS.map((addon) => (
+          {addons.map((addon) => (
             <div
               key={addon.name}
               className="rounded-xl border px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3"

@@ -1,8 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Github, ExternalLink } from "lucide-react";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
-import { getEngagementMeta } from "@/lib/studio/data";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
+import { getLocalizedEngagementMeta } from "@/lib/i18n/studio-localized";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/lib/types/database";
 
@@ -14,6 +18,9 @@ const CURATED_SLUGS = [
 ];
 
 export function SelectedWorkSection({ projects }: { projects: Project[] }) {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).studio.selectedWork;
+  const tCommon = getTranslations(lang).common;
   const bySlug = new Map(projects.map((p) => [p.slug, p]));
   const curated = CURATED_SLUGS.map((s) => bySlug.get(s)).filter(
     (p): p is Project => Boolean(p)
@@ -29,14 +36,14 @@ export function SelectedWorkSection({ projects }: { projects: Project[] }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <Reveal>
-              <p className="section-label mb-3">Selected Engineering Work</p>
+              <p className="section-label mb-3">{t.label}</p>
             </Reveal>
             <Reveal delay={0.08}>
               <h2
                 className="font-serif text-h1 leading-tight mb-3"
                 style={{ color: "var(--text-primary)" }}
               >
-                Proof of capability, labeled honestly.
+                {t.headline}
               </h2>
             </Reveal>
             <Reveal delay={0.14}>
@@ -44,13 +51,15 @@ export function SelectedWorkSection({ projects }: { projects: Project[] }) {
                 className="text-body-sm md:text-body leading-relaxed"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Every project below states its true origin—whether a hackathon prototype, academic lab build, competition entry, or program capstone. We never disguise personal builds as paid client engagements.
+                {t.subtitle}
               </p>
             </Reveal>
           </div>
           <Reveal delay={0.16}>
             <Link href="/projects" className="btn-text shrink-0">
-              View all {projects.length} projects
+              {t.viewAllPrefix}
+              {projects.length}
+              {t.viewAllSuffix}
               <ArrowRight size={14} />
             </Link>
           </Reveal>
@@ -59,7 +68,7 @@ export function SelectedWorkSection({ projects }: { projects: Project[] }) {
         <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 gap-7">
           {displayProjects.map((project) => {
             const meta = project.metadata as Record<string, unknown> | null;
-            const engagement = getEngagementMeta(meta?.engagement_type);
+            const engagement = getLocalizedEngagementMeta(meta?.engagement_type, lang);
             const chips = Array.from(
               new Set([...(project.tech_stack || []).slice(0, 3)])
             );
@@ -119,9 +128,9 @@ export function SelectedWorkSection({ projects }: { projects: Project[] }) {
 
                       {chips.length > 0 && (
                         <div className="flex flex-wrap gap-1.5 mt-auto">
-                          {chips.map((t) => (
-                            <span key={t} className="tag text-[11px] px-2.5 py-0.5">
-                              {t}
+                          {chips.map((tChip) => (
+                            <span key={tChip} className="tag text-[11px] px-2.5 py-0.5">
+                              {tChip}
                             </span>
                           ))}
                         </div>
@@ -137,7 +146,7 @@ export function SelectedWorkSection({ projects }: { projects: Project[] }) {
                       href={`/projects/${project.slug}`}
                       className="btn-text text-[13px]"
                     >
-                      Read case study
+                      {tCommon.readCaseStudy}
                       <ArrowRight
                         size={13}
                         className="transition-transform group-hover:translate-x-0.5"

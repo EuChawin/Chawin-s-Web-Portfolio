@@ -1,10 +1,11 @@
-import { ArrowLeft, ArrowRight, Clock, Calendar, Eye } from "lucide-react";
+import { Clock, Calendar, Eye } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import type { Metadata } from "next";
 import { getBlogPostBySlug, getPublishedBlogPosts } from "@/lib/supabase/queries";
 import { ViewCounter } from "../_components/ViewCounter";
+import { BlogPostBackLink, BlogPostFooterNav } from "./_components/BlogPostNav";
 import { sanitizeHtml } from "@/lib/security/validation";
 
 export async function generateMetadata({
@@ -79,13 +80,7 @@ export default async function BlogPostPage({
       <ViewCounter slug={slug} />
       <div className="container-main max-w-[720px]">
         <Reveal>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 text-body-sm mb-10 transition-colors hover:text-[var(--accent)]"
-            style={{ color: "var(--text-tertiary)" }}
-          >
-            <ArrowLeft size={14} /> Back to Blog
-          </Link>
+          <BlogPostBackLink variant="text" />
         </Reveal>
 
         {/* Meta */}
@@ -177,72 +172,17 @@ export default async function BlogPostPage({
         {/* Chronological Previous / Next Article navigation */}
         {(prevPost || nextPost) && (
           <Reveal delay={0.28}>
-            <nav
-              aria-label="Article navigation"
-              className="mt-10 pt-8 border-t grid grid-cols-1 sm:grid-cols-2 gap-4"
-              style={{ borderColor: "var(--border)" }}
-            >
-              {prevPost ? (
-                <Link
-                  href={`/blog/${prevPost.slug}`}
-                  className="group rounded-xl border p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/50"
-                  style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border)",
-                    boxShadow: "var(--shadow-sm)",
-                  }}
-                >
-                  <span
-                    className="inline-flex items-center gap-1.5 text-caption uppercase tracking-wider mb-2"
-                    style={{ color: "var(--text-tertiary)" }}
-                  >
-                    <ArrowLeft size={12} /> Previous
-                  </span>
-                  <p
-                    className="font-serif text-lg leading-snug group-hover:text-[var(--accent)] transition-colors"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {prevPost.title}
-                  </p>
-                </Link>
-              ) : (
-                <div />
-              )}
-
-              {nextPost && (
-                <Link
-                  href={`/blog/${nextPost.slug}`}
-                  className="group rounded-xl border p-5 text-left sm:text-right transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/50"
-                  style={{
-                    background: "var(--bg-surface)",
-                    borderColor: "var(--border)",
-                    boxShadow: "var(--shadow-sm)",
-                  }}
-                >
-                  <span
-                    className="inline-flex items-center gap-1.5 text-caption uppercase tracking-wider mb-2 sm:justify-end w-full"
-                    style={{ color: "var(--text-tertiary)" }}
-                  >
-                    Next <ArrowRight size={12} />
-                  </span>
-                  <p
-                    className="font-serif text-lg leading-snug group-hover:text-[var(--accent)] transition-colors"
-                    style={{ color: "var(--text-primary)" }}
-                  >
-                    {nextPost.title}
-                  </p>
-                </Link>
-              )}
-            </nav>
+            <BlogPostFooterNav
+              prevPost={prevPost ? { slug: prevPost.slug, title: prevPost.title } : null}
+              nextPost={nextPost ? { slug: nextPost.slug, title: nextPost.title } : null}
+            />
           </Reveal>
         )}
 
         {/* Back link */}
         <Reveal delay={0.3}>
           <div className="mt-10">
-            <Link href="/blog" className="btn-ghost">
-              ← Back to Blog
-            </Link>
+            <BlogPostBackLink variant="button" />
           </div>
         </Reveal>
       </div>

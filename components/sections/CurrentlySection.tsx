@@ -2,6 +2,8 @@
 
 import { Reveal } from "@/components/ui/Reveal";
 import * as LucideIcons from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { getTranslations } from "@/lib/i18n/translations";
 import type { Currently } from "@/lib/types/database";
 
 const categoryIconMap: Record<string, keyof typeof LucideIcons> = {
@@ -15,6 +17,8 @@ const categoryIconMap: Record<string, keyof typeof LucideIcons> = {
 };
 
 export function CurrentlySection({ items }: { items: Currently[] }) {
+  const { lang } = useLanguage();
+  const t = getTranslations(lang).home.currently;
   if (!items || items.length === 0) return null;
 
   return (
@@ -23,11 +27,11 @@ export function CurrentlySection({ items }: { items: Currently[] }) {
         <div className="max-w-2xl">
           <Reveal>
             <div className="flex items-center gap-4 mb-3">
-              <p className="section-label">Status</p>
+              <p className="section-label">{t.label}</p>
               <div className="flex items-center gap-2">
                 <div className="live-dot" />
                 <span className="text-caption" style={{ color: "var(--text-tertiary)" }}>
-                  Live
+                  {t.live}
                 </span>
               </div>
             </div>
@@ -35,7 +39,7 @@ export function CurrentlySection({ items }: { items: Currently[] }) {
 
           <Reveal delay={0.1}>
             <h2 className="font-serif text-h1 mb-10" style={{ color: "var(--text-primary)" }}>
-              Currently.
+              {t.headline}
             </h2>
           </Reveal>
 
@@ -90,7 +94,7 @@ export function CurrentlySection({ items }: { items: Currently[] }) {
                   borderColor: "var(--border)",
                 }}
               >
-                This section is updated regularly via the CMS.
+                {t.footer}
               </p>
             </div>
           </Reveal>
