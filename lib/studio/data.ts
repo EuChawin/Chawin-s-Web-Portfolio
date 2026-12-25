@@ -5,11 +5,14 @@ export const STUDIO_CONFIG = {
   shortName: "Studio Chawin",
   founderName: "Chawin Phaikeaw",
   founderRole: "Founder & Computer Engineering Student, KMITL",
-  tagline: "Clean, fast websites, landing pages, and portfolios—built simply and honestly.",
+  tagline: "Design-led websites, engineered from scratch — fast, maintainable, and 100% owned by you.",
   location: "Bangkok, Thailand · Working Worldwide",
   email: "europhaikeaw@gmail.com",
   /** Set once your Fastwork Thailand seller profile/gig URL is published. */
   fastworkUrl: null as string | null,
+  /** Set once your official Studio Chawin LINE OA link / ID is ready. */
+  lineUrl: null as string | null,
+  lineId: null as string | null,
   responseTime: "24–48 hours",
   socials: {
     linkedin: "https://www.linkedin.com/in/chawin-phaikeaw-510482319/",
@@ -60,7 +63,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     problem:
       "Many students, creators, and founders either have no website at all or rely on generic link-in-bio pages that don't reflect the quality of their work.",
     approach:
-      "I use modern web frameworks (Next.js and Tailwind CSS) paired with AI-assisted workflows to move quickly, then review typography, mobile responsiveness, and every link myself before handover.",
+      "Every site is custom-built with Next.js and Tailwind CSS—no bloated Wix or WordPress themes—so pages load fast on Thai 4G/5G and stay easy to update. I handle layout, typography, mobile QA, and deployment personally before you approve the live preview.",
     startingThb: "฿4,500",
     startingUsd: "$250",
     rangeThb: "฿4,500 – ฿9,500",
@@ -114,7 +117,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Custom web apps with complex user accounts or heavy backend logic",
       "Urgent 24-hour rush builds with undecided content",
     ],
-    relatedProjectSlugs: ["zebra", "glyco"],
+    relatedProjectSlugs: ["clearloop", "zebra"],
   },
   {
     slug: "business-websites",
@@ -247,7 +250,7 @@ export const STUDIO_SERVICES: StudioService[] = [
       "Security incident response or payment-system debugging",
       "Sites requiring full backend migrations",
     ],
-    relatedProjectSlugs: ["glyco", "spire"],
+    relatedProjectSlugs: ["glyco", "clearloop", "zebra"],
   },
 ];
 
@@ -264,7 +267,7 @@ export const STUDIO_ADDONS = [
     priceThb: "Free (15 min)",
     priceUsd: "Free (15 min)",
     summary:
-      "A quick, no-pressure chat over email, LINE, or a short call to talk through what you need and share a plain written quote.",
+      "A quick, no-pressure chat over email or a short call to talk through what you need and share a plain written quote.",
   },
 ] as const;
 
@@ -273,52 +276,52 @@ export const STUDIO_PROCESS = [
     step: "01",
     title: "Discovery (15 min)",
     description:
-      "Send a short note about what you want to build, your timeline, and your rough budget. We can chat briefly over email, LINE, or a quick call.",
+      "Send a short note about what you want to build, your timeline, and your rough budget. I reply within 24–48 hours with next steps.",
   },
   {
     step: "02",
     title: "Simple Written Quote",
     description:
-      "You get a plain-language scope: which pages are included, timeline, fixed price, and what isn't included—no surprise fees.",
+      "You get a plain-language scope: which pages are included, timeline, fixed price, and revision limits—no surprise fees.",
   },
   {
     step: "03",
     title: "Live Preview Link",
     description:
-      "Once the 50% deposit is set, I build the site and send a real clickable preview link so you can test it on both desktop and phone and request changes.",
+      "Once the 50% deposit is set, I build the site and send a real clickable preview link so you can test desktop and phone layouts before final approval.",
   },
   {
     step: "04",
     title: "Launch & Full Handover",
     description:
-      "After final approval, we connect your domain, deploy to your own hosting account, and hand over the full GitHub repo—plus optional monthly care if you want it.",
+      "After you approve the live preview and settle the remaining 50%, I connect your domain, deploy to your own hosting account, and hand over the full GitHub repo.",
   },
 ] as const;
 
 export const STUDIO_FAQS = [
   {
-    q: "Are you an agency or a solo builder?",
-    a: "Studio Chawin is just me—Chawin Phaikeaw, a Computer Engineering student at KMITL. I'm upfront about how I work: I use modern web frameworks and AI-assisted tools to build cleanly and keep starter prices accessible, while reviewing layouts, mobile responsiveness, forms, and links myself before anything goes live.",
+    q: "Are you an agency or a solo engineer?",
+    a: "Studio Chawin is just me — Chawin Phaikeaw, a Computer Engineering student at KMITL. You work directly with the engineer designing, building, and deploying your site from start to finish. That means faster turnaround, clear accountability, and zero account-manager overhead.",
   },
   {
-    q: "Why are your case studies labeled as Competition, Program, or Hackathon projects?",
-    a: "Transparency matters more than looking bigger than I am. While building Studio Chawin's client track record, I never present personal, academic, or competition projects as paid client engagements. Every project clearly states its real origin.",
+    q: "What makes this different from a cheap template freelancer?",
+    a: "Instead of reskinning slow drag-and-drop themes full of plugin issues, every site is custom-engineered with Next.js and Tailwind CSS for mobile speed, clean SEO structure, and full GitHub/domain ownership — no lock-in.",
   },
   {
     q: "How do hosting and domain costs work?",
-    a: "You own your domain and hosting accounts directly—never locked under mine. For most static landing pages, portfolios, and small business sites, free tiers like Vercel or Netlify are often $0/mo, so your main ongoing cost is just the domain name (around $10–$15/yr).",
+    a: "You own your domain and hosting accounts directly — never locked under mine. For most landing pages, portfolios, and small business sites, free tiers like Vercel or Netlify are $0/mo, so your main ongoing cost is just the domain name (~$10–$15/yr).",
   },
   {
-    q: "What are your payment terms and revision limits?",
-    a: "Direct projects follow a simple 50/50 split: 50% deposit to start and 50% once you approve the live preview before final launch/handover. Packages include 2 rounds of revisions. Thai clients can also book via Fastwork Thailand escrow once the listing is live.",
+    q: "What are your payment terms, methods, and revision limits?",
+    a: "Projects follow a simple 50/50 milestone split: 50% deposit to start and 50% only after you approve the live clickable preview before launch. Packages include 2 structured revision rounds. If a project stops at the concept stage before build work finishes, you never pay the final 50%. Payment options: PromptPay / Thai bank transfer (with written receipt) for Thailand, or Wise / international bank transfer (with invoice) worldwide.",
   },
   {
-    q: "Do you work with both Thai and international clients?",
-    a: "Yes. I speak Thai and English (IELTS 7.0), live in Bangkok (UTC+7), and work smoothly over email, LINE, or async updates across time zones.",
+    q: "Is bilingual Thai + English included, and what if I don't have finished copy?",
+    a: "Base packages include one language (TH or EN). Full bilingual TH+EN switching is available as a +฿3,500 / +$150 add-on (or scoped into Business Pro). Don't have polished copy yet? Share rough bullet points or your Facebook/IG page and I'll organize clear, scannable headlines and sections for you to approve.",
   },
   {
-    q: "How many projects do you take on at once?",
-    a: "To balance studio work well with university, I usually take 1–2 small website projects at a time so every site gets proper attention and finishes on schedule.",
+    q: "How do you handle timelines alongside university?",
+    a: "I take only 1–2 studio projects at a time so every build gets proper focus and meets its agreed schedule. Every project starts with a realistic written timeline before you pay a deposit.",
   },
 ] as const;
 
@@ -376,17 +379,17 @@ export function getEngagementMeta(value: unknown) {
 
 export const INQUIRY_BUDGETS = {
   THB: [
-    "Under ฿5,000",
-    "฿5,000 – ฿10,000",
-    "฿10,000 – ฿18,000",
-    "฿18,000 – ฿25,000",
+    "฿3,500 – ฿6,500",
+    "฿7,000 – ฿10,000",
+    "฿12,000 – ฿18,000",
+    "฿19,000 – ฿25,000",
     "฿25,000+",
     "Not sure yet",
   ],
   USD: [
-    "Under $250",
-    "$250 – $500",
-    "$500 – $850",
+    "$180 – $350",
+    "$350 – $500",
+    "$600 – $850",
     "$850 – $1,200",
     "$1,200+",
     "Not sure yet",

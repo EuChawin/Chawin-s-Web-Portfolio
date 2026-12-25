@@ -4,6 +4,15 @@
 
 /* ─── CSS Custom Properties ─── */
 :root {
+  /* Fonts */
+  --font-inter: 'Inter';
+  --font-instrument-serif: 'Instrument Serif';
+  --font-ibm-plex-sans-thai: 'IBM Plex Sans Thai';
+  --font-jetbrains-mono: 'JetBrains Mono';
+  --font-playfair: 'Playfair Display';
+  --font-cormorant: 'Cormorant Garamond';
+  --font-plus-jakarta: 'Plus Jakarta Sans';
+
   /* Backgrounds */
   --bg:           #FAFAF8;
   --bg-surface:   #F4F3F0;
@@ -37,11 +46,11 @@
   --border:       #2F2E2B;
 
   --text-primary:   #F4F2EC;
-  --text-secondary: #B5B1A8;
-  --text-tertiary:  #8A867E;
+  --text-secondary: #C2BEB5;
+  --text-tertiary:  #A39E95;
 
-  --accent:         #DF7A57;
-  --accent-muted:   rgba(223, 122, 87, 0.14);
+  --accent:         #EA8A68;
+  --accent-muted:   rgba(234, 138, 104, 0.16);
   --btn-primary-bg: #B24C2E;
 
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.25);
@@ -60,16 +69,28 @@
   body {
     background-color: var(--bg);
     color: var(--text-primary);
-    font-family: 'Inter', 'IBM Plex Sans Thai', system-ui, sans-serif;
+    font-family: var(--font-inter), var(--font-ibm-plex-sans-thai), system-ui, sans-serif;
   }
 
-  /* Thai script legibility: prevent clipped vowels/tone marks & awkward tracking */
+  /* Thai script legibility: prevent clipped vowels/tone marks, faux italics, & awkward wrapping */
   html[lang="th"] .leading-none {
     line-height: 1.28;
   }
   html[lang="th"] .font-serif {
     line-height: 1.28;
     letter-spacing: -0.005em;
+  }
+  html[lang="th"] em,
+  html[lang="th"] i,
+  html[lang="th"] .italic {
+    font-style: normal;
+  }
+  html[lang="th"] p,
+  html[lang="th"] h1,
+  html[lang="th"] h2,
+  html[lang="th"] h3,
+  html[lang="th"] li {
+    overflow-wrap: break-word;
   }
   html[lang="th"] .section-label,
   html[lang="th"] .badge {

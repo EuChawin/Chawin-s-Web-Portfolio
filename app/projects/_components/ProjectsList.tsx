@@ -109,6 +109,7 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
               />
               <input
                 type="text"
+                aria-label={t.searchPlaceholder}
                 placeholder={t.searchPlaceholder}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

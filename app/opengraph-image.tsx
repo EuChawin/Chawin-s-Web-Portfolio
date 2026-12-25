@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Studio Chawin — Clean Websites, Landing Pages & Portfolios";
+export const alt = "Chawin Phaikeaw — Computer Engineering Student & Builder";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "baseline", fontSize: 32, fontWeight: 500, letterSpacing: "-0.02em" }}>
-            Studio Chawin
+            Chawin
             <span style={{ color: "#B24C2E" }}>.</span>
           </div>
           <div
@@ -40,7 +40,7 @@ export default function OpenGraphImage() {
               color: "#78716C",
             }}
           >
-            Bangkok · Worldwide
+            Engineering Portfolio
           </div>
         </div>
 
@@ -54,10 +54,10 @@ export default function OpenGraphImage() {
               color: "#1A1917",
             }}
           >
-            Clean, fast websites and portfolios, built simply and honestly.
+            Chawin Phaikeaw
           </div>
-          <div style={{ fontSize: 26, color: "#57534E", lineHeight: 1.4 }}>
-            Landing pages · Personal portfolios · Small business websites
+          <div style={{ fontSize: 28, color: "#57534E", lineHeight: 1.4 }}>
+            Computer Engineering at KMITL · Machine Learning, Software Products & Founder of Studio Chawin
           </div>
         </div>
 
@@ -72,8 +72,8 @@ export default function OpenGraphImage() {
             color: "#78716C",
           }}
         >
-          <div>Founded by Chawin Phaikeaw · Computer Engineering, KMITL</div>
-          <div style={{ color: "#B24C2E", fontWeight: 600 }}>euchawin.vercel.app</div>
+          <div>KMITL · Aalto University (ODOS) · UTokyo GCI World 2026</div>
+          <div style={{ color: "#B24C2E", fontWeight: 600 }}>Bangkok, Thailand</div>
         </div>
       </div>
     ),

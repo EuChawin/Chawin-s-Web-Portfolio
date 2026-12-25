@@ -13,6 +13,7 @@ import {
   Undo, Redo, RemoveFormatting
 } from 'lucide-react'
 import { uploadImageFromEditor } from '@/lib/actions/editor'
+import { sanitizeUrl } from '@/lib/security/validation'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 
@@ -61,7 +62,12 @@ const MenuBar = ({ editor }: { editor: any }) => {
       editor.chain().focus().extendMarkRange('link').unsetLink().run()
       return
     }
-    editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run()
+    const safe = sanitizeUrl(url, { allowMailto: true })
+    if (!safe) {
+      window.alert('Please enter a valid http://, https://, or mailto: URL.')
+      return
+    }
+    editor.chain().focus().extendMarkRange('link').setLink({ href: safe }).run()
   }
 
   const Button = ({ onClick, isActive = false, disabled = false, children, title }: any) => (

@@ -1,22 +1,37 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Github, Linkedin, Instagram, Mail } from "lucide-react";
 import { STUDIO_CONFIG } from "@/lib/studio/data";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
 
-const socialLinks = [
-  { icon: Linkedin, href: STUDIO_CONFIG.socials.linkedin, label: "LinkedIn" },
-  { icon: Github, href: STUDIO_CONFIG.socials.github, label: "GitHub" },
-  { icon: Instagram, href: STUDIO_CONFIG.socials.instagram, label: "Instagram" },
-  { icon: Mail, href: `mailto:${STUDIO_CONFIG.email}`, label: "Email" },
-];
-
 export function Footer() {
   const year = new Date().getFullYear();
+  const pathname = usePathname();
   const { lang } = useLanguage();
   const t = getTranslations(lang).footer;
+  const isStudio =
+    pathname === "/studio" ||
+    pathname.startsWith("/studio/") ||
+    pathname === "/demos" ||
+    pathname.startsWith("/services") ||
+    pathname.startsWith("/start");
+
+  // Keep personal Instagram off Studio commercial footer for cleaner brand separation
+  const socialLinks = isStudio
+    ? [
+        { icon: Linkedin, href: STUDIO_CONFIG.socials.linkedin, label: "LinkedIn" },
+        { icon: Github, href: STUDIO_CONFIG.socials.github, label: "GitHub" },
+        { icon: Mail, href: `mailto:${STUDIO_CONFIG.email}`, label: "Email" },
+      ]
+    : [
+        { icon: Linkedin, href: STUDIO_CONFIG.socials.linkedin, label: "LinkedIn" },
+        { icon: Github, href: STUDIO_CONFIG.socials.github, label: "GitHub" },
+        { icon: Instagram, href: STUDIO_CONFIG.socials.instagram, label: "Instagram" },
+        { icon: Mail, href: `mailto:${STUDIO_CONFIG.email}`, label: "Email" },
+      ];
 
   const footerGroups = [
     {
@@ -36,6 +51,7 @@ export function Footer() {
         { href: "/projects", label: t.links.projects },
         { href: "/blog", label: t.links.blog },
         { href: "/about", label: t.links.about },
+        { href: "/gallery", label: lang === "th" ? "แกลเลอรี" : "Gallery" },
       ],
     },
     {
@@ -61,11 +77,12 @@ export function Footer() {
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-12 mb-12">
           <div className="max-w-xs">
             <Link
-              href="/"
+              href={isStudio ? "/studio" : "/"}
               className="font-serif text-2xl"
               style={{ color: "var(--text-primary)" }}
             >
-              Chawin<span style={{ color: "var(--accent)" }}>.</span>
+              {isStudio ? "Studio Chawin" : "Chawin"}
+              <span style={{ color: "var(--accent)" }}>.</span>
             </Link>
             <p
               className="mt-2.5 text-body-sm leading-relaxed"
@@ -82,7 +99,7 @@ export function Footer() {
                   target={href.startsWith("mailto:") ? undefined : "_blank"}
                   rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                   aria-label={label}
-                  className="flex items-center justify-center w-9 h-9 rounded-md border transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className="flex items-center justify-center w-10 h-10 rounded-md border transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--accent)]"
                   style={{
                     borderColor: "var(--border)",
                     color: "var(--text-secondary)",
@@ -118,13 +135,11 @@ export function Footer() {
 
         <div className="divider mb-6" />
 
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <p className="text-body-sm" style={{ color: "var(--text-tertiary)" }}>
-            {t.copyright.replace("{year}", String(year))}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-caption" style={{ color: "var(--text-tertiary)" }}>
+          <p>
+            © {year} {STUDIO_CONFIG.founderName} · {STUDIO_CONFIG.name}
           </p>
-          <p className="text-body-sm" style={{ color: "var(--text-tertiary)" }}>
-            {t.tagline}
-          </p>
+          <p>{STUDIO_CONFIG.location}</p>
         </div>
       </div>
     </footer>

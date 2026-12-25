@@ -23,6 +23,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
+import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
 import { formatDateRange } from "@/lib/utils/format";
 import type { Activity } from "@/lib/types/database";
@@ -52,6 +53,8 @@ function getCategoryMeta(type: string) {
 }
 
 export function ActivitiesList({ initialActivities }: { initialActivities: Activity[] }) {
+  const { lang } = useLanguage();
+  const isTh = lang === "th";
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
 
@@ -98,7 +101,8 @@ export function ActivitiesList({ initialActivities }: { initialActivities: Activ
             />
             <input
               type="text"
-              placeholder="Search activities or organizations..."
+              aria-label={isTh ? "ค้นหากิจกรรมหรือองค์กร" : "Search activities or organizations"}
+              placeholder={isTh ? "ค้นหากิจกรรมหรือองค์กร..." : "Search activities or organizations..."}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 rounded-lg border text-body-sm outline-none transition-all duration-200 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
@@ -140,7 +144,7 @@ export function ActivitiesList({ initialActivities }: { initialActivities: Activ
           <Reveal>
             <div className="flex items-center gap-2 mb-6">
               <Sparkles size={14} style={{ color: "var(--accent)" }} />
-              <p className="section-label">Featured Highlights</p>
+              <p className="section-label">{isTh ? "ไฮไลต์เด่น" : "Featured Highlights"}</p>
             </div>
           </Reveal>
           <StaggerChildren className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
@@ -158,7 +162,7 @@ export function ActivitiesList({ initialActivities }: { initialActivities: Activ
         <div>
           {featured.length > 0 && (
             <Reveal>
-              <p className="section-label mb-6">All Experiences</p>
+              <p className="section-label mb-6">{isTh ? "ประสบการณ์ทั้งหมด" : "All Experiences"}</p>
             </Reveal>
           )}
           <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
@@ -196,6 +200,8 @@ export function ActivitiesList({ initialActivities }: { initialActivities: Activ
 }
 
 function FeaturedActivityCard({ activity }: { activity: Activity }) {
+  const { lang } = useLanguage();
+  const isTh = lang === "th";
   const [expanded, setExpanded] = useState(false);
   const { label, Icon } = getCategoryMeta(activity.type);
   const dateRange = formatDateRange(activity.start_date, activity.end_date);
@@ -276,7 +282,7 @@ function FeaturedActivityCard({ activity }: { activity: Activity }) {
                 onClick={() => setExpanded((prev) => !prev)}
                 className="mt-1.5 text-xs font-medium text-[var(--accent)] hover:opacity-75 transition-opacity"
               >
-                {expanded ? "Show less" : "Read more"}
+                {expanded ? (isTh ? "ย่อลง" : "Show less") : (isTh ? "อ่านเพิ่มเติม" : "Read more")}
               </button>
             )}
           </div>
@@ -290,7 +296,7 @@ function FeaturedActivityCard({ activity }: { activity: Activity }) {
               rel="noopener noreferrer"
               className="btn-text text-[13px] inline-flex items-center gap-1"
             >
-              View details
+              {isTh ? "ดูรายละเอียด" : "View details"}
               <ArrowUpRight size={14} />
             </a>
           </div>
@@ -307,6 +313,8 @@ function ActivityCard({
   activity: Activity;
   featured?: boolean;
 }) {
+  const { lang } = useLanguage();
+  const isTh = lang === "th";
   const [expanded, setExpanded] = useState(false);
   const { label, Icon } = getCategoryMeta(activity.type);
   const dateRange = formatDateRange(activity.start_date, activity.end_date);
@@ -404,7 +412,7 @@ function ActivityCard({
                 onClick={() => setExpanded((prev) => !prev)}
                 className="self-start mt-2 text-xs font-medium text-[var(--accent)] hover:opacity-75 transition-opacity"
               >
-                {expanded ? "Show less" : "Read more"}
+                {expanded ? (isTh ? "ย่อลง" : "Show less") : (isTh ? "อ่านเพิ่มเติม" : "Read more")}
               </button>
             )}
           </div>
@@ -421,7 +429,7 @@ function ActivityCard({
               rel="noopener noreferrer"
               className="btn-text text-[13px] inline-flex items-center gap-1"
             >
-              View details
+              {isTh ? "ดูรายละเอียด" : "View details"}
               <ArrowUpRight size={14} />
             </a>
           </div>

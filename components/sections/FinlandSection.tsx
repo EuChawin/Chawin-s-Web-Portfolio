@@ -67,7 +67,6 @@ export function FinlandSection() {
               src="/images/finland/aalto-finland.jpg"
               alt="ODOS Program at Aalto University, Finland"
               fill
-              priority
               sizes="(max-width: 1200px) 100vw, 1200px"
               className="object-cover"
             />

@@ -130,18 +130,12 @@ export function ServicesOverviewSection() {
                       >
                         {t.startingFrom}
                       </p>
-                      <p
-                        className="font-serif text-[1.45rem] leading-none tabular-nums"
-                        style={{ color: "var(--text-primary)" }}
-                      >
-                        {service.startingThb}{" "}
-                        <span
-                          className="font-sans text-body-sm font-normal"
-                          style={{ color: "var(--text-tertiary)" }}
-                        >
-                          / {service.startingUsd}
-                        </span>
-                      </p>
+                    <p
+                      className="font-serif text-[1.45rem] leading-none tabular-nums"
+                      style={{ color: "var(--text-primary)" }}
+                    >
+                      {lang === "th" ? service.startingThb : service.startingUsd}
+                    </p>
                     </div>
                     <span
                       className="text-caption tabular-nums"
@@ -203,13 +197,7 @@ export function ServicesOverviewSection() {
                   className="text-body-sm font-medium tabular-nums"
                   style={{ color: "var(--accent)" }}
                 >
-                  {addon.priceThb}
-                </p>
-                <p
-                  className="text-caption tabular-nums"
-                  style={{ color: "var(--text-tertiary)" }}
-                >
-                  {addon.priceUsd}
+                  {lang === "th" ? addon.priceThb : addon.priceUsd}
                 </p>
               </div>
             </div>

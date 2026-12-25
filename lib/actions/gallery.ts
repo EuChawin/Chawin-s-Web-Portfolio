@@ -22,12 +22,30 @@ const GALLERY_MIMES = [
   'video/mp4',
   'video/webm',
 ]
+const MIME_TO_EXT: Record<string, string> = {
+  'image/webp': 'webp',
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/gif': 'gif',
+  'video/mp4': 'mp4',
+  'video/webm': 'webm',
+}
 const MAX_GALLERY_BYTES = 20 * 1024 * 1024
 
-function extractGalleryPath(fileUrl: string): string | null {
-  const parts = fileUrl.split('/gallery-images/')
-  if (parts.length < 2) return null
-  return parts[1].split('?')[0] || null
+function extractGalleryLocation(fileUrl: string): { bucket: 'gallery-images' | 'gallery-private'; path: string } | null {
+  if (!fileUrl) return null
+  if (fileUrl.includes('/gallery-private/')) {
+    const p = fileUrl.split('/gallery-private/')[1]?.split('?')[0]
+    return p ? { bucket: 'gallery-private', path: p } : null
+  }
+  if (fileUrl.includes('/gallery-images/')) {
+    const p = fileUrl.split('/gallery-images/')[1]?.split('?')[0]
+    return p ? { bucket: 'gallery-images', path: p } : null
+  }
+  if (fileUrl.startsWith('private/')) {
+    return { bucket: 'gallery-private', path: fileUrl.split('?')[0] }
+  }
+  return null
 }
 
 // ─── Categories ─────────────────────────────────────────────────────────────
@@ -129,16 +147,18 @@ export async function uploadGalleryItem(formData: FormData) {
   if (!check.ok) return { error: check.error }
 
   const isPublic = formData.get('is_public') === 'true'
+  const bucket = isPublic ? 'gallery-images' : 'gallery-private'
   const subfolder = isPublic ? 'public' : 'private'
 
   const date = new Date()
   const yearMonth = `${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, '0')}`
-  const rawExt = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8) || 'bin'
-  const fileName = `${crypto.randomUUID()}.${rawExt}`
+  const safeExt = MIME_TO_EXT[file.type] || 'bin'
+  const fileName = `${crypto.randomUUID()}.${safeExt}`
   const path = `${subfolder}/${yearMonth}/${fileName}`
 
-  const result = await uploadFile('gallery-images', path, file, file.type)
+  const result = await uploadFile(bucket, path, file, file.type)
   if ('error' in result) return { error: safeActionError('uploadGalleryItem.upload', result.error) }
+  const storedUrl = isPublic ? result.url : path
 
   const categoryIdRaw = String(formData.get('category_id') || '').trim()
   const category_id = categoryIdRaw && isValidUuid(categoryIdRaw) ? categoryIdRaw : null
@@ -148,8 +168,8 @@ export async function uploadGalleryItem(formData: FormData) {
     .insert({
       title: String(formData.get('title') || '').trim().slice(0, 200) || undefined,
       description: String(formData.get('description') || '').trim().slice(0, 2000) || undefined,
-      file_url: result.url,
-      thumbnail_url: result.url,
+      file_url: storedUrl,
+      thumbnail_url: storedUrl,
       file_type: file.type.startsWith('video/') ? 'video' : 'image',
       category: String(formData.get('category') || '').trim().slice(0, 80) || undefined,
       category_id,
@@ -212,9 +232,9 @@ export async function deleteGalleryItem(id: string) {
 
   if (item?.file_url) {
     try {
-      const path = extractGalleryPath(item.file_url)
-      if (path) {
-        await supabase.storage.from('gallery-images').remove([path])
+      const loc = extractGalleryLocation(item.file_url)
+      if (loc) {
+        await supabase.storage.from(loc.bucket).remove([loc.path])
       }
     } catch (e) {
       console.error('[deleteGalleryItem] Failed to delete file from storage', e)
@@ -243,11 +263,19 @@ export async function bulkDeleteGalleryItems(ids: string[]) {
 
   if (items && items.length > 0) {
     try {
-      const pathsToRemove = items
-        .map((item) => extractGalleryPath(item.file_url))
-        .filter((p): p is string => Boolean(p))
-      if (pathsToRemove.length > 0) {
-        await supabase.storage.from('gallery-images').remove(pathsToRemove)
+      const publicPaths: string[] = []
+      const privatePaths: string[] = []
+      for (const item of items) {
+        const loc = extractGalleryLocation(item.file_url)
+        if (!loc) continue
+        if (loc.bucket === 'gallery-private') privatePaths.push(loc.path)
+        else publicPaths.push(loc.path)
+      }
+      if (publicPaths.length > 0) {
+        await supabase.storage.from('gallery-images').remove(publicPaths)
+      }
+      if (privatePaths.length > 0) {
+        await supabase.storage.from('gallery-private').remove(privatePaths)
       }
     } catch (e) {
       console.error('[bulkDeleteGalleryItems] Failed to bulk delete storage files', e)

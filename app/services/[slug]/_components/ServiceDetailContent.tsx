@@ -335,6 +335,30 @@ export function ServiceDetailContent({
             </div>
           </section>
         )}
+
+        {/* Closing Quote CTA */}
+        <section
+          className="mt-16 rounded-2xl border p-8 md:p-10 text-center"
+          style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
+        >
+          <h2 className="font-serif text-h2 mb-3" style={{ color: "var(--text-primary)" }}>
+            {lang === "th" ? "พร้อมเริ่มโปรเจกต์นี้หรือยังครับ?" : "Ready to scope your website?"}
+          </h2>
+          <p className="text-body mb-6 max-w-lg mx-auto" style={{ color: "var(--text-secondary)" }}>
+            {lang === "th"
+              ? "ส่งรายละเอียดสั้น ๆ มาได้เลย ผมจะตอบกลับพร้อมขอบเขตงานและใบเสนอราคาชัดเจนภายใน 24–48 ชั่วโมง"
+              : "Share a quick note about your site and timeline. You'll get a clear written scope and fixed quote within 24–48 hours."}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link href={`/start?service=${service.slug}`} className="btn-primary">
+              {t.services.requestQuote}
+              <ArrowRight size={14} />
+            </Link>
+            <Link href="/demos" className="btn-ghost">
+              {lang === "th" ? "ดูตัวอย่างเว็บไซต์จริง" : "Explore Live Demos"}
+            </Link>
+          </div>
+        </section>
       </div>
     </div>
   );

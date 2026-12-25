@@ -17,10 +17,10 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Chawin Phaikeaw — Computer Engineering Student & Founder of Studio Chawin",
+    absolute: "Chawin Phaikeaw — Computer Engineering Student & Builder",
   },
   description:
-    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL, founder of Studio Chawin, builder, and international program participant.",
+    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL building ML systems, software products, and design-led websites via Studio Chawin.",
 };
 
 export const revalidate = 3600;
@@ -38,13 +38,13 @@ export default async function HomePage() {
     <>
       <HeroSection profile={profile} />
       <MilestonesStrip profile={profile} />
-      <StudioHomeBand />
+      <FeaturedProjectsSection projects={featuredProjects} />
       <StorytellingSection />
       <FinlandSection />
       <TimelineSection items={timelineItems} />
       <RecommendationsPreviewSection />
       <CurrentlySection items={currentlyItems} />
-      <FeaturedProjectsSection projects={featuredProjects} />
+      <StudioHomeBand />
     </>
   );
 }

@@ -12,9 +12,9 @@ import type { Project } from "@/lib/types/database";
 
 const CURATED_SLUGS = [
   "clearloop",
-  "telecom-predictive-retention",
-  "home-credit-default-risk",
-  "weathera",
+  "glyco",
+  "zebra",
+  "spire",
 ];
 
 export function SelectedWorkSection({ projects }: { projects: Project[] }) {
@@ -29,7 +29,8 @@ export function SelectedWorkSection({ projects }: { projects: Project[] }) {
 
   return (
     <section
-      className="section-padding border-t"
+      id="work"
+      className="section-padding border-t scroll-mt-16"
       style={{ borderColor: "var(--border)" }}
     >
       <div className="container-main">

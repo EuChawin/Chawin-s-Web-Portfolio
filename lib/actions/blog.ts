@@ -9,6 +9,7 @@ import {
   isValidUuid,
   safeParseStringArray,
   validateUploadFile,
+  sanitizeHtml,
   safeActionError,
 } from '@/lib/security/validation'
 
@@ -26,7 +27,7 @@ export async function createBlogPost(formData: FormData) {
   const slug = generateSlug(String(formData.get('slug') || title))
   if (!slug) return { error: 'Invalid slug.' }
 
-  const content = String(formData.get('content') || '').slice(0, 100_000)
+  const content = sanitizeHtml(String(formData.get('content') || '').slice(0, 100_000))
 
   const coverFile = formData.get('cover_image') as File | null
   let cover_image_url: string | undefined
@@ -84,7 +85,7 @@ export async function updateBlogPost(id: string, formData: FormData) {
   const slug = generateSlug(String(formData.get('slug') || title))
   if (!slug) return { error: 'Invalid slug.' }
 
-  const content = String(formData.get('content') || '').slice(0, 100_000)
+  const content = sanitizeHtml(String(formData.get('content') || '').slice(0, 100_000))
 
   const coverFile = formData.get('cover_image') as File | null
   let cover_image_url: string | undefined

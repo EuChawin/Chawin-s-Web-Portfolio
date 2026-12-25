@@ -1,7 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/auth/admin'
 import { isValidUuid, safeActionError } from '@/lib/security/validation'
 
@@ -22,7 +22,7 @@ export async function updateInquiryStatus(
   if (!ALLOWED_STATUSES.has(status)) return { error: 'Invalid status value.' }
 
   try {
-    const supabase = createAdminClient()
+    const supabase = await createClient()
     const payload: Record<string, unknown> = { status }
     if (typeof notes === 'string') {
       payload.notes = notes.trim().slice(0, 4000) || null
@@ -53,7 +53,7 @@ export async function deleteInquiry(
   if (!isValidUuid(id)) return { error: 'Invalid inquiry ID.' }
 
   try {
-    const supabase = createAdminClient()
+    const supabase = await createClient()
     const { error } = await supabase.from('inquiries').delete().eq('id', id)
     if (error) return { error: safeActionError('inquiries:delete', error) }
 

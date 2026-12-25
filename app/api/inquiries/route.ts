@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
+import {
+  isValidEmail,
+  sanitizeUrl,
+  stripHeaderNewlines,
+  verifyTurnstileToken,
+} from "@/lib/security/validation";
 
 const ALLOWED_SERVICES = new Set([
   "landing-pages",
@@ -15,12 +21,17 @@ const ALLOWED_SERVICES = new Set([
 ]);
 
 const ALLOWED_MARKETS = new Set(["THB", "USD"]);
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MAX_BODY_BYTES = 32_768;
 
 function cleanString(value: unknown, maxLen: number): string {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLen);
+}
+
+function normalizeOptionalUrl(raw: string): string | null {
+  if (!raw) return null;
+  const candidate = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  return sanitizeUrl(candidate);
 }
 
 export async function POST(request: Request) {
@@ -40,9 +51,18 @@ export async function POST(request: Request) {
     );
   }
 
+  const contentLength = Number(request.headers.get("content-length") || "0");
+  if (contentLength > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Payload too large." }, { status: 413 });
+  }
+
   let body: Record<string, unknown>;
   try {
-    const parsed = await request.json();
+    const rawText = await request.text();
+    if (rawText.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "Payload too large." }, { status: 413 });
+    }
+    const parsed = JSON.parse(rawText);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
       return NextResponse.json({ error: "Invalid request payload." }, { status: 400 });
     }
@@ -56,14 +76,23 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true, id: "accepted" }, { status: 201 });
   }
 
-  const name = cleanString(body.name, 120);
+  const turnstileOk = await verifyTurnstileToken(body.turnstile_token);
+  if (!turnstileOk) {
+    return NextResponse.json(
+      { error: "Verification failed. Please try again." },
+      { status: 400 }
+    );
+  }
+
+  const name = stripHeaderNewlines(cleanString(body.name, 120));
   const email = cleanString(body.email, 160);
   const company = cleanString(body.company, 160) || null;
   const contactHandle = cleanString(body.contact_handle, 80) || null;
   const businessType = cleanString(body.business_type, 80) || null;
   const preferredLanguage = cleanString(body.preferred_language, 40) || null;
-  const referenceUrl = cleanString(body.reference_url, 400) || null;
-  const serviceType = cleanString(body.service_type, 40) || "landing-pages";
+  const rawReferenceUrl = cleanString(body.reference_url, 400);
+  const referenceUrl = normalizeOptionalUrl(rawReferenceUrl);
+  const serviceType = stripHeaderNewlines(cleanString(body.service_type, 40) || "landing-pages");
   const market = cleanString(body.market, 10) === "USD" ? "USD" : "THB";
   const budgetRange = cleanString(body.budget_range, 80) || null;
   const timeline = cleanString(body.timeline, 80) || null;
@@ -81,7 +110,7 @@ export async function POST(request: Request) {
 
   const fieldErrors: Record<string, string> = {};
   if (!name) fieldErrors.name = "Please enter your name.";
-  if (!email || !EMAIL_REGEX.test(email)) {
+  if (!email || !isValidEmail(email)) {
     fieldErrors.email = "Please enter a valid email address.";
   }
   if (!ALLOWED_SERVICES.has(serviceType)) {
@@ -136,9 +165,12 @@ export async function POST(request: Request) {
       );
     }
 
-    // Best-effort email notification via existing Formspree endpoint
+    const formspreeEndpoint =
+      process.env.FORMSPREE_ENDPOINT?.trim() || "https://formspree.io/f/mpqerpgb";
+
+    // Best-effort email notification via server-side Formspree endpoint
     try {
-      await fetch("https://formspree.io/f/mpqerpgb", {
+      await fetch(formspreeEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -160,6 +192,7 @@ export async function POST(request: Request) {
           source_channel: sourceChannel || "—",
           message: projectSummary,
         }),
+        signal: AbortSignal.timeout(5000),
       });
     } catch (notifyErr) {
       console.error("[inquiries:formspree-notify]", notifyErr);

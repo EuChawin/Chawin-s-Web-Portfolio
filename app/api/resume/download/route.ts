@@ -1,7 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getActiveResumeFile } from '@/lib/supabase/queries'
+import { createAdminClient } from '@/lib/supabase/admin'
 import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit'
 import { sanitizeFilename } from '@/lib/security/validation'
+
+function extractResumeObjectPath(fileUrl: string): string | null {
+  if (!fileUrl) return null
+  const trimmed = fileUrl.trim()
+  if (!trimmed.startsWith('http')) {
+    return trimmed.replace(/^\/+/, '').split('?')[0] || null
+  }
+  const marker = '/resume-files/'
+  const idx = trimmed.indexOf(marker)
+  if (idx === -1) return null
+  return trimmed.slice(idx + marker.length).split('?')[0] || null
+}
 
 export async function GET(request: NextRequest) {
   const ip = getClientIp(request)
@@ -21,42 +34,40 @@ export async function GET(request: NextRequest) {
     return new NextResponse('No active resume found', { status: 404 })
   }
 
-  const supabaseBase = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, '')
-  const expectedPrefix = supabaseBase
-    ? `${supabaseBase}/storage/v1/object/public/resume-files/`
-    : null
-
-  if (!expectedPrefix || !activeResume.file_url.startsWith(expectedPrefix)) {
+  const objectPath = extractResumeObjectPath(activeResume.file_url)
+  if (!objectPath) {
     console.error('[api/resume/download] Rejected unexpected resume URL')
     return new NextResponse('Resume unavailable', { status: 404 })
   }
 
+  const safeName = sanitizeFilename(
+    activeResume.file_name || 'Chawin_Phaikeaw_Resume.pdf',
+    'Chawin_Phaikeaw_Resume.pdf'
+  )
+  const fileName = safeName.toLowerCase().endsWith('.pdf')
+    ? safeName
+    : `${safeName}.pdf`
+
   try {
-    const fileRes = await fetch(activeResume.file_url)
-    if (!fileRes.ok) {
+    const supabase = createAdminClient()
+    const { data, error } = await supabase.storage
+      .from('resume-files')
+      .createSignedUrl(objectPath, 60, { download: fileName })
+
+    if (error || !data?.signedUrl) {
+      console.error('[api/resume/download] Signed URL error:', error)
       return new NextResponse('Resume unavailable', { status: 502 })
     }
 
-    const pdfBytes = await fileRes.arrayBuffer()
-    const safeName = sanitizeFilename(
-      activeResume.file_name || 'Chawin_Phaikeaw_Resume.pdf',
-      'Chawin_Phaikeaw_Resume.pdf'
-    )
-    const fileName = safeName.toLowerCase().endsWith('.pdf')
-      ? safeName
-      : `${safeName}.pdf`
-
-    return new NextResponse(pdfBytes, {
-      status: 200,
+    return NextResponse.redirect(data.signedUrl, {
+      status: 302,
       headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `attachment; filename="${fileName}"`,
+        'Cache-Control': 'private, no-store',
         'X-Content-Type-Options': 'nosniff',
-        'Cache-Control': 'public, max-age=300',
       },
     })
   } catch (err) {
-    console.error('[api/resume/download] Fetch error:', err)
+    console.error('[api/resume/download] Unexpected error:', err)
     return new NextResponse('Resume unavailable', { status: 502 })
   }
 }

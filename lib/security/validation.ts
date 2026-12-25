@@ -1,7 +1,12 @@
+import sanitizeHtmlLib from 'sanitize-html'
+
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
+
+// Disallows ?, &, quotes, whitespace, and control chars to prevent mailto: parameter injection
+export const SAFE_EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
 
 export function isValidUuid(value: unknown): value is string {
   return typeof value === 'string' && UUID_REGEX.test(value)
@@ -14,6 +19,14 @@ export function isValidSlug(value: unknown): value is string {
     value.length <= 150 &&
     SLUG_REGEX.test(value)
   )
+}
+
+export function isValidEmail(value: string): boolean {
+  return value.length <= 160 && SAFE_EMAIL_REGEX.test(value)
+}
+
+export function stripHeaderNewlines(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim()
 }
 
 export function sanitizeUrl(
@@ -85,37 +98,76 @@ export function sanitizeFilename(name: string, fallback = 'file'): string {
 }
 
 /**
- * Defense-in-depth HTML sanitizer for trusted rich-text blog posts rendered
- * via dangerouslySetInnerHTML. Strips active content tags, event handlers,
- * and dangerous URI schemes.
+ * Parser-based allowlist HTML sanitizer for TipTap rich-text blog content.
+ * Safe for both write-time storage and render-time defense-in-depth.
  */
 export function sanitizeHtml(html: string): string {
   if (!html) return ''
 
-  let out = html
-  // Remove dangerous block tags and their contents
-  out = out.replace(
-    /<\s*(script|iframe|object|embed|style|form|applet|noscript)\b[^>]*>[\s\S]*?<\s*\/\s*\1\s*>/gi,
-    ''
-  )
-  // Remove self-closing / unclosed dangerous tags
-  out = out.replace(
-    /<\s*(script|iframe|object|embed|style|form|base|meta|link|applet)\b[^>]*\/?>/gi,
-    ''
-  )
-  // Remove inline event handlers (on*="...", on*='...', on*=value)
-  out = out.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-  // Remove javascript:, vbscript:, and data:text/html URIs in href/src/xlink:href/formaction
-  out = out.replace(
-    /\s+(href|src|xlink:href|formaction|action)\s*=\s*("|\')\s*(?:javascript:|vbscript:|data\s*:\s*text\/html)[^"']*\2/gi,
-    ' $1="#"'
-  )
-  out = out.replace(
-    /\s+(href|src|xlink:href|formaction|action)\s*=\s*(?:javascript:|vbscript:|data\s*:\s*text\/html)[^\s>]*/gi,
-    ' $1="#"'
-  )
+  return sanitizeHtmlLib(html, {
+    allowedTags: [
+      'p', 'br', 'hr',
+      'h1', 'h2', 'h3', 'h4',
+      'ul', 'ol', 'li',
+      'blockquote', 'pre', 'code',
+      'strong', 'b', 'em', 'i', 'u', 's',
+      'a', 'img',
+      'table', 'thead', 'tbody', 'tr', 'th', 'td',
+      'span', 'div', 'figure', 'figcaption',
+    ],
+    allowedAttributes: {
+      a: ['href', 'title', 'target', 'rel', 'class'],
+      img: ['src', 'alt', 'title', 'width', 'height', 'class', 'loading'],
+      code: ['class'],
+      pre: ['class'],
+      span: ['class'],
+      div: ['class'],
+      p: ['class'],
+      h1: ['class', 'id'],
+      h2: ['class', 'id'],
+      h3: ['class', 'id'],
+      h4: ['class', 'id'],
+      th: ['colspan', 'rowspan', 'class'],
+      td: ['colspan', 'rowspan', 'class'],
+      figure: ['class'],
+      figcaption: ['class'],
+    },
+    allowedSchemes: ['http', 'https', 'mailto'],
+    allowedSchemesByTag: {
+      img: ['http', 'https'],
+      a: ['http', 'https', 'mailto'],
+    },
+    allowProtocolRelative: false,
+    transformTags: {
+      a: sanitizeHtmlLib.simpleTransform('a', {
+        rel: 'noopener noreferrer',
+      }, true),
+    },
+  })
+}
 
-  return out
+export async function verifyTurnstileToken(token: unknown): Promise<boolean> {
+  const secret = process.env.TURNSTILE_SECRET_KEY?.trim()
+  if (!secret) return true // Optional until Turnstile keys are configured
+  if (typeof token !== 'string' || token.trim().length === 0) return false
+
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret, response: token.trim() }),
+      signal: AbortSignal.timeout(5000),
+    })
+    if (!res.ok) return false
+    const data = (await res.json()) as { success?: boolean }
+    return Boolean(data.success)
+  } catch {
+    return false
+  }
+}
+
+export function escapeJsonLd(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, '\\u003c')
 }
 
 export function safeActionError(context: string, error: unknown): string {

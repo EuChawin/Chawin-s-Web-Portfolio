@@ -51,7 +51,7 @@ export function DemosPreviewSection() {
           </Reveal>
         </div>
 
-        <StaggerChildren className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {STUDIO_DEMOS.map((demo) => {
             const copy = getDemoCopy(demo, lang);
             return (
@@ -69,13 +69,43 @@ export function DemosPreviewSection() {
                       className="relative aspect-[16/10] w-full overflow-hidden"
                       style={{ background: "var(--bg-surface-2)" }}
                     >
-                      <Image
-                        src={demo.coverImage}
-                        alt={demo.name}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 33vw"
-                        className="object-cover transition-transform duration-500 ease-apple group-hover:scale-105"
-                      />
+                      {demo.coverImage ? (
+                        <Image
+                          src={demo.coverImage}
+                          alt={demo.name}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-500 ease-apple group-hover:scale-105"
+                        />
+                      ) : (
+                        <div
+                          className="w-full h-full flex flex-col justify-between p-6"
+                          style={{
+                            background: "linear-gradient(145deg, #0B1120 0%, #162647 100%)",
+                            color: "#F8FAFC",
+                          }}
+                        >
+                          <div className="flex items-center justify-between text-[11px] font-mono text-slate-300">
+                            <span>kestrel.app</span>
+                            <span className="text-blue-300">B2B SaaS Launch</span>
+                          </div>
+                          <div className="grid grid-cols-3 gap-2.5 my-2">
+                            {[
+                              { l: "Trials", v: "148" },
+                              { l: "Retention", v: "96%" },
+                              { l: "Reply", v: "11m" },
+                            ].map((s) => (
+                              <div key={s.l} className="rounded-lg p-2.5 bg-white/[0.06] border border-white/10">
+                                <p className="text-[10px] text-slate-400">{s.l}</p>
+                                <p className="text-lg font-semibold text-white">{s.v}</p>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="h-2 rounded-full bg-white/10 overflow-hidden">
+                            <div className="h-full w-3/4 rounded-full bg-blue-500" />
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     <div className="p-6 flex flex-col flex-1">

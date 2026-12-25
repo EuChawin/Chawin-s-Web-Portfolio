@@ -239,6 +239,9 @@ export function GalleryList({
       <AnimatePresence>
         {lightboxItem && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={lightboxItem.title || "Gallery image preview"}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -246,10 +249,12 @@ export function GalleryList({
             className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
             style={{ background: "rgba(0,0,0,0.95)" }}
             onClick={() => setLightboxItem(null)}
+            onKeyDown={(e) => { if (e.key === "Escape") setLightboxItem(null); }}
           >
             <button
+              autoFocus
               onClick={() => setLightboxItem(null)}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-10 h-10 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 transition-colors z-50"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full flex items-center justify-center bg-white/10 hover:bg-white/20 transition-colors z-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Close"
             >
               <X size={18} className="text-white" />
@@ -267,7 +272,7 @@ export function GalleryList({
                 {lightboxItem.file_type === 'video' ? (
                   <video src={lightboxItem.file_url} className="w-full h-full object-contain" controls autoPlay playsInline />
                 ) : (
-                  <Image src={lightboxItem.file_url} alt={lightboxItem.title || "Image"} fill className="object-contain" />
+                  <Image src={lightboxItem.file_url} alt={lightboxItem.title || "Image"} fill sizes="(max-width: 768px) 100vw, 80vw" className="object-contain" />
                 )}
               </div>
               

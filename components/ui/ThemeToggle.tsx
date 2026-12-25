@@ -12,18 +12,17 @@ export function ThemeToggle({ className }: { className?: string }) {
   useEffect(() => setMounted(true), []);
 
   if (!mounted) {
-    return (
-      <div className={cn("w-9 h-9 rounded-md", className)} />
-    );
+    return <div className={cn("w-10 h-10 rounded-md shrink-0", className)} />;
   }
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       aria-label="Toggle theme"
       className={cn(
-        "flex items-center justify-center w-9 h-9 rounded-md transition-all duration-200",
-        "hover:bg-[var(--bg-surface-2)]",
+        "flex items-center justify-center w-10 h-10 rounded-md shrink-0 transition-colors duration-200",
+        "hover:bg-[var(--bg-surface-2)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
         className
       )}
     >

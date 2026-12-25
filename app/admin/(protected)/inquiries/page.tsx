@@ -1,4 +1,4 @@
-import { createAdminClient } from '@/lib/supabase/admin'
+import { createClient } from '@/lib/supabase/server'
 import { requireAdmin } from '@/lib/auth/admin'
 import { redirect } from 'next/navigation'
 import { InquiriesManager } from './_components/InquiriesManager'
@@ -13,7 +13,7 @@ export default async function AdminInquiriesPage() {
     redirect('/admin/login')
   }
 
-  const supabase = createAdminClient()
+  const supabase = await createClient()
   const { data } = await supabase
     .from('inquiries')
     .select('*')

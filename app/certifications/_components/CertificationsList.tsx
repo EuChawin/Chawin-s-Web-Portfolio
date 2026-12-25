@@ -1,12 +1,16 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import { ExternalLink, X, Eye, Search } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { cn } from '@/lib/utils';
 import type { Certification } from '@/lib/types/database';
 import { formatDateShort } from '@/lib/utils/slug';
 
 export function CertificationsList({ certifications }: { certifications: Certification[] }) {
+  const { lang } = useLanguage();
+  const isTh = lang === 'th';
   const [selectedCert, setSelectedCert] = useState<{ url: string; name: string } | null>(null);
   const [search, setSearch] = useState('');
   const [activeIssuer, setActiveIssuer] = useState('All');
@@ -61,7 +65,8 @@ export function CertificationsList({ certifications }: { certifications: Certifi
             />
             <input
               type="text"
-              placeholder="Search certifications or issuers..."
+              aria-label={isTh ? 'ค้นหาใบรับรองหรือสถาบัน' : 'Search certifications or issuers'}
+              placeholder={isTh ? 'ค้นหาใบรับรองหรือสถาบัน...' : 'Search certifications or issuers...'}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 rounded-lg border text-body-sm outline-none transition-all duration-150 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
@@ -162,7 +167,7 @@ export function CertificationsList({ certifications }: { certifications: Certifi
                       color: 'var(--text-primary)',
                     }}
                   >
-                    <Eye size={13} /> View Certificate
+                    <Eye size={13} /> {isTh ? 'ดูใบรับรอง' : 'View Certificate'}
                   </button>
                 )}
 
@@ -173,7 +178,7 @@ export function CertificationsList({ certifications }: { certifications: Certifi
                     rel="noopener noreferrer"
                     className="btn-text text-[13px]"
                   >
-                    Verify
+                    {isTh ? 'ตรวจสอบ' : 'Verify'}
                     <ExternalLink size={12} />
                   </a>
                 )}
@@ -228,12 +233,15 @@ export function CertificationsList({ certifications }: { certifications: Certifi
             className="relative w-full max-w-5xl max-h-full flex flex-col items-center justify-center gap-3 overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={selectedCert.url}
-              alt={selectedCert.name}
-              className="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl"
-            />
+            <div className="relative w-full h-[78vh]">
+              <Image
+                src={selectedCert.url}
+                alt={selectedCert.name}
+                fill
+                sizes="90vw"
+                className="object-contain rounded-lg shadow-2xl"
+              />
+            </div>
             <p className="text-white/85 text-sm text-center">{selectedCert.name}</p>
           </div>
         </div>

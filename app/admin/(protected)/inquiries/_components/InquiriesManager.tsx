@@ -142,7 +142,7 @@ export function InquiriesManager({ initialInquiries }: { initialInquiries: Inqui
                     </div>
                     <div className="flex flex-wrap items-center gap-3 text-xs" style={{ color: 'var(--text-tertiary)' }}>
                       <a
-                        href={`mailto:${item.email}`}
+                        href={`mailto:${encodeURIComponent(item.email)}`}
                         className="inline-flex items-center gap-1 hover:text-[var(--accent)]"
                       >
                         <Mail size={12} /> {item.email}

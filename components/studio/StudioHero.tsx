@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -11,14 +10,11 @@ export function StudioHero() {
   const t = getTranslations(lang).studio.hero;
 
   return (
-    <section className="pt-14 pb-16 md:pt-24 md:pb-24">
+    <section className="pt-12 pb-16 md:pt-20 md:pb-24">
       <div className="container-main">
         <div className="max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border mb-8"
+          <div
+            className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border mb-7"
             style={{
               background: "var(--bg-surface)",
               borderColor: "var(--border)",
@@ -31,37 +27,26 @@ export function StudioHero() {
             >
               {t.badge}
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif text-[2.75rem] leading-[1.06] sm:text-[3.75rem] md:text-[4.65rem] md:leading-[1.04] tracking-[-0.025em] mb-7"
+          <h1
+            className="font-serif text-[2.5rem] leading-[1.08] sm:text-[3.75rem] md:text-[4.5rem] md:leading-[1.04] tracking-[-0.025em] mb-6"
             style={{ color: "var(--text-primary)" }}
           >
             {t.titleBefore}
             <span className="italic" style={{ color: "var(--accent)" }}>
               {t.titleItalic}
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            className="text-body-lg md:text-[1.2rem] max-w-2xl leading-relaxed mb-10"
+          <p
+            className="text-body-lg md:text-[1.2rem] max-w-2xl leading-relaxed mb-9"
             style={{ color: "var(--text-secondary)" }}
           >
             {t.subtitle}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center gap-4 mb-16"
-          >
+          <div className="flex flex-wrap items-center gap-4 mb-14">
             <Link href="/demos" className="btn-primary">
               {t.primaryCta}
               <ArrowRight size={15} />
@@ -69,15 +54,12 @@ export function StudioHero() {
             <Link href="/start" className="btn-ghost">
               {t.secondaryCta}
             </Link>
-          </motion.div>
+          </div>
         </div>
 
         {/* Studio Principles Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 pt-10 border-t md:divide-x"
+        <div
+          className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-0 pt-9 border-t md:divide-x"
           style={{ borderColor: "var(--border)" }}
         >
           {t.principles.map((item, idx) => (
@@ -99,7 +81,7 @@ export function StudioHero() {
                   {item.label}
                 </p>
                 <p
-                  className="text-body-sm leading-relaxed"
+                  className="text-caption leading-relaxed"
                   style={{ color: "var(--text-secondary)" }}
                 >
                   {item.detail}
@@ -107,7 +89,7 @@ export function StudioHero() {
               </div>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -138,7 +138,7 @@ export function TimelineSection({ items }: { items: TimelineItem[] }) {
                       type="button"
                       onClick={() => hasDetails && setExpanded(isExpanded ? null : item.id)}
                       className={cn(
-                        "w-full text-left group flex items-start justify-between gap-4",
+                        "w-full text-left group flex items-start justify-between gap-4 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]",
                         hasDetails ? "cursor-pointer" : "cursor-default"
                       )}
                       aria-expanded={hasDetails ? isExpanded : undefined}
@@ -207,12 +207,21 @@ export function TimelineSection({ items }: { items: TimelineItem[] }) {
                           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                           className="mt-3 overflow-hidden"
                         >
-                          <p
-                            className="text-body max-w-prose leading-relaxed"
-                            style={{ color: "var(--text-secondary)" }}
-                          >
-                            {item.description}
-                          </p>
+                          <div className="space-y-2 max-w-prose">
+                            {(item.description || "")
+                              .split(/\n+/)
+                              .map((line) => line.replace(/^[•\-*]\s*/, "").trim())
+                              .filter(Boolean)
+                              .map((line, idx) => (
+                                <p
+                                  key={idx}
+                                  className="text-body leading-relaxed"
+                                  style={{ color: "var(--text-secondary)" }}
+                                >
+                                  {line}
+                                </p>
+                              ))}
+                          </div>
                         </motion.div>
                       )}
                     </AnimatePresence>

@@ -13,7 +13,7 @@ export function StudioHomeBand() {
 
   return (
     <section
-      className="py-14 md:py-20 border-b"
+      className="py-16 md:py-20 border-t"
       style={{
         background: "var(--bg-surface)",
         borderColor: "var(--border)",
@@ -21,8 +21,15 @@ export function StudioHomeBand() {
     >
       <div className="container-main">
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-2xl">
+          <div
+            className="rounded-2xl border p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+            style={{
+              background: "var(--bg)",
+              borderColor: "var(--border)",
+              boxShadow: "var(--shadow-sm)",
+            }}
+          >
+            <div className="lg:col-span-7">
               <div className="flex items-center gap-2.5 mb-3">
                 <span className="live-dot" />
                 <p className="section-label">{STUDIO_CONFIG.name}</p>
@@ -34,7 +41,7 @@ export function StudioHomeBand() {
                 {t.heading}
               </h2>
               <p
-                className="text-body-lg leading-relaxed"
+                className="text-body-lg leading-relaxed max-w-xl"
                 style={{ color: "var(--text-secondary)" }}
               >
                 {t.bodyPrefix}
@@ -45,16 +52,13 @@ export function StudioHomeBand() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link href="/studio" className="btn-primary">
+            <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row lg:items-end xl:items-center lg:justify-end gap-3">
+              <Link href="/studio" className="btn-primary justify-center whitespace-nowrap">
                 {t.visitStudio}
                 <ArrowRight size={15} />
               </Link>
-              <Link href="/services" className="btn-ghost">
-                {t.servicesPricing}
-              </Link>
-              <Link href="/start" className="btn-text px-2 py-2">
-                {t.startProject}
+              <Link href="/demos" className="btn-ghost justify-center whitespace-nowrap">
+                {lang === "th" ? "ดูตัวอย่างเว็บ" : "Explore Demos"}
               </Link>
             </div>
           </div>

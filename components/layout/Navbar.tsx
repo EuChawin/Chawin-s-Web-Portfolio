@@ -3,14 +3,23 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { STUDIO_CONFIG } from "@/lib/studio/data";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
+
+function isStudioPathname(pathname: string): boolean {
+  return (
+    pathname === "/studio" ||
+    pathname.startsWith("/studio/") ||
+    pathname === "/demos" ||
+    pathname.startsWith("/services") ||
+    pathname.startsWith("/start")
+  );
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -19,27 +28,33 @@ export function Navbar() {
   const pathname = usePathname();
   const { lang } = useLanguage();
   const t = getTranslations(lang).nav;
+  const isStudio = isStudioPathname(pathname);
 
-  const primaryLinks = [
-    { href: "/studio", label: t.studio },
-    { href: "/demos", label: t.demos },
-    { href: "/services", label: t.services },
+  const portfolioPrimaryLinks = [
     { href: "/projects", label: t.projects },
+    { href: "/about", label: t.about },
     { href: "/blog", label: t.blog },
+    { href: "/resume", label: t.resume },
   ];
 
-  const moreLinks = [
-    { href: "/about", label: t.about },
+  const portfolioMoreLinks = [
     { href: "/activities", label: t.activities },
     { href: "/skills", label: t.skills },
     { href: "/achievements", label: t.achievements },
     { href: "/certifications", label: t.certifications },
     { href: "/recommendations", label: t.recommendations },
-    { href: "/resume", label: t.resume },
+    { href: "/gallery", label: lang === "th" ? "แกลเลอรี" : "Gallery" },
     { href: "/contact", label: t.contact },
   ];
 
-  const isMoreActive = moreLinks.some((l) => l.href === pathname);
+  const studioPrimaryLinks = [
+    { href: "/demos", label: t.demos },
+    { href: "/services", label: t.services },
+    { href: "/studio#work", label: lang === "th" ? "ผลงาน" : "Work" },
+    { href: "/about", label: lang === "th" ? "ผู้ก่อตั้ง" : "Founder" },
+  ];
+
+  const isMoreActive = portfolioMoreLinks.some((l) => l.href === pathname);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 4);
@@ -71,186 +86,265 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const isLinkActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const isLinkActive = (href: string) => {
+    if (href.includes("#")) return false;
+    return href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const navLinkPad = lang === "th" ? "px-2.5 xl:px-3.5" : "px-3 xl:px-3.5";
 
   return (
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-200",
+          "fixed top-0 left-0 right-0 z-50 transition-colors duration-200",
           scrolled || menuOpen ? "glass" : "bg-transparent"
         )}
       >
-        <nav className="container-main flex items-center justify-between h-16">
-          {/* Brand Logo */}
+        <nav
+          aria-label={isStudio ? "Studio Chawin Navigation" : "Portfolio Navigation"}
+          className="container-main flex items-center justify-between h-16 gap-3"
+        >
+          {/* Context-aware Brand Wordmark */}
           <Link
-            href="/"
+            href={isStudio ? "/studio" : "/"}
             className="font-serif text-[1.2rem] font-normal tracking-tight transition-opacity hover:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm whitespace-nowrap shrink-0"
             style={{ color: "var(--text-primary)" }}
           >
-            Chawin<span style={{ color: "var(--accent)" }}>.</span>
+            {isStudio ? (
+              <>
+                Studio Chawin<span style={{ color: "var(--accent)" }}>.</span>
+              </>
+            ) : (
+              <>
+                Chawin<span style={{ color: "var(--accent)" }}>.</span>
+              </>
+            )}
           </Link>
 
-          {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-1">
-            {primaryLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "px-3.5 py-2 rounded-md text-body-sm font-medium transition-colors duration-150 whitespace-nowrap",
-                  isLinkActive(link.href)
-                    ? "text-[var(--text-primary)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-
-            {/* More dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => setMoreOpen(!moreOpen)}
-                aria-expanded={moreOpen}
-                className={cn(
-                  "px-3.5 py-2 rounded-md text-body-sm font-medium transition-colors duration-150 inline-flex items-center gap-1 whitespace-nowrap",
-                  isMoreActive
-                    ? "text-[var(--text-primary)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                )}
-              >
-                <span>{t.more}</span>
-                <ChevronDown
-                  size={14}
+          {/* Desktop Navigation — collapses at < 1024px (lg) to eliminate 768px tablet clipping */}
+          <div className="hidden lg:flex items-center gap-0.5 min-w-0">
+            {isStudio ? (
+              <>
+                {studioPrimaryLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isLinkActive(link.href) ? "page" : undefined}
+                    className={cn(
+                      "py-2 rounded-md text-body-sm font-medium transition-colors duration-150 whitespace-nowrap",
+                      navLinkPad,
+                      isLinkActive(link.href)
+                        ? "text-[var(--text-primary)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <Link
+                  href="/"
                   className={cn(
-                    "transition-transform duration-200 opacity-70",
-                    moreOpen && "rotate-180"
+                    "py-2 rounded-md text-body-sm font-medium inline-flex items-center gap-1 transition-colors duration-150 whitespace-nowrap text-[var(--text-tertiary)] hover:text-[var(--text-primary)]",
+                    navLinkPad
                   )}
-                />
-              </button>
-              <AnimatePresence>
-                {moreOpen && (
-                  <>
-                    <div
-                      className="fixed inset-0 z-10"
-                      onClick={() => setMoreOpen(false)}
+                >
+                  <span>{lang === "th" ? "พอร์ตส่วนตัว" : "Portfolio"}</span>
+                  <ArrowUpRight size={13} />
+                </Link>
+              </>
+            ) : (
+              <>
+                {portfolioPrimaryLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isLinkActive(link.href) ? "page" : undefined}
+                    className={cn(
+                      "py-2 rounded-md text-body-sm font-medium transition-colors duration-150 whitespace-nowrap",
+                      navLinkPad,
+                      isLinkActive(link.href)
+                        ? "text-[var(--text-primary)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+
+                {/* More dropdown */}
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setMoreOpen(!moreOpen)}
+                    aria-expanded={moreOpen}
+                    aria-haspopup="menu"
+                    className={cn(
+                      "py-2 rounded-md text-body-sm font-medium transition-colors duration-150 inline-flex items-center gap-1 whitespace-nowrap",
+                      navLinkPad,
+                      isMoreActive
+                        ? "text-[var(--text-primary)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    )}
+                  >
+                    <span>{t.more}</span>
+                    <ChevronDown
+                      size={14}
+                      className={cn(
+                        "transition-transform duration-200 opacity-70",
+                        moreOpen && "rotate-180"
+                      )}
                     />
-                    <motion.div
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.14, ease: "easeOut" }}
-                      className="absolute right-0 top-full mt-2 w-56 z-20 rounded-xl border py-1.5"
-                      style={{
-                        background: "var(--bg-surface)",
-                        borderColor: "var(--border)",
-                        boxShadow: "var(--shadow-lg)",
-                      }}
-                    >
-                      {moreLinks.map((link) => (
-                        <Link
-                          key={link.href}
-                          href={link.href}
-                          className={cn(
-                            "block px-4 py-2 text-body-sm transition-colors duration-150 hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]",
-                            pathname === link.href
-                              ? "text-[var(--accent)] font-medium"
-                              : "text-[var(--text-secondary)]"
-                          )}
-                        >
-                          {link.label}
-                        </Link>
-                      ))}
-                    </motion.div>
-                  </>
-                )}
-              </AnimatePresence>
-            </div>
+                  </button>
+                  {moreOpen && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-10"
+                        onClick={() => setMoreOpen(false)}
+                      />
+                      <div
+                        role="menu"
+                        className="absolute right-0 top-full mt-2 w-56 z-20 rounded-xl border py-1.5"
+                        style={{
+                          background: "var(--bg-surface)",
+                          borderColor: "var(--border)",
+                          boxShadow: "var(--shadow-lg)",
+                        }}
+                      >
+                        {portfolioMoreLinks.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            role="menuitem"
+                            aria-current={pathname === link.href ? "page" : undefined}
+                            className={cn(
+                              "block px-4 py-2 text-body-sm transition-colors duration-150 hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]",
+                              pathname === link.href
+                                ? "text-[var(--accent)] font-medium"
+                                : "text-[var(--text-secondary)]"
+                            )}
+                          >
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </>
+            )}
+
+            <div
+              className="w-px h-5 mx-2 shrink-0"
+              style={{ background: "var(--border)" }}
+            />
+
+            <LanguageToggle className="mr-1" />
+            <ThemeToggle />
+
+            {isStudio ? (
+              <Link
+                href="/start"
+                className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-body-sm font-medium text-white whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
+                style={{ backgroundColor: "var(--btn-primary-bg)" }}
+              >
+                <span>{lang === "th" ? "ขอใบเสนอราคา" : "Get a Quote"}</span>
+                <ArrowRight size={13} />
+              </Link>
+            ) : (
+              <Link
+                href="/studio"
+                className="ml-2 inline-flex items-center gap-1 px-3.5 py-2 rounded-full border text-body-sm font-medium whitespace-nowrap shrink-0 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                style={{
+                  borderColor: "var(--border)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <span>Studio Chawin</span>
+                <ArrowUpRight size={13} style={{ color: "var(--accent)" }} />
+              </Link>
+            )}
           </div>
 
-          {/* Right side */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Mobile & Tablet (< 1024px) Controls — always keeps primary CTA visible */}
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <Link
-              href="/start"
-              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-medium text-white transition-all duration-150 hover:brightness-95 whitespace-nowrap"
-              style={{ backgroundColor: "var(--btn-primary-bg)" }}
+              href={isStudio ? "/start" : "/studio"}
+              className="inline-flex items-center gap-1 px-3 min-h-[36px] rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
+              style={
+                isStudio
+                  ? { backgroundColor: "var(--btn-primary-bg)", color: "#FFFFFF" }
+                  : {
+                      border: "1px solid var(--border)",
+                      color: "var(--text-primary)",
+                      backgroundColor: "var(--bg-surface)",
+                    }
+              }
             >
-              {t.startProject}
-              <ArrowRight size={13} />
+              <span>
+                {isStudio
+                  ? lang === "th"
+                    ? "ขอราคา"
+                    : "Quote"
+                  : "Studio"}
+              </span>
             </Link>
-            <LanguageToggle />
+            <LanguageToggle className="hidden sm:inline-flex" />
             <ThemeToggle />
-            {/* Mobile hamburger */}
             <button
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? t.closeMenu : t.openMenu}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="flex md:hidden items-center justify-center w-9 h-9 rounded-md transition-colors duration-150 hover:bg-[var(--bg-surface-2)] focus:outline-none focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+              className="flex items-center justify-center w-10 h-10 rounded-md hover:bg-[var(--bg-surface-2)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               {menuOpen ? (
-                <X size={18} style={{ color: "var(--text-primary)" }} />
+                <X size={19} style={{ color: "var(--text-primary)" }} />
               ) : (
-                <Menu size={18} style={{ color: "var(--text-primary)" }} />
+                <Menu size={19} style={{ color: "var(--text-primary)" }} />
               )}
             </button>
           </div>
         </nav>
       </header>
 
-      {/* Mobile full-screen menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 pt-16 flex flex-col overflow-y-auto md:hidden"
-            style={{ background: "var(--bg)" }}
-          >
-            <div className="container-main w-full flex-1 flex flex-col py-8">
-              <div
-                className="flex flex-col gap-1 pb-6 border-b"
-                style={{ borderColor: "var(--border)" }}
-              >
-                <p className="section-label mb-2">{t.explore}</p>
-                {primaryLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={cn(
-                      "block py-2 font-serif text-h2 leading-snug transition-colors",
-                      isLinkActive(link.href)
-                        ? "text-[var(--accent)]"
-                        : "text-[var(--text-primary)] hover:text-[var(--accent)]"
-                    )}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
+      {/* Mobile / Tablet Drawer */}
+      {menuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site navigation menu"
+          className="fixed inset-0 z-40 pt-16 overflow-y-auto lg:hidden"
+          style={{ background: "var(--bg)" }}
+        >
+          <div className="container-main flex flex-col justify-between min-h-[calc(100vh-4rem)] py-8">
+            <div className="flex flex-col gap-8">
+              <div className="flex items-center justify-between sm:hidden pb-4 border-b" style={{ borderColor: "var(--border)" }}>
+                <span className="section-label">{lang === "th" ? "ภาษา" : "Language"}</span>
+                <LanguageToggle />
               </div>
 
-              <div
-                className="py-6 border-b"
-                style={{ borderColor: "var(--border)" }}
-              >
-                <p className="section-label mb-3">{t.more}</p>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
-                  {moreLinks.map((link) => (
+              {/* Home shortcut + Studio group */}
+              <div>
+                <p className="section-label mb-3">Studio Chawin</p>
+                <div className="flex flex-col gap-1">
+                  {[
+                    { href: "/studio", label: t.studio },
+                    { href: "/demos", label: t.demos },
+                    { href: "/services", label: t.services },
+                    { href: "/start", label: lang === "th" ? "ขอใบเสนอราคาฟรี" : "Get a Free Quote" },
+                  ].map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
-                      onClick={() => setMenuOpen(false)}
+                      aria-current={isLinkActive(link.href) ? "page" : undefined}
                       className={cn(
-                        "py-1 text-body font-medium transition-colors",
-                        pathname === link.href
+                        "font-serif text-[1.75rem] leading-snug py-1 transition-colors hover:text-[var(--accent)]",
+                        isLinkActive(link.href)
                           ? "text-[var(--accent)]"
-                          : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                          : "text-[var(--text-primary)]"
                       )}
                     >
                       {link.label}
@@ -259,51 +353,63 @@ export function Navbar() {
                 </div>
               </div>
 
-              <div className="py-6 flex flex-col gap-3">
-                <Link
-                  href="/start"
-                  onClick={() => setMenuOpen(false)}
-                  className="btn-primary w-full justify-center"
-                >
-                  {t.startProject} <ArrowRight size={15} />
-                </Link>
-                <Link
-                  href="/contact"
-                  onClick={() => setMenuOpen(false)}
-                  className="btn-ghost w-full justify-center"
-                >
-                  {t.generalContact}
-                </Link>
-              </div>
-
-              <div
-                className="mt-auto pt-6 border-t"
-                style={{ borderColor: "var(--border)" }}
-              >
-                <p className="section-label mb-3">{t.connect}</p>
-                <div className="flex flex-wrap gap-6">
+              {/* Personal Portfolio group */}
+              <div>
+                <p className="section-label mb-3">
+                  {lang === "th" ? "พอร์ตโฟลิโอส่วนตัว" : "Personal Portfolio"}
+                </p>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                   {[
-                    { label: "LinkedIn", href: STUDIO_CONFIG.socials.linkedin },
-                    { label: "GitHub", href: STUDIO_CONFIG.socials.github },
-                    { label: "Instagram", href: STUDIO_CONFIG.socials.instagram },
-                  ].map((s) => (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-body-sm font-medium transition-colors hover:text-[var(--text-primary)]"
-                      style={{ color: "var(--text-secondary)" }}
+                    { href: "/", label: lang === "th" ? "หน้าแรก" : "Home" },
+                    { href: "/projects", label: t.projects },
+                    { href: "/about", label: t.about },
+                    { href: "/blog", label: t.blog },
+                    { href: "/activities", label: t.activities },
+                    { href: "/skills", label: t.skills },
+                    { href: "/achievements", label: t.achievements },
+                    { href: "/certifications", label: t.certifications },
+                    { href: "/recommendations", label: t.recommendations },
+                    { href: "/gallery", label: lang === "th" ? "แกลเลอรี" : "Gallery" },
+                    { href: "/resume", label: t.resume },
+                    { href: "/contact", label: t.contact },
+                  ].map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      aria-current={isLinkActive(link.href) ? "page" : undefined}
+                      className={cn(
+                        "text-body py-1 transition-colors hover:text-[var(--text-primary)]",
+                        isLinkActive(link.href)
+                          ? "text-[var(--accent)] font-medium"
+                          : "text-[var(--text-secondary)]"
+                      )}
                     >
-                      {s.label}
-                    </a>
+                      {link.label}
+                    </Link>
                   ))}
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <div className="pt-8 mt-8 border-t flex flex-col gap-3" style={{ borderColor: "var(--border)" }}>
+              <Link
+                href="/start"
+                className="btn-primary w-full justify-center py-3"
+              >
+                {lang === "th" ? "ขอใบเสนอราคาฟรี" : "Get a Free Quote"}
+                <ArrowRight size={15} />
+              </Link>
+              <a
+                href={`mailto:${STUDIO_CONFIG.email}`}
+                className="text-center text-caption py-1"
+                style={{ color: "var(--text-tertiary)" }}
+              >
+                {STUDIO_CONFIG.email}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

@@ -25,7 +25,8 @@ export function ServicesCatalog() {
   const process = getLocalizedProcess(lang);
   const faqs = getLocalizedFaqs(lang);
 
-  const [currency, setCurrency] = useState<CurrencyView>("both");
+  const [currency, setCurrency] = useState<CurrencyView>(lang === "th" ? "THB" : "USD");
+  const [hasExplicitCurrency, setHasExplicitCurrency] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
@@ -33,14 +34,22 @@ export function ServicesCatalog() {
       const saved = window.sessionStorage.getItem(CURRENCY_STORAGE_KEY);
       if (saved === "both" || saved === "THB" || saved === "USD") {
         setCurrency(saved);
+        setHasExplicitCurrency(true);
       }
     } catch {
       // sessionStorage unavailable
     }
   }, []);
 
+  useEffect(() => {
+    if (!hasExplicitCurrency) {
+      setCurrency(lang === "th" ? "THB" : "USD");
+    }
+  }, [lang, hasExplicitCurrency]);
+
   const handleCurrencyChange = (next: CurrencyView) => {
     setCurrency(next);
+    setHasExplicitCurrency(true);
     try {
       window.sessionStorage.setItem(CURRENCY_STORAGE_KEY, next);
     } catch {
@@ -51,54 +60,61 @@ export function ServicesCatalog() {
   const renderPrice = (thb: string, usd: string) => {
     if (currency === "THB") return thb;
     if (currency === "USD") return usd;
+    if (thb === usd) return thb;
     return `${thb} · ${usd}`;
   };
 
   return (
     <>
       {/* Currency switcher */}
-      <div
-        className="flex flex-wrap items-center justify-between gap-4 mb-12 pb-6 border-b"
-        style={{ borderColor: "var(--border)" }}
-      >
-        <p className="text-body-sm" style={{ color: "var(--text-secondary)" }}>
-          {t.intro}
-        </p>
         <div
-          className="inline-flex items-center p-1 rounded-full border"
-          style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
-          role="group"
-          aria-label={t.currencyLabel}
+          className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-6 border-b"
+          style={{ borderColor: "var(--border)" }}
         >
-          {(
-            [
-              { id: "both", label: t.currencies.both },
-              { id: "THB", label: t.currencies.THB },
-              { id: "USD", label: t.currencies.USD },
-            ] as const
-          ).map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              aria-pressed={currency === opt.id}
-              onClick={() => handleCurrencyChange(opt.id)}
-              className={cn(
-                "px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors",
-                currency === opt.id
-                  ? "text-white"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              )}
-              style={
-                currency === opt.id
-                  ? { backgroundColor: "var(--btn-primary-bg)" }
-                  : undefined
-              }
-            >
-              {opt.label}
-            </button>
-          ))}
+          <p className="text-body-sm max-w-xl" style={{ color: "var(--text-secondary)" }}>
+            {t.intro}
+          </p>
+          <Link href="/start" className="btn-primary text-sm lg:hidden">
+            {t.requestQuote}
+            <ArrowRight size={14} />
+          </Link>
         </div>
-      </div>
+        <div className="flex flex-wrap items-center justify-end gap-4 mb-8">
+          <div
+            className="inline-flex items-center p-1 rounded-full border"
+            style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
+            role="group"
+            aria-label={t.currencyLabel}
+          >
+            {(
+              [
+                { id: "THB", label: t.currencies.THB },
+                { id: "USD", label: t.currencies.USD },
+                { id: "both", label: t.currencies.both },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                aria-pressed={currency === opt.id}
+                onClick={() => handleCurrencyChange(opt.id)}
+                className={cn(
+                  "px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors",
+                  currency === opt.id
+                    ? "text-white"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                )}
+                style={
+                  currency === opt.id
+                    ? { backgroundColor: "var(--btn-primary-bg)" }
+                    : undefined
+                }
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
 
       {/* 3 Core Service Pillars */}
       <div className="space-y-8 mb-20">
@@ -328,6 +344,47 @@ export function ServicesCatalog() {
               </p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Custom Technical & AI Prototypes Bridge */}
+      <section className="mb-20 pt-14 border-t" style={{ borderColor: "var(--border)" }}>
+        <div
+          className="rounded-2xl border p-7 md:p-9 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          style={{
+            background: "var(--bg-surface)",
+            borderColor: "var(--border)",
+            boxShadow: "var(--shadow-sm)",
+          }}
+        >
+          <div className="max-w-2xl">
+            <span className="badge badge-accent text-[10px] mb-3 inline-flex">
+              {lang === "th" ? "รับจำนวนจำกัด · เสนอราคาตามโปรเจกต์" : "Limited Inquiry Slots · Custom Scope"}
+            </span>
+            <h2
+              className="font-serif text-h2 mb-2.5"
+              style={{ color: "var(--text-primary)" }}
+            >
+              {lang === "th"
+                ? "โปรเจกต์เว็บแอป และต้นแบบระบบ AI เฉพาะทาง"
+                : "Custom Technical & AI Prototypes"}
+            </h2>
+            <p
+              className="text-body-sm md:text-body leading-relaxed"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              {lang === "th"
+                ? "นอกจากเว็บไซต์ธุรกิจแล้ว ผมยังเปิดรับปรึกษาและสร้างต้นแบบเว็บแอปขนาดเล็ก แดชบอร์ด หรือระบบอัตโนมัติที่เชื่อมกับ API / AI เป็นกรณีพิเศษตามคิวว่าง โดยอ้างอิงพื้นฐานวิศวกรรมคอมพิวเตอร์และงาน ML ที่ทำจริง"
+                : "Beyond marketing websites, I occasionally take on small custom web apps, internal dashboards, or API/AI workflow prototypes for select founders — drawing directly on my Computer Engineering and ML background."}
+            </p>
+          </div>
+          <Link
+            href="/start?service=consulting"
+            className="btn-ghost whitespace-nowrap shrink-0 self-start lg:self-center"
+          >
+            {lang === "th" ? "คุยรายละเอียดโปรเจกต์" : "Discuss a Prototype"}
+            <ArrowRight size={14} />
+          </Link>
         </div>
       </section>
 

@@ -15,8 +15,10 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
+import { STUDIO_CONFIG } from "@/lib/studio/data";
+import { SAFE_EMAIL_REGEX } from "@/lib/security/validation";
 
-const EMAIL_ADDRESS = "europhaikeaw@gmail.com";
+const EMAIL_ADDRESS = STUDIO_CONFIG.email;
 
 type FieldErrors = Partial<Record<"name" | "email" | "subject" | "message", string>>;
 
@@ -27,7 +29,7 @@ export function ContactContent() {
   const socialLinks = [
     {
       icon: Linkedin,
-      href: "https://www.linkedin.com/in/chawin-phaikeaw-510482319/",
+      href: STUDIO_CONFIG.socials.linkedin,
       label: "LinkedIn",
       handle: "in/chawin-phaikeaw",
       ariaLabel: "LinkedIn profile",
@@ -35,7 +37,7 @@ export function ContactContent() {
     },
     {
       icon: Github,
-      href: "https://github.com/EuChawin",
+      href: STUDIO_CONFIG.socials.github,
       label: "GitHub",
       handle: "@EuChawin",
       ariaLabel: "GitHub profile",
@@ -43,7 +45,7 @@ export function ContactContent() {
     },
     {
       icon: Instagram,
-      href: "https://www.instagram.com/eu.chxw_/",
+      href: STUDIO_CONFIG.socials.instagram,
       label: "Instagram",
       handle: "@eu.chxw_",
       ariaLabel: "Instagram profile",
@@ -92,7 +94,7 @@ export function ContactContent() {
 
     const nextErrors: FieldErrors = {};
     if (!name) nextErrors.name = t.errors.name;
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!email || !SAFE_EMAIL_REGEX.test(email)) {
       nextErrors.email = t.errors.email;
     }
     if (!subject) nextErrors.subject = t.errors.subject;
@@ -111,13 +113,17 @@ export function ContactContent() {
     }
 
     setFormState("submitting");
-    const formUrl = "https://formspree.io/f/mpqerpgb";
 
     try {
-      const response = await fetch(formUrl, {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          email,
+          message: subject ? `[${subject}]\n\n${message}` : message,
+          _gotcha: String(formData.get("_gotcha") || "").trim(),
+        }),
       });
       if (response.ok) {
         lastSubmittedRef.current = Date.now();
@@ -323,6 +329,8 @@ export function ContactContent() {
                         name="name"
                         type="text"
                         required
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? "contact-name-error" : undefined}
                         maxLength={100}
                         placeholder={t.namePlaceholder}
                         onChange={() => errors.name && setErrors((e) => ({ ...e, name: undefined }))}
@@ -334,7 +342,7 @@ export function ContactContent() {
                         }}
                       />
                       {errors.name && (
-                        <p className="text-xs text-red-500">{errors.name}</p>
+                        <p id="contact-name-error" role="alert" className="text-xs text-red-500">{errors.name}</p>
                       )}
                     </div>
 
@@ -424,7 +432,7 @@ export function ContactContent() {
                   </div>
 
                   {formState === "error" && (
-                    <p className="text-body-sm text-red-500">
+                    <p role="alert" className="text-body-sm text-red-500">
                       {t.errorMsg}
                     </p>
                   )}

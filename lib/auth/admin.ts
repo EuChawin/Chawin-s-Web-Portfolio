@@ -11,15 +11,19 @@ export function isAuthorizedAdmin(user: User | null | undefined): boolean {
   if (user.app_metadata?.role !== 'admin') return false
 
   const configuredEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase()
-  if (configuredEmail && user.email?.toLowerCase() !== configuredEmail) {
-    return false
+  if (configuredEmail) {
+    if (user.email?.toLowerCase() !== configuredEmail) {
+      return false
+    }
+  } else if (process.env.NODE_ENV === 'production') {
+    console.warn('[auth:admin] ADMIN_EMAIL env var is not set in production; relying on app_metadata.role only.')
   }
 
   return true
 }
 
 /**
- * Server-side guard for Server Actions and protected Route Handlers.
+ * Server-side guard for Server Actions, protected layouts, and Route Handlers.
  * Throws 'Unauthorized' if the caller is not an authenticated admin.
  */
 export async function requireAdmin(): Promise<User> {

@@ -17,12 +17,22 @@ import { STUDIO_CONFIG } from "@/lib/studio/data";
 import { getDemoBySlug } from "@/lib/studio/demos";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
+import { SAFE_EMAIL_REGEX } from "@/lib/security/validation";
 import {
   getLocalizedBudgets,
   getLocalizedSources,
   getLocalizedTimelines,
 } from "@/lib/i18n/studio-localized";
 import { cn } from "@/lib/utils";
+
+const DEMO_BUSINESS_TYPE_MAP: Record<string, string> = {
+  "morrow-cafe": "Café / Restaurant",
+  "maison-aura": "Salon / Spa / Clinic",
+  "forma-studio": "Studio / Consulting",
+  kestrel: "Startup / SaaS Product",
+};
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://euchawin.vercel.app";
 
 type FieldErrors = Partial<
   Record<"name" | "email" | "project_summary" | "service_type", string>
@@ -47,13 +57,17 @@ export function StartProjectForm({
     : "landing-pages";
 
   const [serviceType, setServiceType] = useState<string>(validInitial);
-  const [market, setMarket] = useState<"THB" | "USD">("THB");
+  const [market, setMarket] = useState<"THB" | "USD">(lang === "th" ? "THB" : "USD");
   const [budgetRange, setBudgetRange] = useState<string>("");
   const [timeline, setTimeline] = useState<string>("1 month");
-  const [businessType, setBusinessType] = useState<string>("");
-  const [preferredLanguage, setPreferredLanguage] = useState<string>("bilingual");
+  const [businessType, setBusinessType] = useState<string>(
+    matchedDemo ? DEMO_BUSINESS_TYPE_MAP[matchedDemo.slug] || "" : ""
+  );
+  const [preferredLanguage, setPreferredLanguage] = useState<string>(
+    lang === "th" ? "th" : "en"
+  );
   const [referenceUrl, setReferenceUrl] = useState<string>(
-    matchedDemo ? `https://euchawin.vercel.app${matchedDemo.route}` : ""
+    matchedDemo ? `${SITE_URL}${matchedDemo.route}` : ""
   );
   const [sourceChannel, setSourceChannel] = useState<string>("");
   const [formState, setFormState] = useState<
@@ -97,7 +111,7 @@ export function StartProjectForm({
 
     const nextErrors: FieldErrors = {};
     if (!name) nextErrors.name = t.errors.name;
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!email || !SAFE_EMAIL_REGEX.test(email)) {
       nextErrors.email = t.errors.email;
     }
     if (projectSummary.length < 10) {
@@ -143,9 +157,18 @@ export function StartProjectForm({
         setFormState("success");
         form.reset();
         setBudgetRange("");
+        setBusinessType("");
+        setPreferredLanguage(lang === "th" ? "th" : "en");
+        setTimeline("1 month");
+        setReferenceUrl("");
+        setSourceChannel("");
       } else {
         setServerError(
-          typeof json.error === "string" ? json.error : t.errors.generic
+          lang === "th"
+            ? t.errors.generic
+            : typeof json.error === "string"
+            ? json.error
+            : t.errors.generic
         );
         if (json.fieldErrors && typeof json.fieldErrors === "object") {
           setErrors(json.fieldErrors);
@@ -605,7 +628,7 @@ export function StartProjectForm({
               </div>
 
               {formState === "error" && serverError && (
-                <p className="text-body-sm text-red-500">{serverError}</p>
+                <p role="alert" className="text-body-sm text-red-500">{serverError}</p>
               )}
 
               <button
@@ -704,7 +727,6 @@ export function StartProjectForm({
             {[
               { label: "LinkedIn", href: STUDIO_CONFIG.socials.linkedin, Icon: Linkedin },
               { label: "GitHub", href: STUDIO_CONFIG.socials.github, Icon: Github },
-              { label: "Instagram", href: STUDIO_CONFIG.socials.instagram, Icon: Instagram },
             ].map(({ label, href, Icon }) => (
               <a
                 key={label}
@@ -721,7 +743,18 @@ export function StartProjectForm({
             ))}
           </div>
 
-          {STUDIO_CONFIG.fastworkUrl ? (
+          {STUDIO_CONFIG.lineUrl && (
+            <a
+              href={STUDIO_CONFIG.lineUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary w-full justify-center text-xs mt-2"
+            >
+              {lang === "th" ? "แชตทาง LINE" : "Message on LINE"} <ArrowUpRight size={13} />
+            </a>
+          )}
+
+          {STUDIO_CONFIG.fastworkUrl && (
             <a
               href={STUDIO_CONFIG.fastworkUrl}
               target="_blank"
@@ -730,13 +763,6 @@ export function StartProjectForm({
             >
               {t.fastworkBtn} <ArrowUpRight size={13} />
             </a>
-          ) : (
-            <p
-              className="text-caption pt-2 border-t"
-              style={{ color: "var(--text-tertiary)", borderColor: "var(--border)" }}
-            >
-              {t.fastworkNote}
-            </p>
           )}
         </div>
       </aside>

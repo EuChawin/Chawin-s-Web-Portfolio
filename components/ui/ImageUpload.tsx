@@ -1,5 +1,4 @@
-import { createClient } from '@/lib/supabase/client'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Image as ImageIcon, X, UploadCloud, Loader2 } from 'lucide-react'
 
 interface ImageUploadProps {
@@ -19,6 +18,15 @@ export function ImageUpload({
   const [isDragging, setIsDragging] = useState(false)
   const [isProcessing, setIsProcessing] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const objectUrlRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current)
+      }
+    }
+  }, [])
 
   const handleFile = async (file: File) => {
     if (!file.type.startsWith('image/')) return
@@ -26,13 +34,12 @@ export function ImageUpload({
     setIsProcessing(true)
     
     try {
-      // Create a local preview immediately
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current)
+      }
       const objectUrl = URL.createObjectURL(file)
+      objectUrlRef.current = objectUrl
       setPreview(objectUrl)
-      
-      // In a production app with more time, we would implement the 
-      // canvas-based WebP conversion here as outlined in STORAGE_SETUP.md.
-      // For now, we pass the raw file to the server action.
       onImageChange(file)
     } finally {
       setIsProcessing(false)
@@ -48,6 +55,10 @@ export function ImageUpload({
   }
 
   const handleRemove = () => {
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current)
+      objectUrlRef.current = null
+    }
     setPreview(null)
     onImageChange(null)
     if (fileInputRef.current) {

@@ -132,19 +132,19 @@ const TEAM = [
   {
     initials: "NN",
     name: "Narin N.",
-    role: "Lead Scalp Therapist (Sample)",
+    role: "Lead Scalp Therapist",
     bio: "Specializes in calming meridian techniques and gentle botanical care for sensitive scalps.",
   },
   {
     initials: "PW",
     name: "Pimchanok W.",
-    role: "Senior Hair Stylist (Sample)",
+    role: "Senior Hair Stylist",
     bio: "Focused on effortless cuts, soft low-maintenance movement, and natural dimensional color.",
   },
   {
     initials: "KS",
     name: "Kornkanok S.",
-    role: "Holistic Ritual Specialist (Sample)",
+    role: "Holistic Ritual Specialist",
     bio: "Crafts custom essential-oil blends and restorative evening sessions tailored to each guest.",
   },
 ];
@@ -186,7 +186,7 @@ export function MaisonAuraDemo() {
       style={{
         backgroundColor: "#F7F3EE",
         color: "#23201E",
-        fontFamily: "'Plus Jakarta Sans', 'IBM Plex Sans Thai', system-ui, sans-serif",
+        fontFamily: "var(--font-plus-jakarta), var(--font-inter), var(--font-ibm-plex-sans-thai), system-ui, sans-serif",
       }}
     >
       <DemoPreviewBar slug="maison-aura" brandName="Maison Aura" />
@@ -272,6 +272,7 @@ export function MaisonAuraDemo() {
         )}
       </header>
 
+      <main id="main-content">
       {/* Full-Bleed Sanctuary Hero */}
       <section id="top" className="relative h-[540px] sm:h-[600px] md:h-[660px] w-full overflow-hidden">
         <Image
@@ -540,14 +541,14 @@ export function MaisonAuraDemo() {
             <h2
               className="text-4xl md:text-5xl font-light mb-3"
               style={{
-                fontFamily: "'Cormorant Garamond', Georgia, serif",
+                fontFamily: "var(--font-cormorant), Georgia, serif",
                 color: "#23201E",
               }}
             >
-              Sample Specialist Profiles
+              Our Specialists
             </h2>
             <p className="text-xs" style={{ color: "#8A7E73" }}>
-              Fictional placeholder profiles demonstrating how a salon team section can be presented.
+              Quiet hands, clinical training, and unhurried attention at every appointment.
             </p>
           </div>
 
@@ -827,6 +828,7 @@ export function MaisonAuraDemo() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Footer + Studio Chawin CTA */}
       <footer

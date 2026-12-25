@@ -5,44 +5,47 @@ import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { STUDIO_CONFIG } from "@/lib/studio/data";
+import { escapeJsonLd } from "@/lib/security/validation";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://euchawin.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Chawin Phaikeaw — Computer Engineering Student & Studio Chawin",
+    default: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     template: "%s | Chawin Phaikeaw",
   },
   description:
-    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL and founder of Studio Chawin, building clean landing pages, personal portfolios, and small business websites.",
+    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL building ML systems, software products, and design-led websites via Studio Chawin.",
   keywords: [
     "Chawin Phaikeaw",
     "EuChawin",
     "Studio Chawin",
-    "Landing page designer Thailand",
-    "Portfolio website Bangkok",
-    "Small business website",
-    "Next.js websites",
     "Computer Engineering KMITL",
-    "Solo web studio",
+    "Machine Learning Thailand",
+    "Web developer Bangkok",
+    "Next.js websites",
+    "Independent web studio",
   ],
   authors: [{ name: "Chawin Phaikeaw", url: siteUrl }],
   creator: "Chawin Phaikeaw",
+  alternates: {
+    canonical: siteUrl,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
     siteName: STUDIO_CONFIG.founderName,
-    title: "Chawin Phaikeaw — Computer Engineering Student & Studio Chawin",
+    title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     description:
-      "Personal portfolio of Chawin Phaikeaw and home of Studio Chawin — clean websites, landing pages, and portfolios built simply and honestly.",
+      "Computer Engineering student at KMITL building ML systems, software products, and design-led websites via Studio Chawin.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chawin Phaikeaw — Computer Engineering Student & Studio Chawin",
+    title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     description:
-      "Computer Engineering student at KMITL and founder of Studio Chawin — clean websites, landing pages, and portfolios.",
+      "Computer Engineering student at KMITL building ML systems, software products, and design-led websites via Studio Chawin.",
   },
   robots: {
     index: true,
@@ -57,28 +60,17 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
+const personJsonLd = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: STUDIO_CONFIG.name,
-  url: `${siteUrl}/studio`,
-  description:
-    "Solo web studio specializing in clean landing pages, personal portfolios, small business websites, and quick website refreshes.",
+  "@type": "Person",
+  name: STUDIO_CONFIG.founderName,
+  alternateName: "ชวิน ไพรเขียว",
+  url: siteUrl,
+  jobTitle: "Computer Engineering Student & Founder of Studio Chawin",
   email: `mailto:${STUDIO_CONFIG.email}`,
-  areaServed: ["TH", "Worldwide"],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Bangkok",
-    addressCountry: "TH",
-  },
-  founder: {
-    "@type": "Person",
-    name: STUDIO_CONFIG.founderName,
-    url: siteUrl,
-    affiliation: {
-      "@type": "CollegeOrUniversity",
-      name: "King Mongkut's Institute of Technology Ladkrabang (KMITL)",
-    },
+  affiliation: {
+    "@type": "CollegeOrUniversity",
+    name: "King Mongkut's Institute of Technology Ladkrabang (KMITL)",
   },
   sameAs: [
     STUDIO_CONFIG.socials.github,
@@ -102,12 +94,12 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..600;1,300..500&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: escapeJsonLd(personJsonLd) }}
         />
       </head>
       <body className="min-h-screen flex flex-col" suppressHydrationWarning>

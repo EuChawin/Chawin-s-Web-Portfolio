@@ -26,21 +26,17 @@ export function AboutContent() {
     <div className="section-padding">
       <div className="container-main">
         {/* Page heading */}
-        <Reveal>
-          <p className="section-label mb-3">{t.label}</p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h1
-            className="font-serif text-display mb-14 max-w-3xl leading-none"
-            style={{ color: "var(--text-primary)" }}
-          >
-            {t.title}
-          </h1>
-        </Reveal>
+        <p className="section-label mb-3">{t.label}</p>
+        <h1
+          className="font-serif text-[2.15rem] sm:text-[3rem] lg:text-display mb-10 md:mb-14 max-w-3xl leading-[1.08]"
+          style={{ color: "var(--text-primary)" }}
+        >
+          {t.title}
+        </h1>
 
         {/* Statement */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-20">
-          <div className="md:col-span-7 space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-20">
+          <div className="lg:col-span-7 space-y-5">
             {t.paragraphs.map((p, idx) => (
               <p
                 key={idx}
@@ -51,7 +47,7 @@ export function AboutContent() {
               </p>
             ))}
           </div>
-          <div className="md:col-span-4 md:col-start-9">
+          <div className="lg:col-span-4 lg:col-start-9">
             <Reveal delay={0.1}>
               <div
                 className="rounded-2xl border p-6 md:p-7"
@@ -209,7 +205,10 @@ export function AboutContent() {
             <Link href="/projects" className="btn-primary">
               {t.ctaProjects} <ArrowRight size={14} />
             </Link>
-            <Link href="/contact" className="btn-ghost">
+            <Link href="/studio" className="btn-ghost">
+              {lang === "th" ? "เยี่ยมชม Studio Chawin" : "Visit Studio Chawin"}
+            </Link>
+            <Link href="/contact" className="btn-text px-2 py-2">
               {t.ctaContact}
             </Link>
           </div>

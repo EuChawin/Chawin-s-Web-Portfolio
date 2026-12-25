@@ -3,10 +3,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { X, ZoomIn } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import type { Achievement } from '@/lib/types/database';
 import { formatDateShort } from '@/lib/utils/slug';
 
 export function AchievementsTimeline({ achievements }: { achievements: Achievement[] }) {
+  const { lang } = useLanguage();
+  const isTh = lang === 'th';
   const [lightbox, setLightbox] = useState<{ url: string; title: string } | null>(null);
 
   useEffect(() => {
@@ -37,7 +40,7 @@ export function AchievementsTimeline({ achievements }: { achievements: Achieveme
         className="p-12 rounded-2xl border border-dashed text-center italic"
         style={{ borderColor: 'var(--border)', color: 'var(--text-tertiary)' }}
       >
-        No achievements listed yet.
+        {isTh ? 'ยังไม่มีรายการรางวัล' : 'No achievements listed yet.'}
       </div>
     );
   }
@@ -118,10 +121,10 @@ export function AchievementsTimeline({ achievements }: { achievements: Achieveme
                           <a
                             href={item.url}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             className="btn-text text-[13px] mt-3 inline-flex"
                           >
-                            View details →
+                            {isTh ? 'ดูรายละเอียด →' : 'View details →'}
                           </a>
                         )}
                       </div>
@@ -183,12 +186,15 @@ export function AchievementsTimeline({ achievements }: { achievements: Achieveme
             className="relative w-full max-w-4xl flex flex-col items-center gap-3"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={lightbox.url}
-              alt={lightbox.title}
-              className="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl"
-            />
+            <div className="relative w-full h-[78vh]">
+              <Image
+                src={lightbox.url}
+                alt={lightbox.title}
+                fill
+                sizes="90vw"
+                className="object-contain rounded-lg shadow-2xl"
+              />
+            </div>
             <p className="text-white/85 text-sm text-center">{lightbox.title}</p>
           </div>
         </div>

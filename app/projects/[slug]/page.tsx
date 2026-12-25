@@ -1,12 +1,16 @@
-import { ArrowLeft, Github, ExternalLink, Calendar, FileText } from "lucide-react";
+import { ArrowLeft, ArrowRight, Github, ExternalLink, Calendar, FileText } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/supabase/queries";
 import { formatDateRange, getProjectStatusMeta } from "@/lib/utils/format";
 import { getEngagementMeta } from "@/lib/studio/data";
+import { sanitizeUrl } from "@/lib/security/validation";
 import { cn } from "@/lib/utils";
 import type { ProjectSection, ProjectMetric, ProjectFigure } from "@/lib/types/database";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://euchawin.vercel.app";
 
 export async function generateMetadata({
   params,
@@ -15,9 +19,26 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
+  if (!project) {
+    return { title: "Project Not Found" };
+  }
+  const url = `${siteUrl}/projects/${project.slug}`;
   return {
-    title: project ? project.title : "Project Not Found",
-    description: project?.tagline || project?.description || "",
+    title: project.title,
+    description: project.tagline || project.description || "",
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article",
+      url,
+      title: project.title,
+      description: project.tagline || project.description || "",
+      images: project.cover_image_url ? [{ url: project.cover_image_url }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.tagline || project.description || "",
+    },
   };
 }
 
@@ -39,17 +60,12 @@ export default async function ProjectDetailPage({
   const project = await getProjectBySlug(slug);
 
   if (!project) {
-    return (
-      <div className="section-padding container-main text-center py-32">
-        <h1 className="font-serif text-h1 mb-4" style={{ color: "var(--text-primary)" }}>
-          Project not found
-        </h1>
-        <Link href="/projects" className="btn-ghost">
-          ← Back to Projects
-        </Link>
-      </div>
-    );
+    notFound();
   }
+
+  const safeRepoUrl = sanitizeUrl(project.repo_url);
+  const safeDemoUrl = sanitizeUrl(project.demo_url);
+  const safeCaseStudyUrl = sanitizeUrl(project.case_study_url);
 
   const statusMeta = getProjectStatusMeta(project.status);
   const dateRange = formatDateRange(
@@ -378,13 +394,13 @@ export default async function ProjectDetailPage({
                 )}
               </div>
 
-              {(project.repo_url || project.demo_url || project.case_study_url) && (
+              {(safeRepoUrl || safeDemoUrl || safeCaseStudyUrl) && (
                 <>
                   <div className="divider mb-6" />
                   <div className="flex flex-col gap-3">
-                    {project.repo_url && (
+                    {safeRepoUrl && (
                       <a
-                        href={project.repo_url}
+                        href={safeRepoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-ghost w-full justify-center whitespace-nowrap"
@@ -392,9 +408,9 @@ export default async function ProjectDetailPage({
                         <Github size={14} /> GitHub Repo
                       </a>
                     )}
-                    {project.case_study_url && (
+                    {safeCaseStudyUrl && (
                       <a
-                        href={project.case_study_url}
+                        href={safeCaseStudyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-ghost w-full justify-center whitespace-nowrap"
@@ -402,9 +418,9 @@ export default async function ProjectDetailPage({
                         <FileText size={14} /> Presentation Deck
                       </a>
                     )}
-                    {project.demo_url && (
+                    {safeDemoUrl && (
                       <a
-                        href={project.demo_url}
+                        href={safeDemoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-primary w-full justify-center whitespace-nowrap"
@@ -417,6 +433,26 @@ export default async function ProjectDetailPage({
               )}
             </div>
           </aside>
+        </div>
+
+        {/* Subtle Studio Chawin Cross-Link */}
+        <div
+          className="mt-16 rounded-2xl border p-6 md:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          style={{
+            background: "var(--bg-surface)",
+            borderColor: "var(--border)",
+          }}
+        >
+          <div>
+            <p className="section-label mb-1">Studio Chawin</p>
+            <p className="text-body-sm" style={{ color: "var(--text-secondary)" }}>
+              Need a custom website, landing page, or technical prototype built directly by Chawin Phaikeaw?
+            </p>
+          </div>
+          <Link href="/studio" className="btn-ghost whitespace-nowrap shrink-0">
+            Visit Studio Chawin
+            <ArrowRight size={14} />
+          </Link>
         </div>
       </div>
     </div>

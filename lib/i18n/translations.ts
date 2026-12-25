@@ -69,7 +69,7 @@ export const TRANSLATIONS = {
       hero: {
         label: "Portfolio",
         headlineFallback: "Computer Engineering Student",
-        bioFallback: "Exploring the intersection of technology, entrepreneurship, and lifelong learning.",
+        bioFallback: "Computer Engineering student at KMITL building ML systems, software products, and design-led websites through Studio Chawin.",
         viewProjects: "View Projects",
         resume: "Resume",
         availablePrefix: "Available for select website projects via",
@@ -162,7 +162,7 @@ export const TRANSLATIONS = {
         label: "Status",
         live: "Live",
         headline: "Currently.",
-        footer: "This section is updated regularly via the CMS.",
+        footer: "Updated as priorities shift.",
       },
       featuredProjects: {
         label: "Work",
@@ -174,13 +174,13 @@ export const TRANSLATIONS = {
     },
     studio: {
       hero: {
-        badge: "Studio Chawin · Clean websites. No agency bloat.",
-        titleBefore: "Thoughtful websites, built around your ",
-        titleItalic: "business.",
+        badge: "Studio Chawin · Independent Web & Digital Studio",
+        titleBefore: "Design-led websites, engineered from ",
+        titleItalic: "scratch.",
         subtitle:
-          "Your business deserves more than a template. A solo web studio by Chawin Phaikeaw crafting clean landing pages, portfolios, and small business websites—built directly with the developer, priced honestly, and owned 100% by you.",
+          "A solo Bangkok digital studio by Chawin Phaikeaw. I design and build fast landing pages, portfolios, and small business websites in 1–3 weeks — fixed starter pricing from ฿4,500, direct engineer access, and 100% code ownership.",
         primaryCta: "Explore Live Demos",
-        secondaryCta: "Start a Project",
+        secondaryCta: "Get a Free Quote",
         principles: [
           {
             label: "Direct Communication",
@@ -200,42 +200,42 @@ export const TRANSLATIONS = {
         label: "Website Demonstrations",
         headline: "See what your website could look like.",
         subtitle:
-          "Three fully interactive, standalone concept websites across café, salon/head spa, and architecture/consulting. Fictional demo brands—not real client projects.",
-        viewAll: "View all 3 demos",
+          "Four interactive, standalone concept websites across café, salon/head spa, interior architecture, and SaaS product launch. Fictional demo brands — not client engagements.",
+        viewAll: "View all 4 demos",
         openDemo: "Open live demo",
         similar: "Build like this",
       },
       servicesOverview: {
-        label: "What We Build",
-        headline: "Focused services built around real outcomes.",
+        label: "Services",
+        headline: "Three clear ways to launch — or fix — your site.",
         subtitle:
-          "Three straightforward ways to work together—focused purely on clean websites, portfolios, and refreshes.",
+          "Productized web packages ready to book now, plus limited custom slots for web apps and AI workflow prototypes.",
         compareCta: "Compare packages & pricing",
         startingFrom: "Starting from",
         detailsScope: "Details & scope",
-        requestQuote: "Request quote",
+        requestQuote: "Get a quote",
       },
       selectedWork: {
         label: "Selected Engineering Work",
-        headline: "Proof of capability, labeled honestly.",
+        headline: "Product and software builds, labeled by origin.",
         subtitle:
-          "Every project below states its true origin—whether a hackathon prototype, academic lab build, competition entry, or program capstone. We never disguise personal builds as paid client engagements.",
+          "Each build states its exact origin — hackathon prototype, competition entry, or lab project — so you can judge my engineering craft directly.",
         viewAllPrefix: "View all ",
         viewAllSuffix: " projects",
       },
       process: {
-        label: "How We Work",
+        label: "How It Works",
         headline: "A calm, predictable four-step build process.",
         subtitle:
-          "Simple steps from first message to live site—with a real preview link before you pay the final half.",
+          "Simple steps from first message to live site — with a real clickable preview before you pay the final half.",
       },
       founder: {
         label: "Meet the Founder",
         headline: "Small by design, accountable from start to finish.",
-        p1: "I'm Chawin Phaikeaw, a Computer Engineering student at KMITL in Bangkok. I started Studio Chawin to build clean, fast websites, portfolios, and landing pages for people and small businesses—using modern web tools and AI-assisted workflows to move fast while keeping every detail tested and easy to maintain.",
-        p2: "My background includes GCI World 2026 (University of Tokyo Matsuo-Iwasawa Lab), the ODOS program at Aalto University in Finland, competitive ML builds, and hands-on AI evaluation work with Mercor and Outlier. I speak Thai and English fluently and cap my workload deliberately so every project gets real attention.",
+        p1: "I'm Chawin Phaikeaw, a Computer Engineering student at KMITL in Bangkok. I founded Studio Chawin to build fast, design-led websites, portfolios, and landing pages directly for founders and small businesses — using Next.js and Tailwind CSS instead of bloated drag-and-drop themes.",
+        p2: "My background includes GCI World 2026 (University of Tokyo Matsuo-Iwasawa Lab), the ODOS program at Aalto University in Finland, competitive ML builds, and hands-on AI evaluation work with Mercor and Outlier. I speak Thai and English fluently and cap my workload to 1–2 projects at a time.",
         primaryCta: "View Personal Portfolio",
-        secondaryCta: "Read the Journal",
+        secondaryCta: "Read the Blog",
       },
       cta: {
         label: "Start a Conversation",
@@ -346,21 +346,22 @@ export const TRANSLATIONS = {
       companyPlaceholder: "Independent / Startup / Business",
       contactHandleLabel: "LINE ID / Phone (Optional)",
       contactHandlePlaceholder: "@yourline or phone number",
-      sourceLabel: "How did you find us? (Optional)",
+      sourceLabel: "How did you find Studio Chawin? (Optional)",
       sourcePlaceholder: "Select one...",
       summaryLabel: "Tell me about the project",
       summaryPlaceholder:
         "What are you trying to build or fix? Any existing website links, key features, or deadlines?",
-      submitBtn: "Submit Project Brief",
-      submittingBtn: "Submitting inquiry...",
+      submitBtn: "Send Project Brief",
+      submittingBtn: "Sending brief...",
       privacyNote:
-        "Submissions are stored securely in Studio Chawin's private Supabase database (admin-only RLS) and forwarded via Formspree email notification. No spam, no newsletter signups.",
+        "Your brief goes straight to Chawin's private inbox. Never shared, never added to a mailing list.",
       demoContextPrefix: "Inspired by live demo:",
       demoContextLink: "Preview demo again",
       businessTypeLabel: "Business / Project Type (Optional)",
       businessTypePlaceholder: "Select type...",
       businessTypeOptions: [
         { value: "Personal / Portfolio", label: "Personal / Portfolio" },
+        { value: "Startup / SaaS Product", label: "Startup / SaaS Product" },
         { value: "Café / Restaurant", label: "Café / Restaurant" },
         { value: "Salon / Spa / Clinic", label: "Salon / Spa / Clinic" },
         { value: "Studio / Consulting", label: "Studio / Consulting" },
@@ -379,7 +380,7 @@ export const TRANSLATIONS = {
       successBody:
         "Thanks for sharing your project. I review every brief personally and will reply within 24–48 hours with honest feedback and next steps.",
       submitAnother: "Submit another inquiry",
-      browseWork: "Browse Selected Work",
+      browseWork: "Explore Live Demos",
       errors: {
         name: "Please enter your name.",
         email: "Please enter a valid email address.",
@@ -423,7 +424,7 @@ export const TRANSLATIONS = {
       bannerCta: "Start a Project",
       leftTitle: "Let's talk.",
       leftBody:
-        "The best way to reach me is through email. I'll do my best to respond as soon as possible.",
+        "For general questions, academic programs, speaking, or collaborations. I usually reply within 24–48 hours.",
       directEmail: "Direct Email",
       copy: "Copy",
       copied: "Copied",
@@ -434,13 +435,13 @@ export const TRANSLATIONS = {
       subjectLabel: "Subject",
       subjectPlaceholder: "What's this about?",
       messageLabel: "Message",
-      messagePlaceholder: "Tell me about your project, idea, or opportunity...",
+      messagePlaceholder: "Share a note about an opportunity, collaboration, or question...",
       sendBtn: "Send Message",
       sendingBtn: "Sending...",
-      formNote: "Powered by Formspree. No data is stored on this server.",
+      formNote: "Sent directly to Chawin's inbox. Never shared or added to a mailing list.",
       errorMsg: "Something went wrong. Please try again later or email me directly.",
       successTitle: "Message sent!",
-      successBody: "Thanks for reaching out. I'll get back to you as soon as possible.",
+      successBody: "Thanks for reaching out. I usually reply within 24–48 hours.",
       sendAnother: "Send another message",
       errors: {
         name: "Please enter your name.",
@@ -457,7 +458,7 @@ export const TRANSLATIONS = {
         "My interest in technology started with a simple curiosity about how things work. Over time, that curiosity led me to programming, artificial intelligence, engineering projects, and opportunities to work with people from different backgrounds. Whether I'm building a prototype, learning a new concept, or leading a team project, I see every experience as a chance to grow and understand the world a little better.",
         "Throughout my journey, I've had the opportunity to participate in academic programs, competitions, leadership roles, and international experiences. Each one has helped shape not only my technical interests but also the way I approach problem-solving, collaboration, and lifelong learning.",
         "Today, I'm particularly interested in artificial intelligence, robotics, software development, and the ways technology can be applied to solve real-world problems. At the same time, I'm equally fascinated by innovation, business, and how great ideas are transformed into meaningful products and experiences.",
-        "I don't claim to have everything figured out. I'm still learning, exploring different paths, and discovering where my interests will take me. What drives me most is the excitement of building, learning, and continuously becoming better than I was yesterday.",
+        "I'm building Studio Chawin alongside my Computer Engineering degree at KMITL — taking on select websites, portfolios, and custom technical prototypes while continuing to explore AI, machine learning, and product engineering.",
       ],
       quickFactsLabel: "Quick facts",
       quickFacts: [
@@ -506,7 +507,7 @@ export const TRANSLATIONS = {
         "Travel",
         "Global Thinking",
         "Research",
-        "Focus",
+        "Design",
       ],
       ctaText: "Want to see what I've built?",
       ctaProjects: "View Projects",
@@ -657,7 +658,7 @@ export const TRANSLATIONS = {
         label: "Writing",
         title: "Blog.",
         description:
-          "Thoughts, experiences, and lessons from projects, technology, education, and the experiences that continue to shape my perspective.",
+          "Notes and lessons from engineering builds, AI competitions, and studying abroad.",
         note: "",
       },
       activities: {
@@ -867,7 +868,7 @@ export const TRANSLATIONS = {
         label: "สถานะ",
         live: "ล่าสุด",
         headline: "ช่วงนี้ทำอะไรอยู่",
-        footer: "อัปเดตเป็นระยะผ่านระบบ CMS",
+        footer: "อัปเดตตามสิ่งที่กำลังโฟกัสในช่วงนี้",
       },
       featuredProjects: {
         label: "ผลงาน",
@@ -879,13 +880,13 @@ export const TRANSLATIONS = {
     },
     studio: {
       hero: {
-        badge: "Studio Chawin · เว็บสะอาดตา คุยตรง ไม่ผ่านเอเจนซี่",
-        titleBefore: "เว็บไซต์ที่ออกแบบมาให้เข้ากับ",
-        titleItalic: "ธุรกิจของคุณจริง ๆ",
+        badge: "Studio Chawin · สตูดิโอออกแบบและพัฒนาเว็บไซต์อิสระ",
+        titleBefore: "เว็บไซต์ที่โหลดไว ดูน่าเชื่อถือ และสร้างด้วย",
+        titleItalic: "มาตรฐานวิศวกรรม",
         subtitle:
-          "ธุรกิจของคุณควรมีเว็บที่ดีกว่าแค่เทมเพลตสำเร็จรูป สตูดิโอทำเว็บคนเดียวโดย ชวิน ไพรเขียว รับทำ Landing Page, พอร์ตโฟลิโอ และเว็บธุรกิจขนาดเล็ก คุยตรงกับคนทำ ราคาชัดเจน และเป็นเจ้าของโค้ดทั้งหมด 100%",
+          "สตูดิโอทำเว็บโดย ชวิน ไพรเขียว ออกแบบและพัฒนา Landing Page, พอร์ตโฟลิโอ และเว็บธุรกิจขนาดเล็กเสร็จใน 1–3 สัปดาห์ คุยตรงกับคนทำ ราคาเริ่มต้นชัดเจนที่ ฿4,500 และคุณเป็นเจ้าของโค้ด 100%",
         primaryCta: "ดูตัวอย่างเว็บไซต์จริง",
-        secondaryCta: "เริ่มโปรเจกต์",
+        secondaryCta: "ขอใบเสนอราคาฟรี",
         principles: [
           {
             label: "คุยตรง ไม่มีคนกลาง",
@@ -906,16 +907,16 @@ export const TRANSLATIONS = {
         label: "ตัวอย่างเว็บไซต์จริง",
         headline: "ลองกดดูว่าเว็บธุรกิจของคุณจะออกมาหน้าตาแบบไหน",
         subtitle:
-          "3 เว็บไซต์ตัวอย่างที่กดใช้งานได้จริง แยกดีไซน์และตัวตนคนละแบบ ทั้งคาเฟ่ ซาลอน/เฮดสปา และสตูดิโอออกแบบ — ทั้งหมดเป็นแบรนด์สมมติ ไม่ใช่งานลูกค้าจริง",
-        viewAll: "ดูตัวอย่างทั้งหมด 3 เว็บ",
+          "4 เว็บไซต์ตัวอย่างที่กดใช้งานได้จริง แยกดีไซน์และตัวตนคนละแบบ ทั้งคาเฟ่ ซาลอน/เฮดสปา สตูดิโอออกแบบ และหน้าเปิดตัว SaaS — ทั้งหมดเป็นแบรนด์สมมติ ไม่ใช่งานลูกค้าจริง",
+        viewAll: "ดูตัวอย่างทั้งหมด 4 เว็บ",
         openDemo: "เปิดดูเว็บตัวอย่าง",
         similar: "อยากได้แบบนี้",
       },
       servicesOverview: {
         label: "บริการที่รับทำ",
-        headline: "บริการตรงจุด เน้นใช้งานได้จริง",
+        headline: "3 บริการชัดเจน สำหรับเปิดเว็บใหม่หรือปรับโฉมเว็บเดิม",
         subtitle:
-          "แบ่งเป็น 3 บริการหลักชัดเจน โฟกัสเฉพาะงานเว็บไซต์ พอร์ตโฟลิโอ และการปรับโฉมเว็บเดิมให้ดูดีขึ้น",
+          "แพ็กเกจทำเว็บที่พร้อมเริ่มงานทันที พร้อมคิวจำนวนจำกัดสำหรับโปรเจกต์เว็บแอปและต้นแบบระบบ AI เฉพาะทาง",
         compareCta: "เทียบแพ็กเกจและราคา",
         startingFrom: "เริ่มต้นที่",
         detailsScope: "รายละเอียดและขอบเขต",
@@ -923,9 +924,9 @@ export const TRANSLATIONS = {
       },
       selectedWork: {
         label: "ตัวอย่างผลงาน",
-        headline: "ตัวอย่างงานจริง ระบุที่มาชัดเจน",
+        headline: "ผลงานด้านซอฟต์แวร์และผลิตภัณฑ์ ระบุที่มาชัดเจน",
         subtitle:
-          "ทุกโปรเจกต์ด้านล่างระบุที่มาตามจริงทั้งหมด ทั้งงาน Hackathon โปรเจกต์ในวิชาเรียน งานแข่งขัน หรือโปรเจกต์จบโครงการ ผมไม่นำงานส่วนตัวมาแอบอ้างว่าเป็นงานลูกค้าครับ",
+          "ทุกโปรเจกต์ระบุที่มาตามจริง ทั้งงาน Hackathon งานแข่งขัน และโปรเจกต์ในแล็บ เพื่อให้คุณเห็นมาตรฐานการทำงานด้านวิศวกรรมจริง",
         viewAllPrefix: "ดูทั้งหมด ",
         viewAllSuffix: " โปรเจกต์",
       },
@@ -938,7 +939,7 @@ export const TRANSLATIONS = {
       founder: {
         label: "รู้จักผู้ก่อตั้ง",
         headline: "ทำคนเดียวแบบตั้งใจ ดูแลเองตั้งแต่ต้นจนจบ",
-        p1: "สวัสดีครับ ผม ชวิน ไพรเขียว นักศึกษาวิศวกรรมคอมพิวเตอร์ที่ สจล. (KMITL) ผมเปิด Studio Chawin ขึ้นมาเพื่อรับทำเว็บไซต์ พอร์ตโฟลิโอ และ Landing Page ที่ดูสะอาดตา โหลดไว สำหรับบุคคลทั่วไปและธุรกิจขนาดเล็ก โดยใช้เครื่องมือพัฒนาเว็บยุคใหม่ร่วมกับ AI ช่วยเร่งงานให้เสร็จไวขึ้น แต่ผมตรวจเช็กทุกหน้าและทดสอบการใช้งานจริงด้วยตัวเองก่อนส่งมอบเสมอ",
+        p1: "สวัสดีครับ ผม ชวิน ไพรเขียว นักศึกษาวิศวกรรมคอมพิวเตอร์ สจล. (KMITL) ผมก่อตั้ง Studio Chawin เพื่อรับทำเว็บไซต์ พอร์ตโฟลิโอ และ Landing Page ด้วย Next.js และ Tailwind CSS แทนเทมเพลตสำเร็จรูปที่โหลดช้า เพื่อให้คุณคุยตรงกับคนทำและเป็นเจ้าของโค้ดทั้งหมด 100%",
         p2: "ที่ผ่านมา ผมมีประสบการณ์ทั้งจากโครงการ GCI World 2026 (Matsuo-Iwasawa Lab, University of Tokyo), โครงการ ODOS ที่ Aalto University ฟินแลนด์, การแข่งขันด้าน Machine Learning รวมถึงงานประเมินผลโมเดล AI กับ Mercor และ Outlier ผมสื่อสารได้ทั้งภาษาไทยและภาษาอังกฤษ และตั้งใจรับงานทีละไม่เยอะ เพื่อให้ทุกโปรเจกต์ได้งานที่เรียบร้อยจริง ๆ",
         primaryCta: "ดูพอร์ตโฟลิโอส่วนตัว",
         secondaryCta: "อ่านบทความ",
@@ -1062,13 +1063,14 @@ export const TRANSLATIONS = {
       submitBtn: "ส่งรายละเอียดโปรเจกต์",
       submittingBtn: "กำลังส่งข้อมูล...",
       privacyNote:
-        "ข้อมูลจะถูกบันทึกอย่างปลอดภัยในฐานข้อมูล Supabase ส่วนตัวของ Studio Chawin (ป้องกันด้วย RLS เฉพาะแอดมิน) และส่งแจ้งเตือนทางอีเมลผ่าน Formspree ไม่มีสแปมครับ",
+        "ข้อมูลของคุณจะถูกส่งตรงถึงผมเท่านั้น ไม่เปิดเผยต่อบุคคลภายนอก และไม่ส่งอีเมลโฆษณาครับ",
       demoContextPrefix: "อ้างอิงจากเว็บตัวอย่าง:",
       demoContextLink: "กลับไปดูเว็บตัวอย่าง",
       businessTypeLabel: "ประเภทธุรกิจ / โปรเจกต์ (ถ้ามี)",
       businessTypePlaceholder: "เลือกประเภท...",
       businessTypeOptions: [
         { value: "Personal / Portfolio", label: "งานส่วนตัว / พอร์ตโฟลิโอ" },
+        { value: "Startup / SaaS Product", label: "สตาร์ตอัป / สินค้า SaaS" },
         { value: "Café / Restaurant", label: "คาเฟ่ / ร้านอาหาร" },
         { value: "Salon / Spa / Clinic", label: "ซาลอน / สปา / คลินิก" },
         { value: "Studio / Consulting", label: "สตูดิโอ / ที่ปรึกษา" },
@@ -1087,7 +1089,7 @@ export const TRANSLATIONS = {
       successBody:
         "ขอบคุณที่ส่งรายละเอียดมานะครับ ผมจะอ่านด้วยตัวเองและตอบกลับภายใน 24–48 ชั่วโมง พร้อมความเห็นตรงไปตรงมาและขั้นตอนถัดไปครับ",
       submitAnother: "ส่งรายละเอียดเพิ่ม",
-      browseWork: "ดูตัวอย่างผลงาน",
+      browseWork: "ดูตัวอย่างเว็บไซต์จริง",
       errors: {
         name: "กรุณากรอกชื่อของคุณครับ",
         email: "กรุณากรอกอีเมลให้ถูกต้องครับ",
@@ -1143,14 +1145,14 @@ export const TRANSLATIONS = {
       subjectPlaceholder: "อยากคุยเรื่องอะไรครับ?",
       messageLabel: "ข้อความ",
       messagePlaceholder:
-        "เล่าเรื่องโปรเจกต์ ไอเดีย หรือรายละเอียดที่อยากคุยได้เลยครับ...",
+        "ฝากคำถามทั่วไป เรื่องโอกาสความร่วมมือ หรือหัวข้อที่อยากแลกเปลี่ยนได้เลยครับ...",
       sendBtn: "ส่งข้อความ",
       sendingBtn: "กำลังส่ง...",
-      formNote: "ส่งผ่านระบบ Formspree โดยไม่เก็บข้อมูลไว้บนเซิร์ฟเวอร์นี้",
+      formNote: "ส่งตรงถึงอีเมลส่วนตัวของผม ไม่เปิดเผยข้อมูลต่อบุคคลภายนอกครับ",
       errorMsg:
         "ส่งข้อความไม่สำเร็จ ลองใหม่อีกครั้งหรือส่งอีเมลมาโดยตรงได้เลยนะครับ",
       successTitle: "ส่งข้อความเรียบร้อยแล้วครับ",
-      successBody: "ขอบคุณที่ทักมานะครับ ผมจะรีบตอบกลับโดยเร็วที่สุด",
+      successBody: "ขอบคุณที่ทักมานะครับ ผมจะตอบกลับภายใน 24–48 ชั่วโมงครับ",
       sendAnother: "ส่งข้อความเพิ่มเติม",
       errors: {
         name: "กรุณากรอกชื่อของคุณครับ",

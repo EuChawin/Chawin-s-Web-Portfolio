@@ -10,6 +10,66 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
 import { cn } from "@/lib/utils";
 
+function KestrelPreviewThumbnail() {
+  return (
+    <div
+      className="w-full h-full flex flex-col justify-between p-6 md:p-8"
+      style={{
+        background: "linear-gradient(145deg, #0B1120 0%, #111C35 60%, #162647 100%)",
+        color: "#F8FAFC",
+      }}
+    >
+      <div className="flex items-center justify-between text-[11px] font-mono text-slate-300">
+        <span className="inline-flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-blue-400" />
+          kestrel.app / workspace
+        </span>
+        <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-200 border border-blue-400/20">
+          LIVE PREVIEW
+        </span>
+      </div>
+
+      <div className="grid grid-cols-3 gap-3 my-4">
+        {[
+          { label: "Active Trials", value: "148", delta: "+24%" },
+          { label: "Renewal Risk", value: "4", delta: "-38%" },
+          { label: "Avg. Reply", value: "11m", delta: "Fast" },
+        ].map((stat) => (
+          <div
+            key={stat.label}
+            className="rounded-xl p-3.5 border border-white/10 bg-white/[0.05]"
+          >
+            <p className="text-[10px] uppercase tracking-wider text-slate-400 mb-1">
+              {stat.label}
+            </p>
+            <p className="text-xl font-semibold text-white tabular-nums">{stat.value}</p>
+            <p className="text-[11px] text-blue-300 font-mono mt-0.5">{stat.delta}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="rounded-xl border border-white/10 bg-white/[0.04] p-4 space-y-2.5">
+        {[
+          { name: "Northstar Logistics", pct: "88%", status: "Healthy" },
+          { name: "Siam Cloud Retail", pct: "72%", status: "Watching" },
+          { name: "Banyan Health Ops", pct: "94%", status: "Expanding" },
+        ].map((row) => (
+          <div key={row.name} className="flex items-center justify-between gap-3 text-xs">
+            <span className="text-slate-200 font-medium truncate">{row.name}</span>
+            <div className="hidden sm:block flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden max-w-[140px]">
+              <div
+                className="h-full rounded-full bg-blue-500"
+                style={{ width: row.pct }}
+              />
+            </div>
+            <span className="font-mono text-[11px] text-blue-300 shrink-0">{row.status}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function DemosShowcaseContent() {
   const { lang } = useLanguage();
   const t = getTranslations(lang).demos;
@@ -23,31 +83,25 @@ export function DemosShowcaseContent() {
   return (
     <div className="section-padding">
       <div className="container-main">
-        <Reveal>
-          <p className="section-label mb-3">{t.label}</p>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h1
-            className="font-serif text-display leading-none mb-6"
-            style={{ color: "var(--text-primary)" }}
-          >
-            {t.title}
-          </h1>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p
-            className="text-body-lg mb-4 max-w-2xl leading-relaxed"
-            style={{ color: "var(--text-secondary)" }}
-          >
-            {t.subtitle}
-          </p>
-          <p
-            className="text-caption mb-10 max-w-2xl"
-            style={{ color: "var(--text-tertiary)" }}
-          >
-            {t.disclaimer}
-          </p>
-        </Reveal>
+        <p className="section-label mb-3">{t.label}</p>
+        <h1
+          className="font-serif text-[2.25rem] sm:text-[3rem] lg:text-display leading-[1.08] mb-5"
+          style={{ color: "var(--text-primary)" }}
+        >
+          {t.title}
+        </h1>
+        <p
+          className="text-body-lg mb-3 max-w-2xl leading-relaxed"
+          style={{ color: "var(--text-secondary)" }}
+        >
+          {t.subtitle}
+        </p>
+        <p
+          className="text-caption mb-10 max-w-2xl"
+          style={{ color: "var(--text-tertiary)" }}
+        >
+          {t.disclaimer}
+        </p>
 
         {/* Filter pills */}
         <div
@@ -62,6 +116,7 @@ export function DemosShowcaseContent() {
               { id: "cafe", label: t.filters.cafe },
               { id: "salon", label: t.filters.salon },
               { id: "service", label: t.filters.service },
+              { id: "saas", label: lang === "th" ? "SaaS และเทคโนโลยี" : "SaaS & Tech" },
             ] as const
           ).map((tab) => {
             const active = filter === tab.id;
@@ -103,13 +158,17 @@ export function DemosShowcaseContent() {
                     className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[380px] overflow-hidden block"
                     style={{ background: "var(--bg-surface-2)" }}
                   >
-                    <Image
-                      src={demo.coverImage}
-                      alt={`${demo.name} — ${copy.categoryLabel}`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 58vw"
-                      className="object-cover transition-transform duration-500 ease-apple group-hover:scale-105"
-                    />
+                    {demo.coverImage ? (
+                      <Image
+                        src={demo.coverImage}
+                        alt={`${demo.name} — ${copy.categoryLabel}`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover transition-transform duration-500 ease-apple group-hover:scale-105"
+                      />
+                    ) : (
+                      <KestrelPreviewThumbnail />
+                    )}
                     <div
                       className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-medium uppercase tracking-wider backdrop-blur-md"
                       style={{
@@ -217,30 +276,32 @@ export function DemosShowcaseContent() {
         </StaggerChildren>
 
         {/* Closing CTA */}
-        <div
-          className="rounded-2xl border p-8 md:p-12 text-center"
-          style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
-        >
-          <p className="section-label mb-3">{t.ctaLabel}</p>
-          <h2 className="font-serif text-h2 mb-3" style={{ color: "var(--text-primary)" }}>
-            {t.ctaHeading}
-          </h2>
-          <p
-            className="text-body mb-7 max-w-lg mx-auto"
-            style={{ color: "var(--text-secondary)" }}
+        <Reveal>
+          <div
+            className="rounded-2xl border p-8 md:p-12 text-center"
+            style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
           >
-            {t.ctaBody}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/start?service=business-websites" className="btn-primary">
-              {t.ctaPrimary}
-              <ArrowRight size={15} />
-            </Link>
-            <Link href="/services" className="btn-ghost">
-              {t.ctaSecondary}
-            </Link>
+            <p className="section-label mb-3">{t.ctaLabel}</p>
+            <h2 className="font-serif text-h2 mb-3" style={{ color: "var(--text-primary)" }}>
+              {t.ctaHeading}
+            </h2>
+            <p
+              className="text-body mb-7 max-w-lg mx-auto"
+              style={{ color: "var(--text-secondary)" }}
+            >
+              {t.ctaBody}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link href="/start?service=business-websites" className="btn-primary">
+                {t.ctaPrimary}
+                <ArrowRight size={15} />
+              </Link>
+              <Link href="/services" className="btn-ghost">
+                {t.ctaSecondary}
+              </Link>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </div>
   );

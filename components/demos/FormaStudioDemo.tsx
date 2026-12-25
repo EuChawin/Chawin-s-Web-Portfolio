@@ -158,7 +158,7 @@ export function FormaStudioDemo() {
       style={{
         backgroundColor: "#F6F6F3",
         color: "#141413",
-        fontFamily: "'Plus Jakarta Sans', 'IBM Plex Sans Thai', system-ui, sans-serif",
+        fontFamily: "var(--font-plus-jakarta), var(--font-inter), var(--font-ibm-plex-sans-thai), system-ui, sans-serif",
       }}
     >
       <DemoPreviewBar slug="forma-studio" brandName="FORMA Studio" />
@@ -174,15 +174,16 @@ export function FormaStudioDemo() {
         <div className="max-w-7xl mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-4">
           <a
             href="#top"
-            className="text-base md:text-lg font-bold tracking-[0.06em] uppercase"
+            className="text-base md:text-lg font-bold tracking-[0.06em] uppercase whitespace-nowrap shrink-0"
             style={{ color: "#141413" }}
           >
             FORMA<span className="text-[11px] align-top ml-0.5 font-normal">®</span>
           </a>
 
           <nav
-            className="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.1em]"
-            style={{ fontFamily: "'JetBrains Mono', monospace", color: "#5C5C57" }}
+            aria-label="FORMA Studio navigation"
+            className="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.1em] whitespace-nowrap"
+            style={{ fontFamily: "var(--font-jetbrains-mono), monospace", color: "#5C5C57" }}
           >
             <a href="#work" className="hover:text-[#141413] transition-colors">
               01 Work
@@ -211,7 +212,7 @@ export function FormaStudioDemo() {
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="md:hidden w-9 h-9 border flex items-center justify-center"
+              className="lg:hidden w-10 h-10 border flex items-center justify-center"
               style={{ borderColor: "#C8C8C0", color: "#141413" }}
             >
               {mobileOpen ? <X size={16} /> : <MenuIcon size={16} />}
@@ -221,19 +222,18 @@ export function FormaStudioDemo() {
 
         {mobileOpen && (
           <div
-            className="md:hidden border-t px-5 py-5 space-y-3 text-xs uppercase tracking-[0.12em]"
+            className="lg:hidden border-t px-5 py-5 space-y-3 text-xs uppercase tracking-[0.12em]"
             style={{
               backgroundColor: "#F6F6F3",
               borderColor: "#DDDDD6",
-              fontFamily: "'JetBrains Mono', monospace",
+              fontFamily: "var(--font-jetbrains-mono), monospace",
             }}
           >
             {[
               { href: "#work", label: "01 Work" },
               { href: "#services", label: "02 Services" },
               { href: "#process", label: "03 Process" },
-              { href: "#about", label: "04 About" },
-              { href: "#contact", label: "05 Contact" },
+              { href: "#contact", label: "04 Contact" },
             ].map((item) => (
               <a
                 key={item.href}
@@ -249,6 +249,7 @@ export function FormaStudioDemo() {
         )}
       </header>
 
+      <main id="main-content">
       {/* Asymmetric Swiss Grid Hero */}
       <section id="top" className="max-w-7xl mx-auto px-5 md:px-10 pt-10 pb-14 md:pt-16 md:pb-20">
         <div
@@ -256,22 +257,22 @@ export function FormaStudioDemo() {
           style={{
             borderColor: "#DDDDD6",
             color: "#5C5C57",
-            fontFamily: "'JetBrains Mono', monospace",
+            fontFamily: "var(--font-jetbrains-mono), monospace",
           }}
         >
           <span>Interior Architecture &amp; Spatial Consulting</span>
-          <span>13.7563° N, 100.5018° E · Bangkok (Sample)</span>
+          <span>13.7563° N, 100.5018° E · Bangkok</span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-10">
           <div className="lg:col-span-8">
-            <h1 className="text-[2.6rem] sm:text-[3.8rem] lg:text-[4.8rem] font-medium leading-[1.02] tracking-[-0.035em]">
+            <h1 className="text-[2.45rem] sm:text-[3.8rem] lg:text-[4.8rem] font-medium leading-[1.02] tracking-[-0.035em]">
               Quiet architecture shaped by light, material, and restraint.
             </h1>
           </div>
           <div className="lg:col-span-4 space-y-5">
             <p className="text-sm md:text-base leading-relaxed" style={{ color: "#5C5C57" }}>
-              FORMA Studio is a fictional multidisciplinary interior practice used to demonstrate a clean, editorial B2B and consulting website structure.
+              An independent interior architecture practice in Bangkok designing private residences, boutique hospitality, and acoustic workspaces built to age well.
             </p>
             <div className="flex flex-wrap gap-3">
               <a
@@ -466,10 +467,10 @@ export function FormaStudioDemo() {
           </div>
           <div className="lg:col-span-7 space-y-4 text-base leading-relaxed" style={{ color: "#5C5C57" }}>
             <p>
-              In this concept demo, FORMA Studio represents how a consulting firm, architect, or professional service business can communicate authority without cluttered gradients, fake metrics, or noisy popups.
+              Founded in Bangkok, FORMA approaches every interior from proportion, daylight, and honest materials — stone, timber, and limewash — before a single finish is selected.
             </p>
             <p>
-              Large imagery, disciplined grid alignment, crisp technical typography, and a focused project enquiry flow allow prospective clients to assess fit quickly.
+              We take on six commissions a year so principals stay on site from first spatial survey to final handover.
             </p>
           </div>
         </div>
@@ -518,14 +519,14 @@ export function FormaStudioDemo() {
               Discuss a new commission.
             </h2>
             <p className="text-sm leading-relaxed text-white/70 max-w-md">
-              Share your site location, approximate floor area, and target timeline. (This form is a simulated concept preview.)
+              Share your site location, approximate floor area, and target timeline. We respond to new commissions within two business days.
             </p>
             <div
               className="pt-4 space-y-1.5 text-xs text-white/60"
-              style={{ fontFamily: "'JetBrains Mono', monospace" }}
+              style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}
             >
               <p>hello@formastudio.example</p>
-              <p>Wireless Road, Pathum Wan, Bangkok (Sample)</p>
+              <p>Wireless Road, Pathum Wan, Bangkok</p>
             </div>
           </div>
 
@@ -555,10 +556,11 @@ export function FormaStudioDemo() {
                 <form onSubmit={handleEnquirySubmit} className="space-y-5" noValidate>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-[11px] uppercase tracking-[0.12em] text-white/60 mb-2" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                      <label htmlFor="forma-name" className="block text-[11px] uppercase tracking-[0.12em] text-white/60 mb-2" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
                         Name *
                       </label>
                       <input
+                        id="forma-name"
                         type="text"
                         value={enquiryName}
                         onChange={(e) => setEnquiryName(e.target.value)}
@@ -567,10 +569,11 @@ export function FormaStudioDemo() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] uppercase tracking-[0.12em] text-white/60 mb-2" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                      <label htmlFor="forma-email" className="block text-[11px] uppercase tracking-[0.12em] text-white/60 mb-2" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
                         Email *
                       </label>
                       <input
+                        id="forma-email"
                         type="email"
                         value={enquiryEmail}
                         onChange={(e) => setEnquiryEmail(e.target.value)}
@@ -580,10 +583,11 @@ export function FormaStudioDemo() {
                     </div>
                   </div>
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.12em] text-white/60 mb-2" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                    <label htmlFor="forma-type" className="block text-[11px] uppercase tracking-[0.12em] text-white/60 mb-2" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
                       Project Type
                     </label>
                     <select
+                      id="forma-type"
                       value={enquiryType}
                       onChange={(e) => setEnquiryType(e.target.value)}
                       className="w-full px-4 py-2.5 bg-[#141413] border border-white/20 text-sm text-white outline-none focus:border-white"
@@ -595,10 +599,11 @@ export function FormaStudioDemo() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] uppercase tracking-[0.12em] text-white/60 mb-2" style={{ fontFamily: "'JetBrains Mono', monospace" }}>
+                    <label htmlFor="forma-brief" className="block text-[11px] uppercase tracking-[0.12em] text-white/60 mb-2" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
                       Project Brief *
                     </label>
                     <textarea
+                      id="forma-brief"
                       rows={4}
                       value={enquiryScope}
                       onChange={(e) => setEnquiryScope(e.target.value)}
@@ -619,6 +624,7 @@ export function FormaStudioDemo() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Studio Chawin Footer Strip */}
       <footer
@@ -661,6 +667,7 @@ export function FormaStudioDemo() {
           aria-modal="true"
           aria-label={selectedProject.title}
           onClick={() => setSelectedProject(null)}
+          onKeyDown={(e) => { if (e.key === "Escape") setSelectedProject(null); }}
         >
           <div
             className="w-full max-w-2xl max-h-[90vh] overflow-y-auto border shadow-2xl"
@@ -735,7 +742,7 @@ export function FormaStudioDemo() {
                 </div>
                 <div>
                   <p className="text-[11px] uppercase tracking-[0.12em] mb-2" style={{ fontFamily: "'JetBrains Mono', monospace", color: "#5C5C57" }}>
-                    Scope Delivered (Sample)
+                    Scope Delivered
                   </p>
                   <ul className="space-y-1 text-[#3D3D39]">
                     {selectedProject.deliverables.map((d) => (

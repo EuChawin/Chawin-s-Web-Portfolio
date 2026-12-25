@@ -35,7 +35,7 @@ export async function uploadResumeFile(formData: FormData) {
     .from('resume_files')
     .insert({
       file_name: safeName,
-      file_url: result.url,
+      file_url: path,
       label: String(formData.get('label') || safeName).trim().slice(0, 120),
       notes: String(formData.get('version_notes') || '').trim().slice(0, 1000) || null,
       file_size_bytes: file.size,

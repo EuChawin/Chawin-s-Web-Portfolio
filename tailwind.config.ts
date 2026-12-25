@@ -36,9 +36,9 @@ const config: Config = {
         "warning": "#B45309",
       },
       fontFamily: {
-        serif: ["Instrument Serif", "IBM Plex Sans Thai", "Georgia", "serif"],
-        sans: ["Inter", "IBM Plex Sans Thai", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "Fira Code", "monospace"],
+        serif: ["var(--font-instrument-serif)", "var(--font-ibm-plex-sans-thai)", "Georgia", "serif"],
+        sans: ["var(--font-inter)", "var(--font-ibm-plex-sans-thai)", "system-ui", "sans-serif"],
+        mono: ["var(--font-jetbrains-mono)", "Fira Code", "monospace"],
       },
       fontSize: {
         "display": ["4.5rem", { lineHeight: "5rem", letterSpacing: "-0.03em" }],

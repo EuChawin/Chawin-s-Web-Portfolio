@@ -11,7 +11,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       role="group"
       aria-label="Language"
       className={cn(
-        "inline-flex items-center p-0.5 rounded-full border text-[11px] font-medium shrink-0",
+        "inline-flex items-center p-0.5 rounded-full border text-[11px] font-semibold shrink-0",
         className
       )}
       style={{
@@ -29,10 +29,10 @@ export function LanguageToggle({ className }: { className?: string }) {
             aria-label={code === "en" ? "Switch language to English" : "เปลี่ยนภาษาเป็นภาษาไทย"}
             onClick={() => setLang(code)}
             className={cn(
-              "px-2 py-1 rounded-full leading-none transition-colors duration-150",
+              "min-w-[38px] min-h-[34px] px-2.5 py-1.5 rounded-full leading-none transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]",
               active
                 ? "text-[var(--accent)] bg-[var(--accent-muted)]"
-                : "text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
             )}
           >
             {code.toUpperCase()}
