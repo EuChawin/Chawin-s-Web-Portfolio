@@ -99,12 +99,15 @@
     color: var(--text-tertiary);
   }
 
-  /* Frosted glass for navbar */
+  /* Solid frosted glass for navbar */
   .glass {
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    background-color: color-mix(in srgb, var(--bg) 96%, transparent);
+    background-color: rgba(250, 250, 248, 0.97);
     border-bottom: 1px solid var(--border);
+  }
+  .dark .glass {
+    background-color: rgba(16, 16, 15, 0.97);
   }
 
   /* Card */
