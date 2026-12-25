@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 import { formatDateRange, getProjectStatusMeta } from "@/lib/utils/format";
+import { getEngagementMeta } from "@/lib/studio/data";
 import type { Project } from "@/lib/types/database";
 
 const STATUS_FILTER_ORDER = ["all", "completed", "concept", "in_progress"] as const;
@@ -193,6 +194,9 @@ function SpotlightProjectCard({ project }: { project: Project }) {
   const chips = Array.from(
     new Set([...(project.tech_stack || []), ...(project.tags || [])])
   );
+  const engagement = getEngagementMeta(
+    (project.metadata as Record<string, unknown> | null)?.engagement_type
+  );
 
   return (
     <Reveal delay={0.1} className="mb-8">
@@ -229,6 +233,11 @@ function SpotlightProjectCard({ project }: { project: Project }) {
           <div className="md:col-span-5 p-8 md:p-10 flex flex-col justify-between">
             <Link href={`/projects/${project.slug}`} className="block">
               <div className="flex flex-wrap items-center gap-2 mb-4">
+                {engagement && (
+                  <span className={cn("badge", engagement.className)}>
+                    {engagement.shortLabel}
+                  </span>
+                )}
                 {project.is_featured && (
                   <span className="inline-flex items-center gap-1 badge badge-default">
                     <Sparkles size={10} />
@@ -297,6 +306,9 @@ function ProjectGridCard({ project }: { project: Project }) {
   const chips = Array.from(
     new Set([...(project.tech_stack || []), ...(project.tags || [])])
   );
+  const engagement = getEngagementMeta(
+    (project.metadata as Record<string, unknown> | null)?.engagement_type
+  );
 
   return (
     <article
@@ -338,10 +350,10 @@ function ProjectGridCard({ project }: { project: Project }) {
               ) : (
                 <span />
               )}
-              <div className="flex items-center gap-1.5">
-                {project.is_featured && (
-                  <span className="badge badge-default text-[10px]">
-                    Featured
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {engagement && (
+                  <span className={cn("badge text-[10px]", engagement.className)}>
+                    {engagement.shortLabel}
                   </span>
                 )}
                 <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>

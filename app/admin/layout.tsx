@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { 
   LayoutDashboard, FolderKanban, Activity, Award, Trophy, 
   Settings, PenTool, LayoutTemplate, GraduationCap, Clock, 
-  Image as ImageIcon, FileText, LogOut, ExternalLink, User 
+  Image as ImageIcon, FileText, LogOut, ExternalLink, User, Inbox 
 } from 'lucide-react'
 
 export const metadata = {
@@ -15,6 +15,7 @@ export const metadata = {
 
 const navItems = [
   { href: '/admin', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/admin/inquiries', label: 'Inquiries', icon: Inbox },
   { href: '/admin/profile', label: 'Profile', icon: User },
   { href: '/admin/currently', label: 'Currently', icon: Activity },
   { href: '/admin/projects', label: 'Projects', icon: FolderKanban },

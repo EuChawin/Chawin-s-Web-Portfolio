@@ -1,34 +1,44 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { MilestonesStrip } from "@/components/sections/MilestonesStrip";
+import { StudioHomeBand } from "@/components/studio/StudioHomeBand";
 import { StorytellingSection } from "@/components/sections/StorytellingSection";
 import { FinlandSection } from "@/components/sections/FinlandSection";
 import { TimelineSection } from "@/components/sections/TimelineSection";
+import { RecommendationsPreviewSection } from "@/components/sections/RecommendationsPreviewSection";
 import { CurrentlySection } from "@/components/sections/CurrentlySection";
 import { FeaturedProjectsSection } from "@/components/sections/FeaturedProjectsSection";
-import { MilestonesStrip } from "@/components/sections/MilestonesStrip";
-import { RecommendationsPreviewSection } from "@/components/sections/RecommendationsPreviewSection";
-import { getProfile, getCurrentlyItems, getPublishedTimeline, getFeaturedProjects } from "@/lib/supabase/queries";
+import {
+  getProfile,
+  getCurrentlyItems,
+  getPublishedTimeline,
+  getFeaturedProjects,
+} from "@/lib/supabase/queries";
 
 export const metadata: Metadata = {
-  title: { absolute: "Chawin Phaikeaw — Computer Engineering Student & Builder" },
+  title: {
+    absolute: "Chawin Phaikeaw — Computer Engineering Student & Founder of Studio Chawin",
+  },
   description:
-    "Portfolio of Chawin Phaikeaw, a Computer Engineering student who enjoys exploring the intersection of technology, innovation, and entrepreneurship.",
+    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL, founder of Studio Chawin, builder, and international program participant.",
 };
 
-export const revalidate = 3600; // ISR revalidate every hour
+export const revalidate = 3600;
 
 export default async function HomePage() {
-  const [profile, currentlyItems, timelineItems, featuredProjects] = await Promise.all([
-    getProfile(),
-    getCurrentlyItems(),
-    getPublishedTimeline(),
-    getFeaturedProjects(),
-  ]);
+  const [profile, currentlyItems, timelineItems, featuredProjects] =
+    await Promise.all([
+      getProfile(),
+      getCurrentlyItems(),
+      getPublishedTimeline(),
+      getFeaturedProjects(),
+    ]);
 
   return (
     <>
       <HeroSection profile={profile} />
       <MilestonesStrip profile={profile} />
+      <StudioHomeBand />
       <StorytellingSection />
       <FinlandSection />
       <TimelineSection items={timelineItems} />

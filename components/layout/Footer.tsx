@@ -1,41 +1,42 @@
 import Link from "next/link";
 import { Github, Linkedin, Instagram, Mail } from "lucide-react";
+import { STUDIO_CONFIG } from "@/lib/studio/data";
 
 const footerGroups = [
   {
-    heading: "Explore",
+    heading: "Studio Chawin",
+    links: [
+      { href: "/studio", label: "Studio" },
+      { href: "/services", label: "Services" },
+      { href: "/start", label: "Start a Project" },
+      { href: "/contact", label: "Contact" },
+    ],
+  },
+  {
+    heading: "Portfolio",
     links: [
       { href: "/", label: "Home" },
-      { href: "/about", label: "About" },
-      { href: "/blog", label: "Blog" },
-      { href: "/gallery", label: "Gallery" },
-    ],
-  },
-  {
-    heading: "Work",
-    links: [
       { href: "/projects", label: "Projects" },
-      { href: "/activities", label: "Activities" },
-      { href: "/achievements", label: "Achievements" },
-      { href: "/certifications", label: "Certifications" },
+      { href: "/blog", label: "Blog" },
+      { href: "/about", label: "About" },
     ],
   },
   {
-    heading: "Profile",
+    heading: "Background",
     links: [
+      { href: "/activities", label: "Activities" },
       { href: "/skills", label: "Skills" },
-      { href: "/recommendations", label: "Recommendations" },
+      { href: "/certifications", label: "Certifications" },
       { href: "/resume", label: "Resume" },
-      { href: "/contact", label: "Contact" },
     ],
   },
 ];
 
 const socialLinks = [
-  { icon: Linkedin, href: "https://www.linkedin.com/in/chawin-phaikeaw-510482319/", label: "LinkedIn" },
-  { icon: Github, href: "https://github.com/EuChawin", label: "GitHub" },
-  { icon: Instagram, href: "https://www.instagram.com/eu.chxw_/", label: "Instagram" },
-  { icon: Mail, href: "mailto:europhaikeaw@gmail.com", label: "Email" },
+  { icon: Linkedin, href: STUDIO_CONFIG.socials.linkedin, label: "LinkedIn" },
+  { icon: Github, href: STUDIO_CONFIG.socials.github, label: "GitHub" },
+  { icon: Instagram, href: STUDIO_CONFIG.socials.instagram, label: "Instagram" },
+  { icon: Mail, href: `mailto:${STUDIO_CONFIG.email}`, label: "Email" },
 ];
 
 export function Footer() {
@@ -50,9 +51,7 @@ export function Footer() {
       }}
     >
       <div className="container-main py-16">
-        {/* Top row */}
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-12 mb-12">
-          {/* Identity */}
           <div className="max-w-xs">
             <Link
               href="/"
@@ -65,10 +64,9 @@ export function Footer() {
               className="mt-2.5 text-body-sm leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              Computer Engineering Student · Builder · Global Explorer
+              Computer Engineering student at KMITL · Founder of {STUDIO_CONFIG.name} · Bangkok &amp; Worldwide.
             </p>
 
-            {/* Socials */}
             <div className="flex items-center gap-2.5 mt-6">
               {socialLinks.map(({ icon: Icon, href, label }) => (
                 <a
@@ -89,7 +87,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Structured 3-column nav links */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 md:gap-14">
             {footerGroups.map((group) => (
               <div key={group.heading}>
@@ -112,16 +109,14 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Divider */}
         <div className="divider mb-6" />
 
-        {/* Bottom row */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <p className="text-body-sm" style={{ color: "var(--text-tertiary)" }}>
-            © {year} Chawin Phaikeaw · Built with intention.
+            © {year} {STUDIO_CONFIG.founderName} · {STUDIO_CONFIG.name}.
           </p>
           <p className="text-body-sm" style={{ color: "var(--text-tertiary)" }}>
-            Next.js · TypeScript · Tailwind CSS
+            Direct engineering · No agency bloat
           </p>
         </div>
       </div>

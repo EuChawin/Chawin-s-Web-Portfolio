@@ -20,8 +20,11 @@ export default async function ProjectsPage() {
           <h1 className="font-serif text-display leading-none mb-6" style={{ color: "var(--text-primary)" }}>Projects.</h1>
         </Reveal>
         <Reveal delay={0.15}>
-          <p className="text-body-lg mb-12 max-w-xl" style={{ color: "var(--text-secondary)" }}>
-            A collection of projects I've worked on, from software and AI to engineering concepts and prototypes. Each one reflects a challenge, a lesson, and a step forward in my learning journey.
+          <p className="text-body-lg mb-3 max-w-2xl" style={{ color: "var(--text-secondary)" }}>
+            A collection of software, AI, and engineering projects—ranging from prototypes and academic lab work to competition entries and program capstones.
+          </p>
+          <p className="text-caption mb-12" style={{ color: "var(--text-tertiary)" }}>
+            Every project is labeled honestly by its real origin. Personal and competition builds are never presented as paid client engagements.
           </p>
         </Reveal>
 

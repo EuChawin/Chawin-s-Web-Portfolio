@@ -14,7 +14,7 @@ const config: Config = {
         // Light mode
         "warm-white": "#FAFAF8",
         "warm-surface": "#F4F3F0",
-        "warm-border": "#E8E6E1",
+        "warm-border": "#E2DFD7",
         "charcoal": "#1A1917",
         "charcoal-secondary": "#6B6863",
         "charcoal-tertiary": "#9E9B96",
@@ -26,11 +26,11 @@ const config: Config = {
         "dark-text": "#F2F0EB",
         "dark-text-secondary": "#9A9793",
         "dark-text-tertiary": "#5C5A56",
-        // Accent
-        "accent": "#3B5BDB",
-        "accent-dark": "#7B9EFF",
-        "accent-muted": "#E8EDF8",
-        "accent-muted-dark": "#1A2040",
+        // Accent (Restrained Terracotta)
+        "accent": "#B24C2E",
+        "accent-dark": "#DF7A57",
+        "accent-muted": "#F6EAE5",
+        "accent-muted-dark": "#2B1A15",
         // Semantic
         "success": "#2D6A4F",
         "warning": "#B45309",

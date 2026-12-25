@@ -26,7 +26,7 @@ export function RecommendationsPreviewSection() {
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="section-label mb-3">Testimonials</p>
+              <p className="section-label mb-3">Academic & Mentor Recommendations</p>
               <h2
                 className="font-serif text-h1 leading-tight"
                 style={{ color: "var(--text-primary)" }}

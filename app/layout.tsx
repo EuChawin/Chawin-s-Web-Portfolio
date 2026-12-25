@@ -1,47 +1,48 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { STUDIO_CONFIG } from "@/lib/studio/data";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://euchawin.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Chawin Phaikeaw — Computer Engineering Student & Builder",
+    default: "Chawin Phaikeaw — Computer Engineering Student & Studio Chawin",
     template: "%s | Chawin Phaikeaw",
   },
   description:
-    "Computer Engineering student passionate about AI, Robotics, and Entrepreneurship. International experience across Thailand and Finland. Building meaningful things.",
+    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL and founder of Studio Chawin, building fast Next.js websites, practical AI & workflow automation, and custom web apps.",
   keywords: [
     "Chawin Phaikeaw",
-    "Computer Engineering",
-    "AI",
-    "Robotics",
-    "Entrepreneurship",
-    "Thailand",
-    "Finland",
-    "Aalto University",
-    "ODOS",
-    "Portfolio",
+    "EuChawin",
+    "Studio Chawin",
+    "Next.js developer Thailand",
+    "Web development Bangkok",
+    "AI workflow automation",
+    "Custom web app MVP",
+    "Computer Engineering KMITL",
+    "Founder-led studio",
   ],
-  authors: [{ name: "Chawin Phaikeaw" }],
+  authors: [{ name: "Chawin Phaikeaw", url: siteUrl }],
   creator: "Chawin Phaikeaw",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Chawin Phaikeaw",
-    title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
+    siteName: STUDIO_CONFIG.founderName,
+    title: "Chawin Phaikeaw — Computer Engineering Student & Studio Chawin",
     description:
-      "Computer Engineering student passionate about AI, Robotics, and Entrepreneurship. International experience across Thailand and Finland.",
+      "Personal portfolio of Chawin Phaikeaw and home of Studio Chawin — practical web software and AI systems built directly with the engineer.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
+    title: "Chawin Phaikeaw — Computer Engineering Student & Studio Chawin",
     description:
-      "Computer Engineering student passionate about AI, Robotics, and Entrepreneurship.",
+      "Computer Engineering student at KMITL and founder of Studio Chawin — web software and practical AI systems.",
   },
   robots: {
     index: true,
@@ -54,6 +55,36 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: STUDIO_CONFIG.name,
+  url: `${siteUrl}/studio`,
+  description:
+    "Founder-led digital technology studio specializing in custom Next.js websites, practical AI & workflow automation, and database-backed web apps.",
+  email: `mailto:${STUDIO_CONFIG.email}`,
+  areaServed: ["TH", "Worldwide"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Bangkok",
+    addressCountry: "TH",
+  },
+  founder: {
+    "@type": "Person",
+    name: STUDIO_CONFIG.founderName,
+    url: siteUrl,
+    affiliation: {
+      "@type": "CollegeOrUniversity",
+      name: "King Mongkut's Institute of Technology Ladkrabang (KMITL)",
+    },
+  },
+  sameAs: [
+    STUDIO_CONFIG.socials.github,
+    STUDIO_CONFIG.socials.linkedin,
+    STUDIO_CONFIG.socials.instagram,
+  ],
 };
 
 export default function RootLayout({
@@ -74,6 +105,10 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
           rel="stylesheet"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
       </head>
       <body className="min-h-screen flex flex-col" suppressHydrationWarning>
         <ThemeProvider>
@@ -81,6 +116,7 @@ export default function RootLayout({
           <main className="flex-1 pt-16">{children}</main>
           <Footer />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

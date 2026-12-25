@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Link from "next/link";
 import {
   Linkedin,
   Github,
@@ -139,11 +140,31 @@ export function ContactContent() {
           Let&apos;s connect.
         </h1>
         <p
-          className="text-body-lg mb-14 max-w-xl"
+          className="text-body-lg mb-10 max-w-xl"
           style={{ color: "var(--text-secondary)" }}
         >
           Whether you&apos;d like to discuss a project, share an opportunity, exchange ideas, or simply say hello, I&apos;d be happy to hear from you.
         </p>
+
+        {/* Studio Inquiry CTA Banner */}
+        <div
+          className="rounded-2xl border p-5 md:p-6 mb-12 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          style={{
+            background: "var(--bg-surface)",
+            borderColor: "var(--border)",
+          }}
+        >
+          <div>
+            <p className="section-label mb-1">Studio Chawin</p>
+            <p className="text-body-sm md:text-body" style={{ color: "var(--text-primary)" }}>
+              Looking to hire Studio Chawin for a website, AI workflow, or custom web app?
+            </p>
+          </div>
+          <Link href="/start" className="btn-primary text-sm shrink-0 justify-center">
+            Start a Project
+            <ArrowRight size={14} />
+          </Link>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left: Info & Social Cards */}

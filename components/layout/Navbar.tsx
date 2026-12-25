@@ -3,25 +3,28 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { STUDIO_CONFIG } from "@/lib/studio/data";
 import { cn } from "@/lib/utils";
 
 const primaryLinks = [
-  { href: "/about", label: "About" },
+  { href: "/studio", label: "Studio" },
+  { href: "/services", label: "Services" },
   { href: "/projects", label: "Projects" },
   { href: "/blog", label: "Blog" },
 ];
 
 const moreLinks = [
+  { href: "/about", label: "About" },
   { href: "/activities", label: "Activities" },
-  { href: "/certifications", label: "Certifications" },
-  { href: "/achievements", label: "Achievements" },
   { href: "/skills", label: "Skills" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/resume", label: "Resume" },
+  { href: "/achievements", label: "Achievements" },
+  { href: "/certifications", label: "Certifications" },
   { href: "/recommendations", label: "Recommendations" },
+  { href: "/resume", label: "Resume" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -61,6 +64,9 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
+  const isLinkActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
   return (
     <>
       <header
@@ -70,10 +76,10 @@ export function Navbar() {
         )}
       >
         <nav className="container-main flex items-center justify-between h-16">
-          {/* Logo */}
+          {/* Brand Logo */}
           <Link
             href="/"
-            className="font-serif text-lg font-normal tracking-tight transition-opacity hover:opacity-70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm"
+            className="font-serif text-[1.2rem] font-normal tracking-tight transition-opacity hover:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm whitespace-nowrap"
             style={{ color: "var(--text-primary)" }}
           >
             Chawin<span style={{ color: "var(--accent)" }}>.</span>
@@ -86,8 +92,8 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "px-4 py-2 rounded-md text-body-sm font-medium transition-colors duration-150",
-                  pathname === link.href
+                  "px-3.5 py-2 rounded-md text-body-sm font-medium transition-colors duration-150",
+                  isLinkActive(link.href)
                     ? "text-[var(--text-primary)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 )}
@@ -103,7 +109,7 @@ export function Navbar() {
                 onClick={() => setMoreOpen(!moreOpen)}
                 aria-expanded={moreOpen}
                 className={cn(
-                  "px-4 py-2 rounded-md text-body-sm font-medium transition-colors duration-150 inline-flex items-center gap-1",
+                  "px-3.5 py-2 rounded-md text-body-sm font-medium transition-colors duration-150 inline-flex items-center gap-1",
                   isMoreActive
                     ? "text-[var(--text-primary)]"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
@@ -159,12 +165,14 @@ export function Navbar() {
           </div>
 
           {/* Right side */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <Link
-              href="/contact"
-              className="hidden md:inline-flex btn-text text-body-sm"
+              href="/start"
+              className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-medium text-white transition-all duration-150 hover:brightness-95 whitespace-nowrap"
+              style={{ backgroundColor: "var(--btn-primary-bg)" }}
             >
-              Contact
+              Start a Project
+              <ArrowRight size={13} />
             </Link>
             <ThemeToggle />
             {/* Mobile hamburger */}
@@ -185,7 +193,7 @@ export function Navbar() {
         </nav>
       </header>
 
-      {/* Mobile full-screen menu (sits cleanly beneath the z-50 header) */}
+      {/* Mobile full-screen menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -197,8 +205,10 @@ export function Navbar() {
             style={{ background: "var(--bg)" }}
           >
             <div className="container-main w-full flex-1 flex flex-col py-8">
-              {/* Primary Navigation */}
-              <div className="flex flex-col gap-1 pb-6 border-b" style={{ borderColor: "var(--border)" }}>
+              <div
+                className="flex flex-col gap-1 pb-6 border-b"
+                style={{ borderColor: "var(--border)" }}
+              >
                 <p className="section-label mb-2">Explore</p>
                 {primaryLinks.map((link) => (
                   <Link
@@ -206,7 +216,7 @@ export function Navbar() {
                     href={link.href}
                     className={cn(
                       "block py-2 font-serif text-h2 leading-snug transition-colors",
-                      pathname === link.href
+                      isLinkActive(link.href)
                         ? "text-[var(--accent)]"
                         : "text-[var(--text-primary)] hover:text-[var(--accent)]"
                     )}
@@ -216,8 +226,10 @@ export function Navbar() {
                 ))}
               </div>
 
-              {/* Secondary Navigation */}
-              <div className="py-6 border-b" style={{ borderColor: "var(--border)" }}>
+              <div
+                className="py-6 border-b"
+                style={{ borderColor: "var(--border)" }}
+              >
                 <p className="section-label mb-3">More</p>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
                   {moreLinks.map((link) => (
@@ -237,21 +249,25 @@ export function Navbar() {
                 </div>
               </div>
 
-              {/* Primary CTA */}
-              <div className="py-6">
-                <Link href="/contact" className="btn-primary w-full justify-center">
-                  Get in touch
+              <div className="py-6 flex flex-col gap-3">
+                <Link href="/start" className="btn-primary w-full justify-center">
+                  Start a Project <ArrowRight size={15} />
+                </Link>
+                <Link href="/contact" className="btn-ghost w-full justify-center">
+                  General Contact
                 </Link>
               </div>
 
-              {/* Social links */}
-              <div className="mt-auto pt-6 border-t" style={{ borderColor: "var(--border)" }}>
+              <div
+                className="mt-auto pt-6 border-t"
+                style={{ borderColor: "var(--border)" }}
+              >
                 <p className="section-label mb-3">Connect</p>
                 <div className="flex flex-wrap gap-6">
                   {[
-                    { label: "LinkedIn", href: "https://www.linkedin.com/in/chawin-phaikeaw-510482319/" },
-                    { label: "GitHub", href: "https://github.com/EuChawin" },
-                    { label: "Instagram", href: "https://www.instagram.com/eu.chxw_/" },
+                    { label: "LinkedIn", href: STUDIO_CONFIG.socials.linkedin },
+                    { label: "GitHub", href: STUDIO_CONFIG.socials.github },
+                    { label: "Instagram", href: STUDIO_CONFIG.socials.instagram },
                   ].map((s) => (
                     <a
                       key={s.label}

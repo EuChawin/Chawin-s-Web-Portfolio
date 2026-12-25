@@ -4,6 +4,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/supabase/queries";
 import { formatDateRange, getProjectStatusMeta } from "@/lib/utils/format";
+import { getEngagementMeta } from "@/lib/studio/data";
 import { cn } from "@/lib/utils";
 import type { ProjectSection, ProjectMetric, ProjectFigure } from "@/lib/types/database";
 
@@ -64,7 +65,9 @@ export default async function ProjectDetailPage({
     sections?: ProjectSection[];
     metrics?: ProjectMetric[];
     figures?: ProjectFigure[];
+    engagement_type?: string;
   } | null;
+  const engagement = getEngagementMeta(meta?.engagement_type);
   const sections: ProjectSection[] = meta?.sections || [];
   const metrics: ProjectMetric[] = meta?.metrics || [];
   const figures: ProjectFigure[] = meta?.figures || [];
@@ -86,6 +89,11 @@ export default async function ProjectDetailPage({
         {/* Header above the fold (title, tagline, metadata) */}
         <header className="mb-10 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2.5 mb-4">
+            {engagement && (
+              <span className={cn("badge", engagement.className)}>
+                {engagement.label}
+              </span>
+            )}
             <span className={cn("badge", statusMeta.badgeClass)}>
               {statusMeta.label}
             </span>

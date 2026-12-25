@@ -9,6 +9,15 @@
 // They will be replaced by the generated version after connection.
 // ============================================================
 
+export type EngagementType =
+  | 'client'
+  | 'competition'
+  | 'program'
+  | 'academic'
+  | 'hackathon'
+  | 'personal'
+  | 'concept'
+
 export interface ProjectSection {
   title: string
   content: string
@@ -359,6 +368,31 @@ export type Database = {
         }
         Update: Partial<Database['public']['Tables']['resume']['Insert']>
       }
+      inquiries: {
+        Row: {
+          id: string
+          name: string
+          email: string
+          company: string | null
+          service_type: 'web-development' | 'ai-automation' | 'software-mvp' | 'care-retainer' | 'consulting' | 'other'
+          market: 'THB' | 'USD'
+          budget_range: string | null
+          timeline: string | null
+          project_summary: string
+          source_channel: string | null
+          status: 'new' | 'replied' | 'scoping' | 'won' | 'archived'
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: Omit<Database['public']['Tables']['inquiries']['Row'], 'id' | 'created_at' | 'updated_at' | 'status'> & {
+          id?: string
+          status?: 'new' | 'replied' | 'scoping' | 'won' | 'archived'
+          created_at?: string
+          updated_at?: string
+        }
+        Update: Partial<Database['public']['Tables']['inquiries']['Insert']>
+      }
       resume_files: {
         Row: {
           id: string
@@ -449,6 +483,7 @@ export type GalleryItem   = Database['public']['Tables']['gallery']['Row']
 export type GalleryCategoryDB = Database['public']['Tables']['gallery_categories']['Row']
 export type ResumeSection = Database['public']['Tables']['resume']['Row']
 export type ResumeFile    = Database['public']['Tables']['resume_files']['Row']
+export type Inquiry       = Database['public']['Tables']['inquiries']['Row']
 
 // Insert types
 export type ProfileInsert       = Database['public']['Tables']['profiles']['Insert']
@@ -464,6 +499,7 @@ export type GalleryItemInsert   = Database['public']['Tables']['gallery']['Inser
 export type GalleryCategoryInsert = Database['public']['Tables']['gallery_categories']['Insert']
 export type ResumeSectionInsert = Database['public']['Tables']['resume']['Insert']
 export type ResumeFileInsert    = Database['public']['Tables']['resume_files']['Insert']
+export type InquiryInsert       = Database['public']['Tables']['inquiries']['Insert']
 
 // Update types
 export type ProfileUpdate       = Database['public']['Tables']['profiles']['Update']
@@ -479,3 +515,4 @@ export type GalleryItemUpdate   = Database['public']['Tables']['gallery']['Updat
 export type GalleryCategoryUpdate = Database['public']['Tables']['gallery_categories']['Update']
 export type ResumeSectionUpdate = Database['public']['Tables']['resume']['Update']
 export type ResumeFileUpdate    = Database['public']['Tables']['resume_files']['Update']
+export type InquiryUpdate       = Database['public']['Tables']['inquiries']['Update']
