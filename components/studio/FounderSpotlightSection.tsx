@@ -40,7 +40,7 @@ export function FounderSpotlightSection({ profile }: { profile: Profile | null }
                 {profile?.avatar_url ? (
                   <Image
                     src={profile.avatar_url}
-                    alt={STUDIO_CONFIG.founderName}
+                    alt={lang === "th" ? "ชวิน ไพรเขียว" : STUDIO_CONFIG.founderName}
                     fill
                     sizes="(max-width: 768px) 280px, 280px"
                     className="object-cover"

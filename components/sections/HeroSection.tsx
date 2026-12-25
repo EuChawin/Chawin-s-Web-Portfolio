@@ -11,8 +11,12 @@ import type { Profile } from "@/lib/types/database";
 export function HeroSection({ profile }: { profile: Profile | null }) {
   const { lang } = useLanguage();
   const t = getTranslations(lang).home.hero;
-  const firstName = profile?.full_name?.split(" ")[0] || "Chawin";
-  const lastName = profile?.full_name?.split(" ").slice(1).join(" ") || "Phaikeaw";
+  const enFirstName = profile?.full_name?.split(" ")[0] || "Chawin";
+  const enLastName = profile?.full_name?.split(" ").slice(1).join(" ") || "Phaikeaw";
+  const firstName = lang === "th" ? "ชวิน" : enFirstName;
+  const lastName = lang === "th" ? "ไพรเขียว" : enLastName;
+  const fullDisplayName = `${firstName} ${lastName}`;
+  const initials = `${enFirstName[0]}${enLastName[0]}`;
   const headline =
     lang === "th" ? t.headlineFallback : profile?.headline || t.headlineFallback;
   const bio =
@@ -35,7 +39,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                 {profile?.avatar_url ? (
                   <Image
                     src={profile.avatar_url}
-                    alt={profile.full_name || "Profile Photo"}
+                    alt={lang === "th" ? fullDisplayName : profile.full_name || "Profile Photo"}
                     fill
                     className="object-cover"
                     priority
@@ -46,8 +50,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                     className="absolute inset-0 flex items-center justify-center font-serif text-xl"
                     style={{ color: "var(--text-tertiary)" }}
                   >
-                    {firstName[0]}
-                    {lastName[0]}
+                    {initials}
                   </div>
                 )}
               </div>
@@ -66,7 +69,11 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="font-serif text-[2.75rem] leading-[1.02] sm:text-[3.5rem] md:text-display md:leading-none md:mb-5"
+                  className={`font-serif text-[2.75rem] sm:text-[3.5rem] md:text-display md:mb-5 ${
+                    lang === "th"
+                      ? "leading-[1.2] md:leading-[1.15]"
+                      : "leading-[1.02] md:leading-none"
+                  }`}
                   style={{ color: "var(--text-primary)" }}
                 >
                   {firstName}
@@ -152,7 +159,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                 {profile?.avatar_url ? (
                   <Image
                     src={profile.avatar_url}
-                    alt={profile.full_name || "Profile Photo"}
+                    alt={lang === "th" ? fullDisplayName : profile.full_name || "Profile Photo"}
                     fill
                     className="object-cover"
                     priority
@@ -163,8 +170,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                     className="absolute inset-0 flex items-center justify-center font-serif text-7xl"
                     style={{ color: "var(--text-tertiary)" }}
                   >
-                    {firstName[0]}
-                    {lastName[0]}
+                    {initials}
                   </div>
                 )}
               </div>
