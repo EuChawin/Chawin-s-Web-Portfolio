@@ -22,6 +22,7 @@ export function Navbar() {
 
   const primaryLinks = [
     { href: "/studio", label: t.studio },
+    { href: "/demos", label: t.demos },
     { href: "/services", label: t.services },
     { href: "/projects", label: t.projects },
     { href: "/blog", label: t.blog },

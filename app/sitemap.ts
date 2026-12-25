@@ -8,6 +8,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     { path: "", priority: 1.0 },
     { path: "/studio", priority: 0.95 },
+    { path: "/demos", priority: 0.95 },
+    { path: "/demos/morrow-cafe", priority: 0.8 },
+    { path: "/demos/maison-aura", priority: 0.8 },
+    { path: "/demos/forma-studio", priority: 0.8 },
     { path: "/services", priority: 0.9 },
     { path: "/start", priority: 0.9 },
     { path: "/projects", priority: 0.85 },

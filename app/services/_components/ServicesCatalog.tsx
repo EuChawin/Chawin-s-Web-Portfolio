@@ -295,6 +295,42 @@ export function ServicesCatalog() {
         </div>
       </section>
 
+      {/* Project Terms & Responsibilities */}
+      <section className="mb-20 pt-14 border-t" style={{ borderColor: "var(--border)" }}>
+        <p className="section-label mb-3">{t.termsLabel}</p>
+        <h2 className="font-serif text-h2 mb-8" style={{ color: "var(--text-primary)" }}>
+          {t.termsHeading}
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {t.termsCards.map((card, idx) => (
+            <div
+              key={card.title}
+              className="rounded-2xl border p-7"
+              style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
+            >
+              <span
+                className="font-mono text-caption font-medium block mb-2"
+                style={{ color: "var(--accent)" }}
+              >
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <h3
+                className="font-serif text-h3 mb-2.5"
+                style={{ color: "var(--text-primary)" }}
+              >
+                {card.title}
+              </h3>
+              <p
+                className="text-body-sm leading-relaxed"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                {card.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Honest Capabilities Boundary */}
       <section className="mb-20 pt-14 border-t" style={{ borderColor: "var(--border)" }}>
         <p className="section-label mb-3">{t.scopeLabel}</p>

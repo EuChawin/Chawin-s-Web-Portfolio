@@ -4,6 +4,7 @@ export const TRANSLATIONS = {
   en: {
     nav: {
       studio: "Studio",
+      demos: "Demos",
       services: "Services",
       projects: "Projects",
       blog: "Blog",
@@ -33,6 +34,7 @@ export const TRANSLATIONS = {
       },
       links: {
         studio: "Studio",
+        demos: "Demos",
         services: "Services",
         start: "Start a Project",
         contact: "Contact",
@@ -172,13 +174,13 @@ export const TRANSLATIONS = {
     },
     studio: {
       hero: {
-        badge: "Studio Chawin · Bangkok & Worldwide",
-        titleBefore: "Clean, fast websites and portfolios, built ",
-        titleItalic: "simply.",
+        badge: "Studio Chawin · Clean websites. No agency bloat.",
+        titleBefore: "Thoughtful websites, built around your ",
+        titleItalic: "business.",
         subtitle:
-          "A solo web studio by Chawin Phaikeaw helping individuals, founders, and small businesses launch modern landing pages, personal portfolios, and clean business websites—without agency prices or clunky templates.",
-        primaryCta: "Start a Project",
-        secondaryCta: "Explore Services",
+          "Your business deserves more than a template. A solo web studio by Chawin Phaikeaw crafting clean landing pages, portfolios, and small business websites—built directly with the developer, priced honestly, and owned 100% by you.",
+        primaryCta: "Explore Live Demos",
+        secondaryCta: "Start a Project",
         principles: [
           {
             label: "Direct Communication",
@@ -193,6 +195,15 @@ export const TRANSLATIONS = {
             detail: "Your domain, hosting, and GitHub repository stay 100% in your hands.",
           },
         ],
+      },
+      demosPreview: {
+        label: "Website Demonstrations",
+        headline: "See what your website could look like.",
+        subtitle:
+          "Three fully interactive, standalone concept websites across café, salon/head spa, and architecture/consulting. Fictional demo brands—not real client projects.",
+        viewAll: "View all 3 demos",
+        openDemo: "Open live demo",
+        similar: "Build like this",
       },
       servicesOverview: {
         label: "What We Build",
@@ -250,6 +261,26 @@ export const TRANSLATIONS = {
       typicalPackages: "Typical Packages",
       addonsLabel: "Support & Advisory",
       addonsHeading: "Ongoing Care & Quick Chat.",
+      termsLabel: "Terms & Responsibilities",
+      termsHeading: "Clear expectations before we start.",
+      termsCards: [
+        {
+          title: "Pages & Revision Limits",
+          body: "Each package clearly lists its page count and includes 2 focused rounds of revisions before launch. Additional pages, redesigns after approval, or unlimited revisions are outside starter scope and quoted separately.",
+        },
+        {
+          title: "Domain & Hosting Ownership",
+          body: "Your domain and hosting stay registered in your own accounts—never locked under mine. Static sites on Vercel or Netlify free tiers often cost $0/mo, leaving just your domain (~$10–$15/yr).",
+        },
+        {
+          title: "Content & Imagery",
+          body: "You provide your business text, logo (if any), and photos. I help organize the layout, typography, and placeholder guidance so everything reads cleanly on desktop and mobile.",
+        },
+        {
+          title: "Payment Milestones & Extras",
+          body: "Direct projects use a 50/50 split: 50% deposit to begin and 50% upon live preview approval before handover. Optional monthly care (฿1,200–฿2,500/mo) covers small text/photo edits and upkeep; extra features are quoted upfront.",
+        },
+      ],
       scopeLabel: "Honest Scope",
       scopeHeading: "What I handle directly vs. what needs specialists.",
       scopeYesTitle: "What I build",
@@ -323,7 +354,27 @@ export const TRANSLATIONS = {
       submitBtn: "Submit Project Brief",
       submittingBtn: "Submitting inquiry...",
       privacyNote:
-        "Stored securely in Studio Chawin's inquiry inbox. No spam, no newsletter signups.",
+        "Submissions are stored securely in Studio Chawin's private Supabase database (admin-only RLS) and forwarded via Formspree email notification. No spam, no newsletter signups.",
+      demoContextPrefix: "Inspired by live demo:",
+      demoContextLink: "Preview demo again",
+      businessTypeLabel: "Business / Project Type (Optional)",
+      businessTypePlaceholder: "Select type...",
+      businessTypeOptions: [
+        { value: "Personal / Portfolio", label: "Personal / Portfolio" },
+        { value: "Café / Restaurant", label: "Café / Restaurant" },
+        { value: "Salon / Spa / Clinic", label: "Salon / Spa / Clinic" },
+        { value: "Studio / Consulting", label: "Studio / Consulting" },
+        { value: "Local Business", label: "Local Business" },
+        { value: "Other", label: "Other" },
+      ],
+      preferredLangLabel: "Preferred Website Language",
+      preferredLangOptions: [
+        { value: "thai", label: "Thai (TH)" },
+        { value: "english", label: "English (EN)" },
+        { value: "bilingual", label: "Bilingual (TH + EN)" },
+      ],
+      referenceUrlLabel: "Existing or Reference Website (Optional)",
+      referenceUrlPlaceholder: "https://... or demo link",
       successTitle: "Inquiry received.",
       successBody:
         "Thanks for sharing your project. I review every brief personally and will reply within 24–48 hours with honest feedback and next steps.",
@@ -570,6 +621,30 @@ export const TRANSLATIONS = {
       read: "Read",
       empty: "No blog posts published yet.",
     },
+    demos: {
+      label: "Website Demonstrations",
+      title: "Demos.",
+      subtitle:
+        "Three complete, interactive concept websites—each with its own visual identity, typography, palette, and user journey. Explore them live before we talk.",
+      disclaimer:
+        "These are self-initiated concept demonstrations with fictional brands, sample pricing, and simulated forms—not real client engagements.",
+      conceptBadge: "Concept Demo",
+      paletteLabel: "Palette",
+      openDemo: "Open Live Demo",
+      requestSimilar: "Request Similar",
+      filters: {
+        all: "All (3)",
+        cafe: "Café & F&B",
+        salon: "Salon & Head Spa",
+        service: "Architecture & Services",
+      },
+      ctaLabel: "Build Yours",
+      ctaHeading: "Want a website tailored to your business?",
+      ctaBody:
+        "Pick the feel you like as a starting point—we'll adapt the layout, colors, copy, and features cleanly around your real brand.",
+      ctaPrimary: "Start a Project",
+      ctaSecondary: "Compare Services & Pricing",
+    },
     pageHeaders: {
       projects: {
         label: "Work",
@@ -632,6 +707,7 @@ export const TRANSLATIONS = {
   th: {
     nav: {
       studio: "สตูดิโอ",
+      demos: "ตัวอย่างเว็บ",
       services: "บริการ",
       projects: "โปรเจกต์",
       blog: "บทความ",
@@ -661,6 +737,7 @@ export const TRANSLATIONS = {
       },
       links: {
         studio: "สตูดิโอ",
+        demos: "ตัวอย่างเว็บ",
         services: "บริการและราคา",
         start: "เริ่มโปรเจกต์",
         contact: "ติดต่อ",
@@ -802,13 +879,13 @@ export const TRANSLATIONS = {
     },
     studio: {
       hero: {
-        badge: "Studio Chawin · กรุงเทพฯ & ทั่วโลก",
-        titleBefore: "ทำเว็บไซต์และพอร์ตโฟลิโอให้ดูดี โหลดไว ",
-        titleItalic: "แบบไม่ซับซ้อน",
+        badge: "Studio Chawin · เว็บสะอาดตา คุยตรง ไม่ผ่านเอเจนซี่",
+        titleBefore: "เว็บไซต์ที่ออกแบบมาให้เข้ากับ",
+        titleItalic: "ธุรกิจของคุณจริง ๆ",
         subtitle:
-          "สตูดิโอทำเว็บขนาดเล็กโดย ชวิน ไพรเขียว รับทำ Landing Page, พอร์ตโฟลิโอส่วนตัว และเว็บไซต์ธุรกิจขนาดเล็ก ให้ดูดีและใช้งานลื่นบนทุกหน้าจอ ในงบที่จับต้องได้ ไม่ต้องจ่ายเรตเอเจนซี่",
-        primaryCta: "เริ่มโปรเจกต์",
-        secondaryCta: "ดูบริการและราคา",
+          "ธุรกิจของคุณควรมีเว็บที่ดีกว่าแค่เทมเพลตสำเร็จรูป สตูดิโอทำเว็บคนเดียวโดย ชวิน ไพรเขียว รับทำ Landing Page, พอร์ตโฟลิโอ และเว็บธุรกิจขนาดเล็ก คุยตรงกับคนทำ ราคาชัดเจน และเป็นเจ้าของโค้ดทั้งหมด 100%",
+        primaryCta: "ดูตัวอย่างเว็บไซต์จริง",
+        secondaryCta: "เริ่มโปรเจกต์",
         principles: [
           {
             label: "คุยตรง ไม่มีคนกลาง",
@@ -824,6 +901,15 @@ export const TRANSLATIONS = {
             detail: "ทั้งโดเมน โฮสติ้ง และโค้ดบน GitHub เป็นชื่อของคุณทั้งหมด",
           },
         ],
+      },
+      demosPreview: {
+        label: "ตัวอย่างเว็บไซต์จริง",
+        headline: "ลองกดดูว่าเว็บธุรกิจของคุณจะออกมาหน้าตาแบบไหน",
+        subtitle:
+          "3 เว็บไซต์ตัวอย่างที่กดใช้งานได้จริง แยกดีไซน์และตัวตนคนละแบบ ทั้งคาเฟ่ ซาลอน/เฮดสปา และสตูดิโอออกแบบ — ทั้งหมดเป็นแบรนด์สมมติ ไม่ใช่งานลูกค้าจริง",
+        viewAll: "ดูตัวอย่างทั้งหมด 3 เว็บ",
+        openDemo: "เปิดดูเว็บตัวอย่าง",
+        similar: "อยากได้แบบนี้",
       },
       servicesOverview: {
         label: "บริการที่รับทำ",
@@ -883,6 +969,26 @@ export const TRANSLATIONS = {
       typicalPackages: "แพ็กเกจแนะนำ",
       addonsLabel: "บริการเสริมและพูดคุยเบื้องต้น",
       addonsHeading: "ดูแลรายเดือน & คุยปรึกษาเบื้องต้น",
+      termsLabel: "เงื่อนไขและความรับผิดชอบ",
+      termsHeading: "ข้อตกลงที่ชัดเจนก่อนเริ่มงาน",
+      termsCards: [
+        {
+          title: "จำนวนหน้าและรอบแก้งาน",
+          body: "ทุกแพ็กเกจระบุจำนวนหน้าชัดเจนและรวมรอบแก้ไข 2 รอบก่อนเปิดจริง หากเพิ่มหน้า เปลี่ยนดีไซน์หลังอนุมัติ หรือแก้ไขไม่จำกัดรอบ จะไม่อยู่ในแพ็กเกจเริ่มต้นและประเมินราคาแยกครับ",
+        },
+        {
+          title: "สิทธิ์ความเป็นเจ้าของโดเมน & โฮสติ้ง",
+          body: "ชื่อโดเมนและโฮสติ้งจดในบัญชีของคุณโดยตรง ไม่ล็อกไว้ใต้บัญชีผม สำหรับเว็บ Static บน Vercel หรือ Netlify แพ็กเกจฟรีมักไม่มีค่ารายเดือน ($0) เหลือแค่ค่าโดเมนประมาณ 400–550 บาท/ปี",
+        },
+        {
+          title: "ข้อความและรูปภาพ",
+          body: "ลูกค้าเป็นคนเตรียมข้อมูลธุรกิจ โลโก้ (ถ้ามี) และรูปถ่าย ส่วนผมช่วยจัดวางโครงสร้าง ฟอนต์ และแนะนำขนาดรูปให้ดูสวยลงตัวทั้งคอมและมือถือ",
+        },
+        {
+          title: "งวดการชำระเงิน & ค่าดูแลเพิ่มเติม",
+          body: "งานจ้างตรงแบ่งจ่าย 50/50: มัดจำ 50% เพื่อเริ่มงาน และจ่ายอีก 50% เมื่อตรวจลิงก์ตัวอย่างเรียบร้อยก่อนส่งมอบ ตัวเลือกดูแลรายเดือน (฿1,200–฿2,500/เดือน) ช่วยแก้ข้อความ/รูปเล็กน้อย ส่วนฟีเจอร์พิเศษแจ้งราคาก่อนเสมอ",
+        },
+      ],
       scopeLabel: "ขอบเขตงานตรงไปตรงมา",
       scopeHeading: "งานที่ผมรับทำ vs. งานที่ยังไม่รับในตอนนี้",
       scopeYesTitle: "งานที่ผมรับทำ",
@@ -956,7 +1062,27 @@ export const TRANSLATIONS = {
       submitBtn: "ส่งรายละเอียดโปรเจกต์",
       submittingBtn: "กำลังส่งข้อมูล...",
       privacyNote:
-        "ข้อมูลจะส่งตรงเข้ากล่องข้อความของ Studio Chawin เท่านั้น ไม่มีสแปมและไม่ส่งอีเมลโฆษณาครับ",
+        "ข้อมูลจะถูกบันทึกอย่างปลอดภัยในฐานข้อมูล Supabase ส่วนตัวของ Studio Chawin (ป้องกันด้วย RLS เฉพาะแอดมิน) และส่งแจ้งเตือนทางอีเมลผ่าน Formspree ไม่มีสแปมครับ",
+      demoContextPrefix: "อ้างอิงจากเว็บตัวอย่าง:",
+      demoContextLink: "กลับไปดูเว็บตัวอย่าง",
+      businessTypeLabel: "ประเภทธุรกิจ / โปรเจกต์ (ถ้ามี)",
+      businessTypePlaceholder: "เลือกประเภท...",
+      businessTypeOptions: [
+        { value: "Personal / Portfolio", label: "งานส่วนตัว / พอร์ตโฟลิโอ" },
+        { value: "Café / Restaurant", label: "คาเฟ่ / ร้านอาหาร" },
+        { value: "Salon / Spa / Clinic", label: "ซาลอน / สปา / คลินิก" },
+        { value: "Studio / Consulting", label: "สตูดิโอ / ที่ปรึกษา" },
+        { value: "Local Business", label: "ธุรกิจ / ร้านค้าทั่วไป" },
+        { value: "Other", label: "อื่น ๆ" },
+      ],
+      preferredLangLabel: "ภาษาของเว็บไซต์ที่ต้องการ",
+      preferredLangOptions: [
+        { value: "thai", label: "ภาษาไทย (TH)" },
+        { value: "english", label: "ภาษาอังกฤษ (EN)" },
+        { value: "bilingual", label: "2 ภาษา (TH + EN)" },
+      ],
+      referenceUrlLabel: "เว็บไซต์เดิม หรือลิงก์เว็บที่ชอบ (ถ้ามี)",
+      referenceUrlPlaceholder: "https://... หรือลิงก์เว็บตัวอย่าง",
       successTitle: "ได้รับข้อมูลเรียบร้อยแล้วครับ",
       successBody:
         "ขอบคุณที่ส่งรายละเอียดมานะครับ ผมจะอ่านด้วยตัวเองและตอบกลับภายใน 24–48 ชั่วโมง พร้อมความเห็นตรงไปตรงมาและขั้นตอนถัดไปครับ",
@@ -1220,6 +1346,30 @@ export const TRANSLATIONS = {
       min: "นาที",
       read: "อ่าน",
       empty: "ยังไม่มีบทความที่เผยแพร่",
+    },
+    demos: {
+      label: "ตัวอย่างเว็บไซต์",
+      title: "ตัวอย่างเว็บ",
+      subtitle:
+        "เว็บไซต์คอนเซปต์ 3 สไตล์ที่เปิดกดใช้งานได้จริง แต่ละเว็บออกแบบสี ฟอนต์ และโครงสร้างแยกกันชัดเจน ลองกดเล่นก่อนคุยงานได้เลยครับ",
+      disclaimer:
+        "เว็บทั้งหมดนี้เป็นงานตัวอย่างที่ผมสร้างขึ้นเอง ใช้แบรนด์สมมติ ราคาตัวอย่าง และฟอร์มจำลอง ไม่ใช่งานลูกค้าจริงครับ",
+      conceptBadge: "เว็บตัวอย่าง",
+      paletteLabel: "โทนสี",
+      openDemo: "เปิดดูเว็บตัวอย่าง",
+      requestSimilar: "อยากได้สไตล์นี้",
+      filters: {
+        all: "ทั้งหมด (3)",
+        cafe: "คาเฟ่และร้านอาหาร",
+        salon: "ซาลอนและเฮดสปา",
+        service: "สถาปัตยกรรมและบริการ",
+      },
+      ctaLabel: "เริ่มทำเว็บของคุณ",
+      ctaHeading: "อยากได้เว็บไซต์ที่ปรับให้เข้ากับแบรนด์ของคุณไหมครับ?",
+      ctaBody:
+        "เลือกสไตล์ที่ถูกใจเป็นจุดเริ่มต้นได้เลยครับ ผมจะปรับโครงสร้าง โทนสี ข้อความ และฟีเจอร์ให้เหมาะกับธุรกิจจริงของคุณ",
+      ctaPrimary: "เริ่มโปรเจกต์",
+      ctaSecondary: "ดูบริการและราคา",
     },
     pageHeaders: {
       projects: {

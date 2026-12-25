@@ -23,6 +23,7 @@ export function Footer() {
       heading: t.groups.studio,
       links: [
         { href: "/studio", label: t.links.studio },
+        { href: "/demos", label: t.links.demos },
         { href: "/services", label: t.links.services },
         { href: "/start", label: t.links.start },
         { href: "/contact", label: t.links.contact },

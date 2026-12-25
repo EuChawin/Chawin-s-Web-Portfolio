@@ -62,11 +62,11 @@ export function StudioHero() {
             transition={{ duration: 0.45, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-wrap items-center gap-4 mb-16"
           >
-            <Link href="/start" className="btn-primary">
+            <Link href="/demos" className="btn-primary">
               {t.primaryCta}
               <ArrowRight size={15} />
             </Link>
-            <Link href="/services" className="btn-ghost">
+            <Link href="/start" className="btn-ghost">
               {t.secondaryCta}
             </Link>
           </motion.div>

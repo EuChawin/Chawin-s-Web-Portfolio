@@ -60,14 +60,23 @@ export async function POST(request: Request) {
   const email = cleanString(body.email, 160);
   const company = cleanString(body.company, 160) || null;
   const contactHandle = cleanString(body.contact_handle, 80) || null;
+  const businessType = cleanString(body.business_type, 80) || null;
+  const preferredLanguage = cleanString(body.preferred_language, 40) || null;
+  const referenceUrl = cleanString(body.reference_url, 400) || null;
   const serviceType = cleanString(body.service_type, 40) || "landing-pages";
   const market = cleanString(body.market, 10) === "USD" ? "USD" : "THB";
   const budgetRange = cleanString(body.budget_range, 80) || null;
   const timeline = cleanString(body.timeline, 80) || null;
   const rawSummary = cleanString(body.project_summary, 4000);
-  const projectSummary = contactHandle
-    ? `LINE / Phone: ${contactHandle}\n\n${rawSummary}`.slice(0, 4000)
-    : rawSummary;
+  const metaLines: string[] = [];
+  if (contactHandle) metaLines.push(`LINE / Phone: ${contactHandle}`);
+  if (businessType) metaLines.push(`Business Type: ${businessType}`);
+  if (preferredLanguage) metaLines.push(`Website Language: ${preferredLanguage}`);
+  if (referenceUrl) metaLines.push(`Existing / Reference Site: ${referenceUrl}`);
+  const projectSummary =
+    metaLines.length > 0
+      ? `${metaLines.join("\n")}\n\n${rawSummary}`.slice(0, 4000)
+      : rawSummary;
   const sourceChannel = cleanString(body.source_channel, 80) || null;
 
   const fieldErrors: Record<string, string> = {};
@@ -141,6 +150,9 @@ export async function POST(request: Request) {
           email,
           company: company || "—",
           contact_handle: contactHandle || "—",
+          business_type: businessType || "—",
+          preferred_language: preferredLanguage || "—",
+          reference_url: referenceUrl || "—",
           service_type: serviceType,
           market,
           budget_range: budgetRange || "—",

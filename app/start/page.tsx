@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 export default async function StartPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ service?: string; demo?: string }>;
 }) {
-  const { service } = await searchParams;
+  const { service, demo } = await searchParams;
 
   return (
     <div className="section-padding">
       <div className="container-main">
         <LocalizedPageHeader pageKey="start" />
-        <StartProjectForm initialService={service} />
+        <StartProjectForm initialService={service} initialDemo={demo} />
       </div>
     </div>
   );

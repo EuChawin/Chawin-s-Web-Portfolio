@@ -14,6 +14,7 @@ import {
   Send,
 } from "lucide-react";
 import { STUDIO_CONFIG } from "@/lib/studio/data";
+import { getDemoBySlug } from "@/lib/studio/demos";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
 import {
@@ -27,10 +28,17 @@ type FieldErrors = Partial<
   Record<"name" | "email" | "project_summary" | "service_type", string>
 >;
 
-export function StartProjectForm({ initialService }: { initialService?: string }) {
+export function StartProjectForm({
+  initialService,
+  initialDemo,
+}: {
+  initialService?: string;
+  initialDemo?: string;
+}) {
   const { lang } = useLanguage();
   const t = getTranslations(lang).start;
   const serviceOptions = t.serviceOptions;
+  const matchedDemo = getDemoBySlug(initialDemo);
 
   const mappedInitial =
     initialService === "web-development" ? "business-websites" : initialService;
@@ -42,6 +50,11 @@ export function StartProjectForm({ initialService }: { initialService?: string }
   const [market, setMarket] = useState<"THB" | "USD">("THB");
   const [budgetRange, setBudgetRange] = useState<string>("");
   const [timeline, setTimeline] = useState<string>("1 month");
+  const [businessType, setBusinessType] = useState<string>("");
+  const [preferredLanguage, setPreferredLanguage] = useState<string>("bilingual");
+  const [referenceUrl, setReferenceUrl] = useState<string>(
+    matchedDemo ? `https://euchawin.vercel.app${matchedDemo.route}` : ""
+  );
   const [sourceChannel, setSourceChannel] = useState<string>("");
   const [formState, setFormState] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -116,6 +129,9 @@ export function StartProjectForm({ initialService }: { initialService?: string }
           market,
           budget_range: budgetRange,
           timeline,
+          business_type: businessType,
+          preferred_language: preferredLanguage,
+          reference_url: referenceUrl.trim(),
           project_summary: projectSummary,
           source_channel: sourceChannel,
           _gotcha: gotcha,
@@ -182,7 +198,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                 >
                   {t.submitAnother}
                 </button>
-                <Link href="/projects" className="btn-primary">
+                <Link href="/demos" className="btn-primary">
                   {t.browseWork}
                   <ArrowRight size={14} />
                 </Link>
@@ -198,6 +214,29 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                 autoComplete="off"
                 aria-hidden="true"
               />
+
+              {matchedDemo && (
+                <div
+                  className="rounded-xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-body-sm"
+                  style={{
+                    background: "var(--accent-muted)",
+                    borderColor: "var(--accent)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  <span>
+                    {t.demoContextPrefix}{" "}
+                    <strong style={{ color: "var(--accent)" }}>{matchedDemo.name}</strong>
+                  </span>
+                  <Link
+                    href={matchedDemo.route}
+                    className="text-xs font-medium underline underline-offset-4"
+                    style={{ color: "var(--accent)" }}
+                  >
+                    {t.demoContextLink}
+                  </Link>
+                </div>
+              )}
 
               {/* Service Selector */}
               <div>
@@ -225,6 +264,65 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                       {opt.label}
                     </button>
                   ))}
+                </div>
+              </div>
+
+              {/* Business Type & Website Language */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="start-business-type"
+                    className="text-caption uppercase tracking-wider font-medium"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {t.businessTypeLabel}
+                  </label>
+                  <select
+                    id="start-business-type"
+                    value={businessType}
+                    onChange={(e) => setBusinessType(e.target.value)}
+                    className={inputClass}
+                    style={{
+                      background: "var(--bg)",
+                      borderColor: "var(--border)",
+                      color: "var(--text-primary)",
+                    }}
+                  >
+                    <option value="">{t.businessTypePlaceholder}</option>
+                    {t.businessTypeOptions.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <p
+                    className="text-caption uppercase tracking-wider font-medium mb-1"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {t.preferredLangLabel}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {t.preferredLangOptions.map((opt) => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        aria-pressed={preferredLanguage === opt.value}
+                        onClick={() => setPreferredLanguage(opt.value)}
+                        className={cn(
+                          "px-3 py-2 rounded-lg text-caption font-medium border transition-colors",
+                          preferredLanguage === opt.value
+                            ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
+                            : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/50"
+                        )}
+                        style={preferredLanguage === opt.value ? undefined : { background: "var(--bg)" }}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -418,33 +516,60 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                 </div>
               </div>
 
-              {/* Source */}
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="start-source"
-                  className="text-caption uppercase tracking-wider font-medium"
-                  style={{ color: "var(--text-secondary)" }}
-                >
-                  {t.sourceLabel}
-                </label>
-                <select
-                  id="start-source"
-                  value={sourceChannel}
-                  onChange={(e) => setSourceChannel(e.target.value)}
-                  className={inputClass}
-                  style={{
-                    background: "var(--bg)",
-                    borderColor: "var(--border)",
-                    color: "var(--text-primary)",
-                  }}
-                >
-                  <option value="">{t.sourcePlaceholder}</option>
-                  {sourceOptions.map(({ value, label }) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
+              {/* Existing / Reference Websites & Source */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="start-reference-url"
+                    className="text-caption uppercase tracking-wider font-medium"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {t.referenceUrlLabel}
+                  </label>
+                  <input
+                    id="start-reference-url"
+                    name="reference_url"
+                    type="text"
+                    maxLength={400}
+                    value={referenceUrl}
+                    onChange={(e) => setReferenceUrl(e.target.value)}
+                    placeholder={t.referenceUrlPlaceholder}
+                    className={inputClass}
+                    style={{
+                      background: "var(--bg)",
+                      borderColor: "var(--border)",
+                      color: "var(--text-primary)",
+                    }}
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="start-source"
+                    className="text-caption uppercase tracking-wider font-medium"
+                    style={{ color: "var(--text-secondary)" }}
+                  >
+                    {t.sourceLabel}
+                  </label>
+                  <select
+                    id="start-source"
+                    value={sourceChannel}
+                    onChange={(e) => setSourceChannel(e.target.value)}
+                    className={inputClass}
+                    style={{
+                      background: "var(--bg)",
+                      borderColor: "var(--border)",
+                      color: "var(--text-primary)",
+                    }}
+                  >
+                    <option value="">{t.sourcePlaceholder}</option>
+                    {sourceOptions.map(({ value, label }) => (
+                      <option key={value} value={value}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
 
               {/* Project Summary */}
