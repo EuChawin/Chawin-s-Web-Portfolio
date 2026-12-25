@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Check, Minus } from "lucide-react";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import {
   STUDIO_SERVICES,
   getServiceBySlug,
@@ -36,6 +36,9 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug === "web-development") redirect("/services/business-websites");
+  if (slug === "ai-automation" || slug === "software-mvp") redirect("/services");
+
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
@@ -132,7 +135,7 @@ export default async function ServiceDetailPage({
                 className="text-caption text-center mt-3"
                 style={{ color: "var(--text-tertiary)" }}
               >
-                Free 20-min fit call included
+                Free 15-min project chat included
               </p>
             </div>
           </aside>

@@ -5,7 +5,7 @@ import { StartProjectForm } from "./_components/StartProjectForm";
 export const metadata: Metadata = {
   title: "Start a Project",
   description:
-    "Request a fixed-scope quote for a Next.js website, AI workflow automation, or custom web app with Studio Chawin.",
+    "Request a clear fixed-scope quote for a landing page, personal portfolio, small business website, or website refresh with Studio Chawin.",
 };
 
 export default async function StartPage({
@@ -34,7 +34,7 @@ export default async function StartPage({
             className="text-body-lg mb-12 max-w-2xl leading-relaxed"
             style={{ color: "var(--text-secondary)" }}
           >
-            Share a few details about your website, workflow, or product idea. You&apos;ll hear back directly from Chawin within 24–48 hours—no sales team, no pressure.
+            Share a few details about the website, portfolio, or page refresh you have in mind. You&apos;ll hear back directly from Chawin within 24–48 hours—no sales team, no pressure.
           </p>
         </Reveal>
 

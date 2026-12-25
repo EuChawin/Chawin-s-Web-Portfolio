@@ -30,11 +30,11 @@ export function StudioHomeBand() {
                 className="text-body-lg leading-relaxed"
                 style={{ color: "var(--text-secondary)" }}
               >
-                Next.js websites, AI &amp; workflow automation, and custom web apps via{" "}
+                Clean landing pages, personal portfolios, and small business websites via{" "}
                 <span className="font-medium" style={{ color: "var(--text-primary)" }}>
                   {STUDIO_CONFIG.name}
                 </span>
-                —built directly with me, with clear scope and honest timelines.
+                —modern, mobile-ready, and priced simply.
               </p>
             </div>
 

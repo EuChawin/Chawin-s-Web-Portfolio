@@ -157,7 +157,7 @@ export function ContactContent() {
           <div>
             <p className="section-label mb-1">Studio Chawin</p>
             <p className="text-body-sm md:text-body" style={{ color: "var(--text-primary)" }}>
-              Looking to hire Studio Chawin for a website, AI workflow, or custom web app?
+              Looking to hire Studio Chawin for a website, portfolio, or landing page?
             </p>
           </div>
           <Link href="/start" className="btn-primary text-sm shrink-0 justify-center">

@@ -5,7 +5,7 @@ import { ServicesCatalog } from "./_components/ServicesCatalog";
 export const metadata: Metadata = {
   title: "Services & Pricing",
   description:
-    "Websites, AI & workflow automation, and custom web apps by Studio Chawin. Transparent starting ranges in THB and USD for Thailand and international clients.",
+    "Clean landing pages, personal portfolios, small business websites, and quick website refreshes by Studio Chawin. Accessible starter pricing in THB and USD.",
 };
 
 export default function ServicesPage() {
@@ -28,7 +28,7 @@ export default function ServicesPage() {
             className="text-body-lg mb-12 max-w-2xl leading-relaxed"
             style={{ color: "var(--text-secondary)" }}
           >
-            Clear, realistically scoped engagements for founders, startups, and small businesses in Thailand and worldwide. All pricing below reflects starting estimates—final quotes are always fixed in writing after discovery.
+            Simple, realistically scoped website services for individuals, founders, and small businesses in Thailand and worldwide. Starter pricing is listed honestly below—final quotes are always fixed in writing before work begins.
           </p>
         </Reveal>
 

@@ -7,16 +7,16 @@ import { STUDIO_CONFIG } from "@/lib/studio/data";
 
 const PRINCIPLES = [
   {
-    label: "Direct Access",
-    detail: "Work directly with the founder and engineer building your product.",
+    label: "Direct Communication",
+    detail: "Chat directly with me from first message to final launch—no middlemen.",
   },
   {
-    label: "Fixed-Scope Clarity",
-    detail: "Written deliverables, milestones, and honest cost ranges before you commit.",
+    label: "Clear Fixed Scope",
+    detail: "Plain written deliverables, timeline, and honest starter pricing before you commit.",
   },
   {
     label: "Full Ownership",
-    detail: "Your repository, hosting, domain, and API keys stay 100% in your hands.",
+    detail: "Your domain, hosting, and GitHub repository stay 100% in your hands.",
   },
 ];
 
@@ -51,9 +51,9 @@ export function StudioHero() {
             className="font-serif text-[2.75rem] leading-[1.06] sm:text-[3.75rem] md:text-[4.65rem] md:leading-[1.04] tracking-[-0.025em] mb-7"
             style={{ color: "var(--text-primary)" }}
           >
-            Practical web software and AI systems, built directly with the{" "}
+            Clean, fast websites and portfolios, built{" "}
             <span className="italic" style={{ color: "var(--accent)" }}>
-              engineer.
+              simply.
             </span>
           </motion.h1>
 
@@ -64,7 +64,7 @@ export function StudioHero() {
             className="text-body-lg md:text-[1.2rem] max-w-2xl leading-relaxed mb-10"
             style={{ color: "var(--text-secondary)" }}
           >
-            A founder-led digital technology studio helping founders, startups, and small businesses launch fast Next.js websites, automate repetitive workflows, and ship database-backed web apps—without agency bloat.
+            A solo web studio by Chawin Phaikeaw helping individuals, founders, and small businesses launch modern landing pages, personal portfolios, and clean business websites—without agency prices or clunky templates.
           </motion.p>
 
           <motion.div

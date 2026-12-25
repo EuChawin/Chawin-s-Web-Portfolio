@@ -3,12 +3,15 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 
 const ALLOWED_SERVICES = new Set([
+  "landing-pages",
+  "business-websites",
+  "website-refresh",
+  "care-retainer",
+  "other",
   "web-development",
   "ai-automation",
   "software-mvp",
-  "care-retainer",
   "consulting",
-  "other",
 ]);
 
 const ALLOWED_MARKETS = new Set(["THB", "USD"]);
@@ -56,7 +59,7 @@ export async function POST(request: Request) {
   const name = cleanString(body.name, 120);
   const email = cleanString(body.email, 160);
   const company = cleanString(body.company, 160) || null;
-  const serviceType = cleanString(body.service_type, 40) || "web-development";
+  const serviceType = cleanString(body.service_type, 40) || "landing-pages";
   const market = cleanString(body.market, 10) === "USD" ? "USD" : "THB";
   const budgetRange = cleanString(body.budget_range, 80) || null;
   const timeline = cleanString(body.timeline, 80) || null;
@@ -94,12 +97,15 @@ export async function POST(request: Request) {
         email,
         company,
         service_type: serviceType as
+          | "landing-pages"
+          | "business-websites"
+          | "website-refresh"
+          | "care-retainer"
+          | "other"
           | "web-development"
           | "ai-automation"
           | "software-mvp"
-          | "care-retainer"
-          | "consulting"
-          | "other",
+          | "consulting",
         market: market as "THB" | "USD",
         budget_range: budgetRange,
         timeline,

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Studio Chawin — Web Software & Practical AI Studio";
+export const alt = "Studio Chawin — Clean Websites, Landing Pages & Portfolios";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -54,10 +54,10 @@ export default function OpenGraphImage() {
               color: "#1A1917",
             }}
           >
-            Practical web software and AI systems, built directly with the engineer.
+            Clean, fast websites and portfolios, built simply and honestly.
           </div>
           <div style={{ fontSize: 26, color: "#57534E", lineHeight: 1.4 }}>
-            Next.js websites · AI & workflow automation · Custom web apps & MVPs
+            Landing pages · Personal portfolios · Small business websites
           </div>
         </div>
 

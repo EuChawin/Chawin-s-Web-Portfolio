@@ -20,13 +20,13 @@ export function StartProjectCtaSection() {
               className="font-serif text-[2.25rem] sm:text-h1 leading-tight mb-5"
               style={{ color: "var(--text-primary)" }}
             >
-              Have a website, workflow, or product idea worth building?
+              Need a clean website, portfolio, or landing page?
             </h2>
             <p
               className="text-body-lg leading-relaxed mb-9 max-w-xl mx-auto"
               style={{ color: "var(--text-secondary)" }}
             >
-              Share a short summary of what you&apos;re trying to achieve. I reply within {STUDIO_CONFIG.responseTime} with honest feedback and a clear next step—whether we work together or not.
+              Share a short summary of what you need. I reply within {STUDIO_CONFIG.responseTime} with honest feedback and a clear next step—no pressure either way.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link href="/start" className="btn-primary">

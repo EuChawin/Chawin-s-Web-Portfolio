@@ -32,7 +32,7 @@ export function ServicesOverviewSection() {
                 className="text-body-lg leading-relaxed"
                 style={{ color: "var(--text-secondary)" }}
               >
-                No bloated agency menus. Three focused ways to work together—scoped honestly for a founder-led engineering studio.
+                Three straightforward ways to work together—focused purely on clean websites, portfolios, and refreshes.
               </p>
             </Reveal>
           </div>

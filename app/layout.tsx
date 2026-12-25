@@ -15,17 +15,17 @@ export const metadata: Metadata = {
     template: "%s | Chawin Phaikeaw",
   },
   description:
-    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL and founder of Studio Chawin, building fast Next.js websites, practical AI & workflow automation, and custom web apps.",
+    "Personal portfolio of Chawin Phaikeaw — Computer Engineering student at KMITL and founder of Studio Chawin, building clean landing pages, personal portfolios, and small business websites.",
   keywords: [
     "Chawin Phaikeaw",
     "EuChawin",
     "Studio Chawin",
-    "Next.js developer Thailand",
-    "Web development Bangkok",
-    "AI workflow automation",
-    "Custom web app MVP",
+    "Landing page designer Thailand",
+    "Portfolio website Bangkok",
+    "Small business website",
+    "Next.js websites",
     "Computer Engineering KMITL",
-    "Founder-led studio",
+    "Solo web studio",
   ],
   authors: [{ name: "Chawin Phaikeaw", url: siteUrl }],
   creator: "Chawin Phaikeaw",
@@ -36,13 +36,13 @@ export const metadata: Metadata = {
     siteName: STUDIO_CONFIG.founderName,
     title: "Chawin Phaikeaw — Computer Engineering Student & Studio Chawin",
     description:
-      "Personal portfolio of Chawin Phaikeaw and home of Studio Chawin — practical web software and AI systems built directly with the engineer.",
+      "Personal portfolio of Chawin Phaikeaw and home of Studio Chawin — clean websites, landing pages, and portfolios built simply and honestly.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Chawin Phaikeaw — Computer Engineering Student & Studio Chawin",
     description:
-      "Computer Engineering student at KMITL and founder of Studio Chawin — web software and practical AI systems.",
+      "Computer Engineering student at KMITL and founder of Studio Chawin — clean websites, landing pages, and portfolios.",
   },
   robots: {
     index: true,
@@ -63,7 +63,7 @@ const jsonLd = {
   name: STUDIO_CONFIG.name,
   url: `${siteUrl}/studio`,
   description:
-    "Founder-led digital technology studio specializing in custom Next.js websites, practical AI & workflow automation, and database-backed web apps.",
+    "Solo web studio specializing in clean landing pages, personal portfolios, small business websites, and quick website refreshes.",
   email: `mailto:${STUDIO_CONFIG.email}`,
   areaServed: ["TH", "Worldwide"],
   address: {

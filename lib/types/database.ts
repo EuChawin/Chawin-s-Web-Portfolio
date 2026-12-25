@@ -374,7 +374,16 @@ export type Database = {
           name: string
           email: string
           company: string | null
-          service_type: 'web-development' | 'ai-automation' | 'software-mvp' | 'care-retainer' | 'consulting' | 'other'
+          service_type:
+            | 'landing-pages'
+            | 'business-websites'
+            | 'website-refresh'
+            | 'care-retainer'
+            | 'other'
+            | 'web-development'
+            | 'ai-automation'
+            | 'software-mvp'
+            | 'consulting'
           market: 'THB' | 'USD'
           budget_range: string | null
           timeline: string | null

@@ -62,7 +62,7 @@ export function FounderSpotlightSection({ profile }: { profile: Profile | null }
                 className="text-body-lg leading-relaxed mb-4 max-w-2xl"
                 style={{ color: "var(--text-secondary)" }}
               >
-                I&apos;m {STUDIO_CONFIG.founderName}, a Computer Engineering student at KMITL in Bangkok. I started {STUDIO_CONFIG.name} to turn what I build in software engineering and applied AI into reliable, straightforward tools for founders and small businesses.
+                I&apos;m {STUDIO_CONFIG.founderName}, a Computer Engineering student at KMITL in Bangkok. I started {STUDIO_CONFIG.name} to build clean, fast websites, portfolios, and landing pages for people and small businesses—using modern web tools and AI-assisted workflows to move fast while keeping every detail tested and easy to maintain.
               </p>
               <p
                 className="text-body leading-relaxed mb-8 max-w-2xl"

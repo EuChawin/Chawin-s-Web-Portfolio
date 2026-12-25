@@ -116,7 +116,7 @@ export function Footer() {
             © {year} {STUDIO_CONFIG.founderName} · {STUDIO_CONFIG.name}.
           </p>
           <p className="text-body-sm" style={{ color: "var(--text-tertiary)" }}>
-            Direct engineering · No agency bloat
+            Clean websites · No agency bloat
           </p>
         </div>
       </div>

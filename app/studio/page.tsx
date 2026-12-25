@@ -9,10 +9,10 @@ import { getProfile, getPublishedProjects } from "@/lib/supabase/queries";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Studio Chawin — Web Software & Practical AI Studio",
+    absolute: "Studio Chawin — Clean Websites, Landing Pages & Portfolios",
   },
   description:
-    "Founder-led digital technology studio by Chawin Phaikeaw. Custom Next.js websites, practical AI & workflow automation, and database-backed web apps for Thailand and worldwide.",
+    "Solo web studio by Chawin Phaikeaw. Clean, mobile-ready landing pages, personal portfolios, small business websites, and quick refreshes for Thailand and worldwide.",
 };
 
 export const revalidate = 3600;

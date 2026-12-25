@@ -216,7 +216,7 @@ export function ServicesCatalog() {
             className="font-serif text-h2 mb-8"
             style={{ color: "var(--text-primary)" }}
           >
-            Ongoing Care & Scoping Sessions.
+            Ongoing Care & Quick Chat.
           </h2>
         </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -267,15 +267,15 @@ export function ServicesCatalog() {
             style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
           >
             <p className="text-body-sm font-semibold mb-4" style={{ color: "var(--text-primary)" }}>
-              Delivered directly by Chawin
+              What I build
             </p>
             <ul className="space-y-2.5">
               {[
-                "Custom responsive Next.js, TypeScript & Tailwind websites",
-                "Supabase / PostgreSQL backends, CMS dashboards & Auth/RLS",
-                "Python / FastAPI APIs, ML analytics & workflow automations",
-                "Grounded AI assistants with clear safety fallbacks",
-                "Deployment, technical SEO & clean repository handover",
+                "Clean responsive landing pages, personal portfolios, and small business websites",
+                "Modern Next.js & Tailwind CSS builds",
+                "Contact & inquiry forms routed to email or spreadsheets",
+                "Visual refreshes, mobile fixes & basic SEO setup",
+                "Deployment & full GitHub / domain handover",
               ].map((item) => (
                 <li
                   key={item}
@@ -293,15 +293,15 @@ export function ServicesCatalog() {
             style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
           >
             <p className="text-body-sm font-semibold mb-4" style={{ color: "var(--text-primary)" }}>
-              Outside solo scope (collaborators or referrals)
+              Outside current scope
             </p>
             <ul className="space-y-2.5">
               {[
-                "Full brand-identity books, print graphics & custom illustration",
-                "Native iOS / Android App Store applications",
-                "Large-scale enterprise ERP or live hospital HIS integrations",
-                "Paid advertising management, media buying & full SEO agencies",
-                "24/7 enterprise SLA operations teams",
+                "Complex custom SaaS apps, heavy backend engineering, or payment / checkout systems",
+                "Native iOS / Android apps",
+                "Custom enterprise AI/ML pipelines or large database platforms",
+                "Full brand-identity books, custom illustrations, or paid ads",
+                "Urgent 24-hour rush rebuilds",
               ].map((item) => (
                 <li
                   key={item}

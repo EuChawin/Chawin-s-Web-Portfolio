@@ -29,7 +29,7 @@ export function ProcessSection() {
               className="text-body-lg leading-relaxed"
               style={{ color: "var(--text-secondary)" }}
             >
-              No account managers or vague hourly retainers. You know the scope, timeline, and live progress from day one.
+              Simple steps from first message to live site—with a real preview link before you pay the final half.
             </p>
           </Reveal>
         </div>

@@ -22,11 +22,10 @@ import {
 import { cn } from "@/lib/utils";
 
 const SERVICE_OPTIONS = [
-  { id: "web-development", label: "Website / Landing Page" },
-  { id: "ai-automation", label: "AI & Workflow Automation" },
-  { id: "software-mvp", label: "Custom Web App / MVP" },
-  { id: "care-retainer", label: "Monthly Care Plan" },
-  { id: "consulting", label: "Technical Scoping Call" },
+  { id: "landing-pages", label: "Portfolio / Landing Page" },
+  { id: "business-websites", label: "Small Business Website" },
+  { id: "website-refresh", label: "Website Refresh / Fixes" },
+  { id: "care-retainer", label: "Monthly Care" },
   { id: "other", label: "Something Else" },
 ] as const;
 
@@ -35,9 +34,11 @@ type FieldErrors = Partial<
 >;
 
 export function StartProjectForm({ initialService }: { initialService?: string }) {
-  const validInitial = SERVICE_OPTIONS.some((s) => s.id === initialService)
-    ? initialService!
-    : "web-development";
+  const mappedInitial =
+    initialService === "web-development" ? "business-websites" : initialService;
+  const validInitial = SERVICE_OPTIONS.some((s) => s.id === mappedInitial)
+    ? mappedInitial!
+    : "landing-pages";
 
   const [serviceType, setServiceType] = useState<string>(validInitial);
   const [market, setMarket] = useState<"THB" | "USD">("THB");
@@ -503,8 +504,8 @@ export function StartProjectForm({ initialService }: { initialService?: string }
               },
               {
                 n: "02",
-                t: "20-min fit check",
-                d: "Quick free call or async chat to align on goals and confirm whether I'm the right fit.",
+                t: "15-min project chat",
+                d: "Quick free chat over email, LINE, or a short call to align on pages and confirm fit.",
               },
               {
                 n: "03",
