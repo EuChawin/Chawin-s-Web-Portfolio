@@ -69,6 +69,7 @@ export function StartProjectForm({
   const [preferredLanguage, setPreferredLanguage] = useState<string>(
     lang === "th" ? "thai" : "english"
   );
+  const langTouchedRef = useRef(false);
   const [referenceUrl, setReferenceUrl] = useState<string>(
     matchedDemo ? `${SITE_URL}${matchedDemo.route}` : ""
   );
@@ -88,6 +89,9 @@ export function StartProjectForm({
   useEffect(() => {
     if (!marketTouchedRef.current) {
       setMarket(lang === "th" ? "THB" : "USD");
+    }
+    if (!langTouchedRef.current) {
+      setPreferredLanguage(lang === "th" ? "thai" : "english");
     }
   }, [lang]);
 
@@ -354,7 +358,10 @@ export function StartProjectForm({
                       key={opt.value}
                       type="button"
                       aria-pressed={preferredLanguage === opt.value}
-                      onClick={() => setPreferredLanguage(opt.value)}
+                      onClick={() => {
+                        langTouchedRef.current = true;
+                        setPreferredLanguage(opt.value);
+                      }}
                       className={cn(
                         "px-3.5 py-2 min-h-[40px] rounded-lg text-caption font-medium border transition-colors",
                         preferredLanguage === opt.value
@@ -402,7 +409,7 @@ export function StartProjectForm({
                         aria-pressed={market === m}
                         onClick={() => handleMarketChange(m)}
                         className={cn(
-                          "px-3.5 min-h-[38px] rounded-full text-xs font-medium transition-colors whitespace-nowrap",
+                          "px-3.5 min-h-[40px] rounded-full text-xs font-medium transition-colors whitespace-nowrap",
                           market === m
                             ? "text-white"
                             : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
