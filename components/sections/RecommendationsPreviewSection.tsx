@@ -62,10 +62,10 @@ export function RecommendationsPreviewSection() {
                   </blockquote>
 
                   <div
-                    className="flex items-center justify-between gap-4 pt-5 border-t mt-auto"
+                    className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pt-5 border-t mt-auto"
                     style={{ borderColor: "var(--border)" }}
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex items-start gap-3.5 min-w-0">
                       <RecommenderAvatar
                         name={rec.name}
                         initials={rec.initials}
@@ -74,13 +74,13 @@ export function RecommendationsPreviewSection() {
                       />
                       <div className="min-w-0">
                         <h3
-                          className="font-medium text-sm truncate"
+                          className="font-medium text-sm leading-snug"
                           style={{ color: "var(--text-primary)" }}
                         >
                           {rec.name}
                         </h3>
                         <p
-                          className="text-xs truncate"
+                          className="text-xs leading-snug mt-0.5"
                           style={{ color: "var(--text-secondary)" }}
                         >
                           {rec.position}
@@ -90,7 +90,7 @@ export function RecommendationsPreviewSection() {
 
                     <Link
                       href="/recommendations"
-                      className="text-xs font-medium shrink-0 inline-flex items-center gap-1 transition-opacity hover:opacity-75"
+                      className="text-xs font-medium shrink-0 inline-flex items-center gap-1 transition-opacity hover:opacity-75 self-start sm:self-end"
                       style={{ color: "var(--accent)" }}
                     >
                       Read letter

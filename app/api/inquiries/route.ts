@@ -59,11 +59,15 @@ export async function POST(request: Request) {
   const name = cleanString(body.name, 120);
   const email = cleanString(body.email, 160);
   const company = cleanString(body.company, 160) || null;
+  const contactHandle = cleanString(body.contact_handle, 80) || null;
   const serviceType = cleanString(body.service_type, 40) || "landing-pages";
   const market = cleanString(body.market, 10) === "USD" ? "USD" : "THB";
   const budgetRange = cleanString(body.budget_range, 80) || null;
   const timeline = cleanString(body.timeline, 80) || null;
-  const projectSummary = cleanString(body.project_summary, 4000);
+  const rawSummary = cleanString(body.project_summary, 4000);
+  const projectSummary = contactHandle
+    ? `LINE / Phone: ${contactHandle}\n\n${rawSummary}`.slice(0, 4000)
+    : rawSummary;
   const sourceChannel = cleanString(body.source_channel, 80) || null;
 
   const fieldErrors: Record<string, string> = {};
@@ -77,7 +81,7 @@ export async function POST(request: Request) {
   if (!ALLOWED_MARKETS.has(market)) {
     fieldErrors.market = "Invalid market selection.";
   }
-  if (projectSummary.length < 10) {
+  if (rawSummary.length < 10) {
     fieldErrors.project_summary = "Please share at least a short sentence (10+ characters).";
   }
 
@@ -136,6 +140,7 @@ export async function POST(request: Request) {
           name,
           email,
           company: company || "—",
+          contact_handle: contactHandle || "—",
           service_type: serviceType,
           market,
           budget_range: budgetRange || "—",

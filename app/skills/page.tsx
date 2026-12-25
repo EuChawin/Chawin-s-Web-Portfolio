@@ -141,7 +141,7 @@ export default function SkillsPage() {
                 {description}
               </p>
 
-              <div className="flex flex-wrap gap-2 mt-auto">
+              <div className="flex flex-wrap gap-2">
                 {skills.map((skill) => (
                   <span key={skill} className="skill-chip">
                     {skill}

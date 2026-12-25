@@ -101,9 +101,9 @@
 
   /* Frosted glass for navbar */
   .glass {
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background-color: color-mix(in srgb, var(--bg) 96%, transparent);
     border-bottom: 1px solid var(--border);
   }
 

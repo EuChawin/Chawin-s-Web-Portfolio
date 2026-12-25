@@ -127,7 +127,7 @@ export const STUDIO_SERVICES: StudioService[] = [
     problem:
       "Small businesses often only have a Facebook page or an outdated, slow template site that feels awkward on phones and makes it hard for customers to find key info.",
     approach:
-      "We keep things simple: clear pages that explain what you do, look trustworthy on mobile, make it easy to message or inquire, and live on hosting you own directly.",
+      "I keep things simple: clear pages that explain what you do, look trustworthy on mobile, make it easy to message or inquire, and live on hosting you own directly.",
     startingThb: "฿12,000",
     startingUsd: "$600",
     rangeThb: "฿12,000 – ฿25,000",

@@ -35,7 +35,7 @@ export function Navbar() {
   const isMoreActive = moreLinks.some((l) => l.href === pathname);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 12);
+    const handleScroll = () => setScrolled(window.scrollY > 4);
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -214,6 +214,7 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
+                    onClick={() => setMenuOpen(false)}
                     className={cn(
                       "block py-2 font-serif text-h2 leading-snug transition-colors",
                       isLinkActive(link.href)
@@ -236,6 +237,7 @@ export function Navbar() {
                     <Link
                       key={link.href}
                       href={link.href}
+                      onClick={() => setMenuOpen(false)}
                       className={cn(
                         "py-1 text-body font-medium transition-colors",
                         pathname === link.href
@@ -250,10 +252,10 @@ export function Navbar() {
               </div>
 
               <div className="py-6 flex flex-col gap-3">
-                <Link href="/start" className="btn-primary w-full justify-center">
+                <Link href="/start" onClick={() => setMenuOpen(false)} className="btn-primary w-full justify-center">
                   Start a Project <ArrowRight size={15} />
                 </Link>
-                <Link href="/contact" className="btn-ghost w-full justify-center">
+                <Link href="/contact" onClick={() => setMenuOpen(false)} className="btn-ghost w-full justify-center">
                   General Contact
                 </Link>
               </div>

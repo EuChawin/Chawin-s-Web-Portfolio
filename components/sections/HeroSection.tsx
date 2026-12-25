@@ -100,6 +100,28 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                 Resume
               </Link>
             </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6"
+            >
+              <Link
+                href="/studio"
+                className="inline-flex items-center gap-2 text-body-sm transition-colors hover:text-[var(--accent)]"
+                style={{ color: "var(--text-secondary)" }}
+              >
+                <span className="live-dot shrink-0" />
+                <span>
+                  Available for select website projects via{" "}
+                  <span className="font-medium" style={{ color: "var(--text-primary)" }}>
+                    Studio Chawin
+                  </span>
+                </span>
+                <ArrowRight size={13} className="shrink-0" style={{ color: "var(--accent)" }} />
+              </Link>
+            </motion.div>
           </div>
 
           {/* Desktop editorial portrait frame */}

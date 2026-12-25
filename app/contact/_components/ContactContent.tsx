@@ -186,7 +186,7 @@ export function ContactContent() {
               {socialLinks.map(({ icon: Icon, href, label, handle, ariaLabel, external }) => (
                 <div
                   key={label}
-                  className="group flex items-center gap-4 p-4 rounded-xl border transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--accent)]/50"
+                  className="group flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4 p-4 rounded-xl border transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--accent)]/50"
                   style={{
                     background: "var(--bg-surface)",
                     borderColor: "var(--border)",
@@ -198,7 +198,7 @@ export function ContactContent() {
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
                     aria-label={ariaLabel}
-                    className="flex items-center gap-4 flex-1 min-w-0"
+                    className="flex items-center gap-4 flex-1 min-w-[190px]"
                   >
                     <div
                       className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors group-hover:text-[var(--accent)] group-hover:bg-[var(--accent-muted)]"
@@ -217,7 +217,7 @@ export function ContactContent() {
                         {label}
                       </p>
                       <p
-                        className="text-caption truncate"
+                        className={external ? "text-caption truncate" : "text-caption break-all"}
                         style={{ color: "var(--text-secondary)" }}
                       >
                         {handle}

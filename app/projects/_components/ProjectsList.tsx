@@ -11,11 +11,14 @@ import { getEngagementMeta } from "@/lib/studio/data";
 import type { Project } from "@/lib/types/database";
 
 const STATUS_FILTER_ORDER = ["all", "completed", "concept", "in_progress"] as const;
+const EXCLUDED_TECH_TAGS = new Set(["concept", "completed", "in progress"]);
+const DEFAULT_VISIBLE_TAGS = 8;
 
 export function ProjectsList({ initialProjects }: { initialProjects: Project[] }) {
   const [search, setSearch] = useState("");
   const [activeStatus, setActiveStatus] = useState<string>("all");
   const [activeTag, setActiveTag] = useState<string>("All");
+  const [showAllTags, setShowAllTags] = useState(false);
 
   // Status filter counts
   const statusFilters = useMemo(() => {
@@ -30,15 +33,32 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
     }));
   }, [initialProjects]);
 
-  // Extract unique tags & tech_stack only when populated
+  // Extract unique tags & tech_stack sorted by frequency descending (excluding status duplicates)
   const allTags = useMemo(() => {
-    const set = new Set<string>();
+    const counts = new Map<string, number>();
     initialProjects.forEach((p) => {
-      p.tags?.forEach((t) => set.add(t));
-      p.tech_stack?.forEach((t) => set.add(t));
+      const uniqueForProject = new Set([...(p.tags || []), ...(p.tech_stack || [])]);
+      uniqueForProject.forEach((raw) => {
+        const t = raw.trim();
+        if (!t || EXCLUDED_TECH_TAGS.has(t.toLowerCase())) return;
+        counts.set(t, (counts.get(t) || 0) + 1);
+      });
     });
-    return Array.from(set).sort();
+    return Array.from(counts.entries())
+      .sort((a, b) => (b[1] !== a[1] ? b[1] - a[1] : a[0].localeCompare(b[0])))
+      .map(([tag]) => tag);
   }, [initialProjects]);
+
+  const visibleTags = useMemo(() => {
+    if (showAllTags) return allTags;
+    const top = allTags.slice(0, DEFAULT_VISIBLE_TAGS);
+    if (activeTag !== "All" && !top.includes(activeTag) && allTags.includes(activeTag)) {
+      return [...top, activeTag];
+    }
+    return top;
+  }, [allTags, showAllTags, activeTag]);
+
+  const hiddenTagCount = Math.max(0, allTags.length - DEFAULT_VISIBLE_TAGS);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -96,6 +116,8 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
               {statusFilters.map((f) => (
                 <button
                   key={f.value}
+                  type="button"
+                  aria-pressed={activeStatus === f.value}
                   onClick={() => setActiveStatus(f.value)}
                   className={cn(
                     "px-4 py-2 rounded-full text-body-sm font-medium border transition-all duration-200 inline-flex items-center gap-2",
@@ -114,6 +136,8 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
           {allTags.length > 0 && (
             <div className="flex flex-wrap gap-2">
               <button
+                type="button"
+                aria-pressed={activeTag === "All"}
                 onClick={() => setActiveTag("All")}
                 className={cn(
                   "px-3 py-1 rounded-full text-caption font-medium border transition-colors",
@@ -124,9 +148,11 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
               >
                 All Technologies
               </button>
-              {allTags.map((tag) => (
+              {visibleTags.map((tag) => (
                 <button
                   key={tag}
+                  type="button"
+                  aria-pressed={activeTag === tag}
                   onClick={() => setActiveTag(tag)}
                   className={cn(
                     "px-3 py-1 rounded-full text-caption font-medium border transition-colors",
@@ -138,6 +164,20 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
                   {tag}
                 </button>
               ))}
+              {hiddenTagCount > 0 && (
+                <button
+                  type="button"
+                  aria-expanded={showAllTags}
+                  onClick={() => setShowAllTags((prev) => !prev)}
+                  className="px-3 py-1 rounded-full text-caption font-medium border border-dashed transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  style={{
+                    borderColor: "var(--border)",
+                    color: "var(--text-tertiary)",
+                  }}
+                >
+                  {showAllTags ? "Show fewer" : `+ More tags (${hiddenTagCount})`}
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -197,6 +237,9 @@ function SpotlightProjectCard({ project }: { project: Project }) {
   const engagement = getEngagementMeta(
     (project.metadata as Record<string, unknown> | null)?.engagement_type
   );
+  const showStatusBadge =
+    !engagement ||
+    engagement.shortLabel.toLowerCase() !== statusMeta.label.toLowerCase();
 
   return (
     <Reveal delay={0.1} className="mb-8">
@@ -244,9 +287,11 @@ function SpotlightProjectCard({ project }: { project: Project }) {
                     Featured
                   </span>
                 )}
-                <span className={cn("badge", statusMeta.badgeClass)}>
-                  {statusMeta.label}
-                </span>
+                {showStatusBadge && (
+                  <span className={cn("badge", statusMeta.badgeClass)}>
+                    {statusMeta.label}
+                  </span>
+                )}
               </div>
 
               {dateRange && (
@@ -309,6 +354,9 @@ function ProjectGridCard({ project }: { project: Project }) {
   const engagement = getEngagementMeta(
     (project.metadata as Record<string, unknown> | null)?.engagement_type
   );
+  const showStatusBadge =
+    !engagement ||
+    engagement.shortLabel.toLowerCase() !== statusMeta.label.toLowerCase();
 
   return (
     <article
@@ -356,9 +404,11 @@ function ProjectGridCard({ project }: { project: Project }) {
                     {engagement.shortLabel}
                   </span>
                 )}
-                <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>
-                  {statusMeta.label}
-                </span>
+                {showStatusBadge && (
+                  <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>
+                    {statusMeta.label}
+                  </span>
+                )}
               </div>
             </div>
           <h3

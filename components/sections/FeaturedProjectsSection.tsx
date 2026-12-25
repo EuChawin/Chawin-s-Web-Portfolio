@@ -6,6 +6,7 @@ import { ArrowRight, Github, ExternalLink } from "lucide-react";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
 import { formatDateRange, getProjectStatusMeta } from "@/lib/utils/format";
+import { getEngagementMeta } from "@/lib/studio/data";
 import type { Project } from "@/lib/types/database";
 
 export function FeaturedProjectsSection({ projects }: { projects: Project[] }) {
@@ -70,6 +71,12 @@ function ProjectCard({ project }: { project: Project }) {
   const chips = Array.from(
     new Set([...(project.tech_stack || []), ...(project.tags || [])])
   );
+  const engagement = getEngagementMeta(
+    (project.metadata as Record<string, unknown> | null)?.engagement_type
+  );
+  const showStatusBadge =
+    !engagement ||
+    engagement.shortLabel.toLowerCase() !== statusMeta.label.toLowerCase();
 
   return (
     <article
@@ -113,9 +120,18 @@ function ProjectCard({ project }: { project: Project }) {
               ) : (
                 <span />
               )}
-              <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>
-                {statusMeta.label}
-              </span>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {engagement && (
+                  <span className={cn("badge text-[10px]", engagement.className)}>
+                    {engagement.shortLabel}
+                  </span>
+                )}
+                {showStatusBadge && (
+                  <span className={cn("badge text-[10px]", statusMeta.badgeClass)}>
+                    {statusMeta.label}
+                  </span>
+                )}
+              </div>
             </div>
           <h3
             className="font-serif text-[1.45rem] leading-snug mb-2 transition-colors duration-150 group-hover:text-[var(--accent)]"

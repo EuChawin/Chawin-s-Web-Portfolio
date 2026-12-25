@@ -104,7 +104,7 @@ export default async function BlogPostPage({
             >
               <Calendar size={11} /> {post.published_at ? formatDate(post.published_at) : ""}
             </span>
-            {post.view_count !== undefined && post.view_count > 0 && (
+            {post.view_count !== undefined && post.view_count >= 50 && (
               <span
                 className="flex items-center gap-1.5 text-caption"
                 style={{ color: "var(--text-tertiary)" }}

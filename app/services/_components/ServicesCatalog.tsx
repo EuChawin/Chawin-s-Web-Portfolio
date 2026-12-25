@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, Minus } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -13,10 +13,31 @@ import {
 import { cn } from "@/lib/utils";
 
 type CurrencyView = "both" | "THB" | "USD";
+const CURRENCY_STORAGE_KEY = "studio_chawin_currency";
 
 export function ServicesCatalog() {
   const [currency, setCurrency] = useState<CurrencyView>("both");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  useEffect(() => {
+    try {
+      const saved = window.sessionStorage.getItem(CURRENCY_STORAGE_KEY);
+      if (saved === "both" || saved === "THB" || saved === "USD") {
+        setCurrency(saved);
+      }
+    } catch {
+      // sessionStorage unavailable
+    }
+  }, []);
+
+  const handleCurrencyChange = (next: CurrencyView) => {
+    setCurrency(next);
+    try {
+      window.sessionStorage.setItem(CURRENCY_STORAGE_KEY, next);
+    } catch {
+      // sessionStorage unavailable
+    }
+  };
 
   const renderPrice = (thb: string, usd: string) => {
     if (currency === "THB") return thb;
@@ -48,7 +69,7 @@ export function ServicesCatalog() {
               key={opt.id}
               type="button"
               aria-pressed={currency === opt.id}
-              onClick={() => setCurrency(opt.id)}
+              onClick={() => handleCurrencyChange(opt.id)}
               className={cn(
                 "px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors",
                 currency === opt.id

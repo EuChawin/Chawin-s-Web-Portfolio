@@ -78,6 +78,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
     const name = String(fd.get("name") || "").trim();
     const email = String(fd.get("email") || "").trim();
     const company = String(fd.get("company") || "").trim();
+    const contactHandle = String(fd.get("contact_handle") || "").trim();
     const projectSummary = String(fd.get("project_summary") || "").trim();
     const gotcha = String(fd.get("_gotcha") || "").trim();
 
@@ -110,6 +111,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
           name,
           email,
           company,
+          contact_handle: contactHandle,
           service_type: serviceType,
           market,
           budget_range: budgetRange,
@@ -370,7 +372,7 @@ export function StartProjectForm({ initialService }: { initialService?: string }
                 </div>
               </div>
 
-              {/* Company & Source */}
+              {/* Company & LINE / Phone */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-1.5">
                   <label
@@ -397,31 +399,55 @@ export function StartProjectForm({ initialService }: { initialService?: string }
 
                 <div className="flex flex-col gap-1.5">
                   <label
-                    htmlFor="start-source"
+                    htmlFor="start-contact-handle"
                     className="text-caption uppercase tracking-wider font-medium"
                     style={{ color: "var(--text-secondary)" }}
                   >
-                    How did you find us? (Optional)
+                    LINE ID / Phone (Optional)
                   </label>
-                  <select
-                    id="start-source"
-                    value={sourceChannel}
-                    onChange={(e) => setSourceChannel(e.target.value)}
+                  <input
+                    id="start-contact-handle"
+                    name="contact_handle"
+                    type="text"
+                    maxLength={80}
+                    placeholder="@yourline or phone number"
                     className={inputClass}
                     style={{
                       background: "var(--bg)",
                       borderColor: "var(--border)",
                       color: "var(--text-primary)",
                     }}
-                  >
-                    <option value="">Select one...</option>
-                    {INQUIRY_SOURCES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
+                  />
                 </div>
+              </div>
+
+              {/* Source */}
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="start-source"
+                  className="text-caption uppercase tracking-wider font-medium"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  How did you find us? (Optional)
+                </label>
+                <select
+                  id="start-source"
+                  value={sourceChannel}
+                  onChange={(e) => setSourceChannel(e.target.value)}
+                  className={inputClass}
+                  style={{
+                    background: "var(--bg)",
+                    borderColor: "var(--border)",
+                    color: "var(--text-primary)",
+                  }}
+                >
+                  <option value="">Select one...</option>
+                  {INQUIRY_SOURCES.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               {/* Project Summary */}
