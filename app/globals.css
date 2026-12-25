@@ -22,11 +22,11 @@
   /* Text */
   --text-primary:   #1A1917;
   --text-secondary: #57534E;
-  --text-tertiary:  #78716C;
+  --text-tertiary:  #67615C;
 
   /* Accent (Restrained Terracotta) */
   --accent:         #B24C2E;
-  --accent-muted:   #F6EAE5;
+  --accent-muted:   #FAF0EC;
   --btn-primary-bg: #B24C2E;
 
   /* Semantic */
@@ -62,8 +62,23 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .live-dot {
+      animation: none !important;
+    }
   }
 
   body {

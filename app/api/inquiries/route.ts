@@ -170,7 +170,7 @@ export async function POST(request: Request) {
 
     // Best-effort email notification via server-side Formspree endpoint
     try {
-      await fetch(formspreeEndpoint, {
+      const notifyRes = await fetch(formspreeEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -194,6 +194,9 @@ export async function POST(request: Request) {
         }),
         signal: AbortSignal.timeout(5000),
       });
+      if (!notifyRes.ok) {
+        console.error("[inquiries:formspree-notify] non-ok", notifyRes.status);
+      }
     } catch (notifyErr) {
       console.error("[inquiries:formspree-notify]", notifyErr);
     }

@@ -9,6 +9,7 @@ export const TRANSLATIONS = {
       projects: "Projects",
       blog: "Blog",
       more: "More",
+      engineering: "Engineering",
       about: "About",
       activities: "Activities",
       skills: "Skills",
@@ -44,6 +45,8 @@ export const TRANSLATIONS = {
         about: "About",
         activities: "Activities",
         skills: "Skills",
+        achievements: "Achievements",
+        recommendations: "Recommendations",
         certifications: "Certifications",
         resume: "Resume",
       },
@@ -178,7 +181,7 @@ export const TRANSLATIONS = {
         titleBefore: "Design-led websites, engineered from ",
         titleItalic: "scratch.",
         subtitle:
-          "A solo Bangkok digital studio by Chawin Phaikeaw. I design and build fast landing pages, portfolios, and small business websites in 1–3 weeks — fixed starter pricing from ฿4,500, direct engineer access, and 100% code ownership.",
+          "A solo Bangkok digital studio by Chawin Phaikeaw. I design and build fast landing pages, portfolios, and small business websites in 1–3 weeks — fixed starter pricing from ฿3,500 (TH) / $180 (Intl.), direct engineer access, and 100% code ownership.",
         primaryCta: "Explore Live Demos",
         secondaryCta: "Get a Free Quote",
         principles: [
@@ -233,7 +236,7 @@ export const TRANSLATIONS = {
         label: "Meet the Founder",
         headline: "Small by design, accountable from start to finish.",
         p1: "I'm Chawin Phaikeaw, a Computer Engineering student at KMITL in Bangkok. I founded Studio Chawin to build fast, design-led websites, portfolios, and landing pages directly for founders and small businesses — using Next.js and Tailwind CSS instead of bloated drag-and-drop themes.",
-        p2: "My background includes GCI World 2026 (University of Tokyo Matsuo-Iwasawa Lab), the ODOS program at Aalto University in Finland, competitive ML builds, and hands-on AI evaluation work with Mercor and Outlier. I speak Thai and English fluently and cap my workload to 1–2 projects at a time.",
+        p2: "My background includes GCI World 2026 (University of Tokyo Matsuo-Iwasawa Lab), the ODOS program at Aalto University in Finland, competitive ML builds, and hands-on AI evaluation, human feedback, and multimodal visual reasoning work with Mercor and Outlier. I speak Thai and English fluently and cap my workload to 1–2 projects at a time.",
         primaryCta: "View Personal Portfolio",
         secondaryCta: "Read the Blog",
       },
@@ -248,6 +251,8 @@ export const TRANSLATIONS = {
     },
     services: {
       intro: "Transparent starting ranges — final quotes follow a short written scope.",
+      pricingMarketNote:
+        "USD rates reflect international market pricing, not direct THB currency conversions.",
       currencyLabel: "Currency display",
       currencies: {
         both: "THB & USD",
@@ -278,7 +283,7 @@ export const TRANSLATIONS = {
         },
         {
           title: "Payment Milestones & Extras",
-          body: "Direct projects use a 50/50 split: 50% deposit to begin and 50% upon live preview approval before handover. Optional monthly care ($50–$120/mo) covers small text/photo edits and upkeep; extra features are quoted upfront.",
+          body: "Direct projects use a 50/50 split: 50% deposit to begin and 50% upon live preview approval before handover. Optional monthly care (฿1,200–฿2,500/mo in Thailand; $50–$120/mo intl.) covers small text/photo edits and upkeep; extra features are quoted upfront.",
         },
       ],
       scopeLabel: "Honest Scope",
@@ -410,8 +415,6 @@ export const TRANSLATIONS = {
       copyEmail: "Copy email",
       copied: "Copied",
       fastworkBtn: "Book via Fastwork Thailand",
-      fastworkNote:
-        "Thai clients: escrow booking via Fastwork Thailand is opening soon—mention it in your brief if preferred.",
     },
     contact: {
       label: "Contact",
@@ -635,7 +638,7 @@ export const TRANSLATIONS = {
       requestSimilar: "Request Similar",
       filters: {
         all: "All (4)",
-        cafe: "Café & F&B",
+        cafe: "Café & Restaurant",
         salon: "Salon & Head Spa",
         service: "Architecture & Services",
       },
@@ -713,6 +716,7 @@ export const TRANSLATIONS = {
       projects: "โปรเจกต์",
       blog: "บทความ",
       more: "เพิ่มเติม",
+      engineering: "งานวิศวกรรม",
       about: "เกี่ยวกับผม",
       activities: "กิจกรรม",
       skills: "ทักษะ",
@@ -748,6 +752,8 @@ export const TRANSLATIONS = {
         about: "เกี่ยวกับผม",
         activities: "กิจกรรม",
         skills: "ทักษะ",
+        achievements: "รางวัลและความสำเร็จ",
+        recommendations: "จดหมายรับรอง",
         certifications: "ใบรับรอง",
         resume: "เรซูเม่",
       },
@@ -884,7 +890,7 @@ export const TRANSLATIONS = {
         titleBefore: "เว็บไซต์ที่โหลดไว ดูน่าเชื่อถือ และสร้างด้วย",
         titleItalic: "มาตรฐานวิศวกรรม",
         subtitle:
-          "สตูดิโอทำเว็บโดย ชวิน ไพรเขียว ออกแบบและพัฒนา Landing Page, พอร์ตโฟลิโอ และเว็บธุรกิจขนาดเล็กเสร็จใน 1–3 สัปดาห์ คุยตรงกับคนทำ ราคาเริ่มต้นชัดเจนที่ ฿4,500 และคุณเป็นเจ้าของโค้ด 100%",
+          "สตูดิโอทำเว็บโดย ชวิน ไพรเขียว ออกแบบและพัฒนา Landing Page, พอร์ตโฟลิโอ และเว็บธุรกิจขนาดเล็กเสร็จใน 1–3 สัปดาห์ คุยตรงกับคนทำ ราคาเริ่มต้นชัดเจนที่ ฿3,500 (ปรับโฉมเว็บ) และ ฿4,500 (สร้างเว็บใหม่) โดยคุณเป็นเจ้าของโค้ด 100%",
         primaryCta: "ดูตัวอย่างเว็บไซต์จริง",
         secondaryCta: "ขอใบเสนอราคาฟรี",
         principles: [
@@ -940,7 +946,7 @@ export const TRANSLATIONS = {
         label: "รู้จักผู้ก่อตั้ง",
         headline: "ทำคนเดียวแบบตั้งใจ ดูแลเองตั้งแต่ต้นจนจบ",
         p1: "สวัสดีครับ ผม ชวิน ไพรเขียว นักศึกษาวิศวกรรมคอมพิวเตอร์ สจล. (KMITL) ผมก่อตั้ง Studio Chawin เพื่อรับทำเว็บไซต์ พอร์ตโฟลิโอ และ Landing Page ด้วย Next.js และ Tailwind CSS แทนเทมเพลตสำเร็จรูปที่โหลดช้า เพื่อให้คุณคุยตรงกับคนทำและเป็นเจ้าของโค้ดทั้งหมด 100%",
-        p2: "ที่ผ่านมา ผมมีประสบการณ์ทั้งจากโครงการ GCI World 2026 (Matsuo-Iwasawa Lab, University of Tokyo), โครงการ ODOS ที่ Aalto University ฟินแลนด์, การแข่งขันด้าน Machine Learning รวมถึงงานประเมินผลโมเดล AI กับ Mercor และ Outlier ผมสื่อสารได้ทั้งภาษาไทยและภาษาอังกฤษ และตั้งใจรับงานทีละไม่เยอะ เพื่อให้ทุกโปรเจกต์ได้งานที่เรียบร้อยจริง ๆ",
+        p2: "ที่ผ่านมา ผมมีประสบการณ์ทั้งจากโครงการ GCI World 2026 (Matsuo-Iwasawa Lab, University of Tokyo), โครงการ ODOS ที่ Aalto University ฟินแลนด์, การแข่งขันด้าน Machine Learning รวมถึงงานประเมินผลโมเดล AI การให้ฟีดแบ็กจากมนุษย์ และงานวิเคราะห์ภาพและวิดีโอแบบ Multimodal กับ Mercor และ Outlier ผมสื่อสารได้ทั้งภาษาไทยและภาษาอังกฤษ และตั้งใจรับงานทีละไม่เยอะ เพื่อให้ทุกโปรเจกต์ได้งานที่เรียบร้อยจริง ๆ",
         primaryCta: "ดูพอร์ตโฟลิโอส่วนตัว",
         secondaryCta: "อ่านบทความ",
       },
@@ -957,6 +963,8 @@ export const TRANSLATIONS = {
     services: {
       intro:
         "แจ้งช่วงราคาเริ่มต้นชัดเจน — ราคาจริงจะสรุปเป็นลายลักษณ์อักษรให้หลังคุยขอบเขตงานครับ",
+      pricingMarketNote:
+        "ราคา USD เป็นเรทสำหรับลูกค้าต่างประเทศ ไม่ใช่การแปลงค่าเงินบาทโดยตรง",
       currencyLabel: "แสดงสกุลเงิน",
       currencies: {
         both: "THB & USD",
@@ -1119,8 +1127,6 @@ export const TRANSLATIONS = {
       copyEmail: "คัดลอกอีเมล",
       copied: "คัดลอกแล้ว",
       fastworkBtn: "จ้างผ่าน Fastwork Thailand",
-      fastworkNote:
-        "สำหรับลูกค้าในไทย: ช่องทางจ้างงานผ่านระบบตัวกลาง Fastwork Thailand กำลังจะเปิดเร็ว ๆ นี้ หากสะดวกทางนั้นแจ้งไว้ในข้อความได้เลยครับ",
     },
     contact: {
       label: "ติดต่อ",
@@ -1169,7 +1175,7 @@ export const TRANSLATIONS = {
         "ความสนใจด้านเทคโนโลยีของผมเริ่มจากเรื่องง่าย ๆ แค่อยากรู้ว่าสิ่งรอบตัวทำงานยังไง จากจุดนั้นก็ค่อย ๆ พาผมมาสู่การเขียนโปรแกรม AI งานโปรเจกต์วิศวกรรม และได้ร่วมงานกับคนที่มาจากหลากหลายสาย ไม่ว่าจะเป็นการลองทำต้นแบบ ศึกษาเรื่องใหม่ ๆ หรือเป็นคนช่วยประสานงานในทีม ทุกครั้งผมมองว่าเป็นโอกาสให้ได้เรียนรู้และเข้าใจโลกมากขึ้นอีกนิด",
         "ที่ผ่านมา ผมมีโอกาสได้ลองทำหลายอย่าง ทั้งโครงการวิชาการ การแข่งขัน กิจกรรมที่ได้รับบทบาทผู้นำ และโครงการแลกเปลี่ยนในต่างประเทศ ประสบการณ์เหล่านี้ไม่ได้แค่ช่วยฝึกทักษะด้านเทคนิค แต่ยังช่วยขัดเกลาวิธีคิดแก้ปัญหา การทำงานร่วมกับคนอื่น และนิสัยการเรียนรู้ที่ไม่หยุดนิ่งด้วย",
         "ช่วงนี้ผมสนใจเป็นพิเศษเรื่อง AI หุ่นยนต์ การพัฒนาซอฟต์แวร์ และการเอาเทคโนโลยีมาแก้ปัญหาที่เกิดขึ้นจริง ขณะเดียวกันก็สนใจเรื่องนวัตกรรมและการทำธุรกิจ อยากรู้ว่าไอเดียดี ๆ ถูกปั้นให้กลายเป็นสินค้าหรือบริการที่คนใช้จริงได้ยังไง",
-        "ผมเองก็ยังไม่ได้มีคำตอบครบทุกอย่างในชีวิต ตอนนี้ยังอยู่ในช่วงเรียนรู้ ลองเดินหลาย ๆ เส้นทาง และดูว่าความสนใจจะพาไปตรงไหน สิ่งที่ทำให้ผมสนุกที่สุดคือการได้ลงมือสร้างอะไรใหม่ ๆ เรียนรู้ไปเรื่อย ๆ และเก่งขึ้นกว่าตัวเองเมื่อวานอีกนิดก็พอแล้ว",
+        "ตอนนี้ผมทำ Studio Chawin ควบคู่กับการเรียนวิศวกรรมคอมพิวเตอร์ที่ สจล. (KMITL) รับทำเว็บไซต์ พอร์ตโฟลิโอ และต้นแบบงานเทคนิคเฉพาะทางจำนวนจำกัด ควบคู่ไปกับการศึกษาและทดลองด้าน AI, Machine Learning และการพัฒนาผลิตภัณฑ์จริง",
       ],
       quickFactsLabel: "ข้อมูลโดยย่อ",
       quickFacts: [
@@ -1353,7 +1359,7 @@ export const TRANSLATIONS = {
       label: "ตัวอย่างเว็บไซต์",
       title: "ตัวอย่างเว็บ",
       subtitle:
-        "เว็บไซต์คอนเซปต์ 3 สไตล์ที่เปิดกดใช้งานได้จริง แต่ละเว็บออกแบบสี ฟอนต์ และโครงสร้างแยกกันชัดเจน ลองกดเล่นก่อนคุยงานได้เลยครับ",
+        "เว็บไซต์คอนเซปต์ 4 สไตล์ที่เปิดกดใช้งานได้จริง แต่ละเว็บออกแบบสี ฟอนต์ และโครงสร้างแยกกันชัดเจน ลองกดเล่นก่อนคุยงานได้เลยครับ",
       disclaimer:
         "เว็บทั้งหมดนี้เป็นงานตัวอย่างที่ผมสร้างขึ้นเอง ใช้แบรนด์สมมติ ราคาตัวอย่าง และฟอร์มจำลอง ไม่ใช่งานลูกค้าจริงครับ",
       conceptBadge: "เว็บตัวอย่าง",

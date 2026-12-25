@@ -317,7 +317,7 @@ export const STUDIO_FAQS = [
   },
   {
     q: "Is bilingual Thai + English included, and what if I don't have finished copy?",
-    a: "Base packages include one language (TH or EN). Full bilingual TH+EN switching is available as a +฿3,500 / +$150 add-on (or scoped into Business Pro). Don't have polished copy yet? Share rough bullet points or your Facebook/IG page and I'll organize clear, scannable headlines and sections for you to approve.",
+    a: "Base packages include one language (TH or EN). Full bilingual TH+EN switching is available as a +฿3,500 / +$150 add-on (or scoped into Business Site + Simple Content Setup). Don't have polished copy yet? Share rough bullet points or your Facebook/IG page and I'll organize clear, scannable headlines and sections for you to approve.",
   },
   {
     q: "How do you handle timelines alongside university?",
@@ -404,7 +404,6 @@ export const INQUIRY_TIMELINES = [
 ] as const;
 
 export const INQUIRY_SOURCES = [
-  "Fastwork Thailand",
   "LinkedIn",
   "Instagram / TikTok",
   "GitHub",

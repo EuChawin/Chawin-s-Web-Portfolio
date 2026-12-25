@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { getTranslations } from "@/lib/i18n/translations";
 import type { Profile } from "@/lib/types/database";
@@ -89,7 +89,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                 <ArrowRight size={15} />
               </Link>
               <Link href="/resume" className="btn-ghost">
-                <Download size={15} />
+                <FileText size={15} aria-hidden="true" />
                 {t.resume}
               </Link>
             </div>
@@ -100,7 +100,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
                 className="inline-flex items-center gap-2 text-body-sm transition-colors hover:text-[var(--accent)]"
                 style={{ color: "var(--text-secondary)" }}
               >
-                <span className="live-dot shrink-0" />
+                <span className="live-dot shrink-0" aria-hidden="true" />
                 <span>
                   {t.availablePrefix}{" "}
                   <span className="font-medium" style={{ color: "var(--text-primary)" }}>

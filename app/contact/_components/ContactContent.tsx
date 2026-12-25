@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Linkedin,
@@ -65,6 +65,32 @@ export function ContactContent() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [copied, setCopied] = useState(false);
   const lastSubmittedRef = useRef<number>(0);
+  const successHeadingRef = useRef<HTMLHeadingElement | null>(null);
+
+  useEffect(() => {
+    if (formState === "success") {
+      successHeadingRef.current?.focus();
+    }
+  }, [formState]);
+
+  const focusFirstError = (nextErrors: FieldErrors) => {
+    const order: Array<{ key: keyof FieldErrors; id: string }> = [
+      { key: "name", id: "contact-name" },
+      { key: "email", id: "contact-email" },
+      { key: "subject", id: "contact-subject" },
+      { key: "message", id: "contact-message" },
+    ];
+    for (const item of order) {
+      if (nextErrors[item.key]) {
+        const el = document.getElementById(item.id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          el.focus({ preventScroll: true });
+        }
+        break;
+      }
+    }
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -102,6 +128,7 @@ export function ContactContent() {
 
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
+      focusFirstError(nextErrors);
       return;
     }
 
@@ -208,7 +235,6 @@ export function ContactContent() {
                     href={href}
                     target={external ? "_blank" : undefined}
                     rel={external ? "noopener noreferrer" : undefined}
-                    aria-label={ariaLabel}
                     className="flex items-center gap-4 flex-1 min-w-[190px]"
                   >
                     <div
@@ -218,7 +244,7 @@ export function ContactContent() {
                         color: "var(--text-secondary)",
                       }}
                     >
-                      <Icon size={18} />
+                      <Icon size={18} aria-hidden="true" />
                     </div>
                     <div className="min-w-0">
                       <p
@@ -237,23 +263,28 @@ export function ContactContent() {
                   </a>
 
                   {!external ? (
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      aria-label="Copy email address"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-xs font-medium shrink-0 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-                      style={{
-                        borderColor: "var(--border)",
-                        background: "var(--bg)",
-                        color: copied ? "var(--accent)" : "var(--text-secondary)",
-                      }}
-                    >
-                      {copied ? <Check size={12} /> : <Copy size={12} />}
-                      {copied ? t.copied : t.copy}
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        onClick={handleCopyEmail}
+                        className="inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-md border text-xs font-medium shrink-0 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                        style={{
+                          borderColor: "var(--border)",
+                          background: "var(--bg)",
+                          color: copied ? "var(--accent)" : "var(--text-secondary)",
+                        }}
+                      >
+                        {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
+                        <span>{copied ? t.copied : t.copy}</span>
+                      </button>
+                      <span className="sr-only" aria-live="polite">
+                        {copied ? (lang === "th" ? "คัดลอกอีเมลแล้ว" : "Email address copied") : ""}
+                      </span>
+                    </>
                   ) : (
                     <ArrowUpRight
                       size={16}
+                      aria-hidden="true"
                       className="shrink-0 opacity-60 group-hover:opacity-100 group-hover:text-[var(--accent)] transition-all"
                       style={{ color: "var(--text-tertiary)" }}
                     />
@@ -274,7 +305,7 @@ export function ContactContent() {
               }}
             >
               {formState === "success" ? (
-                <div className="py-12 text-center flex flex-col items-center">
+                <div role="status" className="py-12 text-center flex flex-col items-center">
                   <div
                     className="w-16 h-16 rounded-full flex items-center justify-center mb-6"
                     style={{
@@ -282,14 +313,16 @@ export function ContactContent() {
                       color: "var(--accent)",
                     }}
                   >
-                    <Send size={24} />
+                    <Send size={24} aria-hidden="true" />
                   </div>
-                  <h3
-                    className="font-serif text-h2 mb-3"
+                  <h2
+                    ref={successHeadingRef}
+                    tabIndex={-1}
+                    className="font-serif text-h2 mb-3 focus:outline-none"
                     style={{ color: "var(--text-primary)" }}
                   >
                     {t.successTitle}
-                  </h3>
+                  </h2>
                   <p
                     className="text-body-lg mb-8 max-w-xs mx-auto"
                     style={{ color: "var(--text-secondary)" }}
@@ -329,6 +362,7 @@ export function ContactContent() {
                         name="name"
                         type="text"
                         required
+                        autoComplete="name"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? "contact-name-error" : undefined}
                         maxLength={100}
@@ -337,12 +371,12 @@ export function ContactContent() {
                         className={inputClass}
                         style={{
                           background: "var(--bg)",
-                          borderColor: errors.name ? "#EF4444" : "var(--border)",
+                          borderColor: errors.name ? "#B91C1C" : "var(--border)",
                           color: "var(--text-primary)",
                         }}
                       />
                       {errors.name && (
-                        <p id="contact-name-error" role="alert" className="text-xs text-red-500">{errors.name}</p>
+                        <p id="contact-name-error" role="alert" className="text-xs text-red-700 dark:text-red-400">{errors.name}</p>
                       )}
                     </div>
 
@@ -352,25 +386,28 @@ export function ContactContent() {
                         className="text-caption uppercase tracking-wider font-medium"
                         style={{ color: "var(--text-secondary)" }}
                       >
-                        {t.emailLabel} <span style={{ color: "var(--accent)" }}>*</span>
+                        {t.emailLabel} <span aria-hidden="true" style={{ color: "var(--accent)" }}>*</span>
                       </label>
                       <input
                         id="contact-email"
                         name="email"
                         type="email"
                         required
+                        autoComplete="email"
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? "contact-email-error" : undefined}
                         maxLength={150}
                         placeholder={t.emailPlaceholder}
                         onChange={() => errors.email && setErrors((e) => ({ ...e, email: undefined }))}
                         className={inputClass}
                         style={{
                           background: "var(--bg)",
-                          borderColor: errors.email ? "#EF4444" : "var(--border)",
+                          borderColor: errors.email ? "#B91C1C" : "var(--border)",
                           color: "var(--text-primary)",
                         }}
                       />
                       {errors.email && (
-                        <p className="text-xs text-red-500">{errors.email}</p>
+                        <p id="contact-email-error" role="alert" className="text-xs text-red-700 dark:text-red-400">{errors.email}</p>
                       )}
                     </div>
                   </div>
@@ -381,25 +418,27 @@ export function ContactContent() {
                       className="text-caption uppercase tracking-wider font-medium"
                       style={{ color: "var(--text-secondary)" }}
                     >
-                      {t.subjectLabel} <span style={{ color: "var(--accent)" }}>*</span>
+                      {t.subjectLabel} <span aria-hidden="true" style={{ color: "var(--accent)" }}>*</span>
                     </label>
                     <input
                       id="contact-subject"
                       name="subject"
                       type="text"
                       required
+                      aria-invalid={Boolean(errors.subject)}
+                      aria-describedby={errors.subject ? "contact-subject-error" : undefined}
                       maxLength={200}
                       placeholder={t.subjectPlaceholder}
                       onChange={() => errors.subject && setErrors((e) => ({ ...e, subject: undefined }))}
                       className={inputClass}
                       style={{
                         background: "var(--bg)",
-                        borderColor: errors.subject ? "#EF4444" : "var(--border)",
+                        borderColor: errors.subject ? "#B91C1C" : "var(--border)",
                         color: "var(--text-primary)",
                       }}
                     />
                     {errors.subject && (
-                      <p className="text-xs text-red-500">{errors.subject}</p>
+                      <p id="contact-subject-error" role="alert" className="text-xs text-red-700 dark:text-red-400">{errors.subject}</p>
                     )}
                   </div>
 
@@ -409,12 +448,14 @@ export function ContactContent() {
                       className="text-caption uppercase tracking-wider font-medium"
                       style={{ color: "var(--text-secondary)" }}
                     >
-                      {t.messageLabel} <span style={{ color: "var(--accent)" }}>*</span>
+                      {t.messageLabel} <span aria-hidden="true" style={{ color: "var(--accent)" }}>*</span>
                     </label>
                     <textarea
                       id="contact-message"
                       name="message"
                       required
+                      aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? "contact-message-error" : undefined}
                       maxLength={3000}
                       rows={6}
                       placeholder={t.messagePlaceholder}
@@ -422,17 +463,17 @@ export function ContactContent() {
                       className={`${inputClass} resize-none`}
                       style={{
                         background: "var(--bg)",
-                        borderColor: errors.message ? "#EF4444" : "var(--border)",
+                        borderColor: errors.message ? "#B91C1C" : "var(--border)",
                         color: "var(--text-primary)",
                       }}
                     />
                     {errors.message && (
-                      <p className="text-xs text-red-500">{errors.message}</p>
+                      <p id="contact-message-error" role="alert" className="text-xs text-red-700 dark:text-red-400">{errors.message}</p>
                     )}
                   </div>
 
                   {formState === "error" && (
-                    <p role="alert" className="text-body-sm text-red-500">
+                    <p role="alert" className="text-body-sm text-red-700 dark:text-red-400">
                       {t.errorMsg}
                     </p>
                   )}

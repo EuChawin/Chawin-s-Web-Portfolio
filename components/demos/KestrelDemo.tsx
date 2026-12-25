@@ -238,7 +238,7 @@ export function KestrelDemo() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div role="tablist" aria-label="Product feature views" className="lg:col-span-4 flex flex-col gap-3">
+              <div role="tablist" aria-orientation="vertical" aria-label="Product feature views" className="lg:col-span-4 flex flex-col gap-3">
                 {PREVIEW_TABS.map((tab) => {
                   const Icon = tab.icon;
                   const active = activeTab === tab.id;
@@ -373,7 +373,7 @@ export function KestrelDemo() {
                   type="button"
                   aria-pressed={billing === "monthly"}
                   onClick={() => setBilling("monthly")}
-                  className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+                  className={`px-4 min-h-[40px] rounded-md text-xs font-semibold transition-colors ${
                     billing === "monthly" ? "bg-white text-slate-950 shadow-sm" : "text-slate-600"
                   }`}
                 >
@@ -383,7 +383,7 @@ export function KestrelDemo() {
                   type="button"
                   aria-pressed={billing === "annual"}
                   onClick={() => setBilling("annual")}
-                  className={`px-4 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+                  className={`px-4 min-h-[40px] rounded-md text-xs font-semibold transition-colors ${
                     billing === "annual" ? "bg-white text-slate-950 shadow-sm" : "text-slate-600"
                   }`}
                 >

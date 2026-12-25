@@ -69,7 +69,7 @@ export function CertificationsList({ certifications }: { certifications: Certifi
               placeholder={isTh ? 'ค้นหาใบรับรองหรือสถาบัน...' : 'Search certifications or issuers...'}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border text-body-sm outline-none transition-all duration-150 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-lg border text-body-sm outline-none transition-all duration-150 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] placeholder:text-[var(--text-tertiary)]"
               style={{
                 background: 'var(--bg-surface)',
                 borderColor: 'var(--border)',
@@ -79,14 +79,15 @@ export function CertificationsList({ certifications }: { certifications: Certifi
           </div>
 
           {issuerFilters.length > 2 && (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2" role="group" aria-label={isTh ? 'กรองตามสถาบัน' : 'Filter by issuer'}>
               {issuerFilters.map(({ key, count }) => (
                 <button
                   key={key}
                   type="button"
+                  aria-pressed={activeIssuer === key}
                   onClick={() => setActiveIssuer(key)}
                   className={cn(
-                    'px-3.5 py-1.5 rounded-full text-body-sm font-medium border transition-colors duration-150 inline-flex items-center gap-2',
+                    'px-3.5 min-h-[40px] rounded-full text-body-sm font-medium border transition-colors duration-150 inline-flex items-center gap-2',
                     activeIssuer === key
                       ? 'border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]'
                       : 'border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--text-primary)]'

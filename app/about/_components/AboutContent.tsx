@@ -196,6 +196,36 @@ export function AboutContent() {
           </div>
         </div>
 
+        {/* Explore More */}
+        <div className="mb-12">
+          <p className="section-label mb-4">
+            {lang === "th" ? "ดูข้อมูลเพิ่มเติม" : "Explore More"}
+          </p>
+          <div className="flex flex-wrap gap-2.5">
+            {[
+              { href: "/skills", label: lang === "th" ? "ทักษะ" : "Skills" },
+              { href: "/activities", label: lang === "th" ? "กิจกรรม" : "Activities" },
+              { href: "/certifications", label: lang === "th" ? "ใบรับรอง" : "Certifications" },
+              { href: "/recommendations", label: lang === "th" ? "จดหมายรับรอง" : "Recommendations" },
+              { href: "/achievements", label: lang === "th" ? "รางวัลและความสำเร็จ" : "Achievements" },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="inline-flex items-center gap-1.5 px-4 min-h-[40px] rounded-full border text-body-sm font-medium transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                style={{
+                  background: "var(--bg-surface)",
+                  borderColor: "var(--border)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <span>{item.label}</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* CTA */}
         <div className="pt-12 border-t" style={{ borderColor: "var(--border)" }}>
           <p className="text-body-lg mb-6" style={{ color: "var(--text-secondary)" }}>

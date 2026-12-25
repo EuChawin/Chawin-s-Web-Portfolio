@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
 import { STUDIO_DEMOS, getDemoCopy, type DemoCategory } from "@/lib/studio/demos";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -103,9 +103,9 @@ export function DemosShowcaseContent() {
           {t.disclaimer}
         </p>
 
-        {/* Filter pills */}
+        {/* Filter pills — single horizontal scroll row on mobile so first demo stays higher */}
         <div
-          className="flex flex-wrap gap-2 mb-12 pb-6 border-b"
+          className="flex flex-nowrap overflow-x-auto md:flex-wrap gap-2 mb-10 pb-4 border-b"
           style={{ borderColor: "var(--border)" }}
           role="group"
           aria-label="Filter demonstrations"
@@ -127,7 +127,7 @@ export function DemosShowcaseContent() {
                 aria-pressed={active}
                 onClick={() => setFilter(tab.id)}
                 className={cn(
-                  "px-4 py-1.5 rounded-full text-body-sm font-medium border transition-colors",
+                  "px-4 min-h-[40px] rounded-full text-body-sm font-medium border transition-colors whitespace-nowrap shrink-0",
                   active
                     ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
                     : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--text-primary)]"
@@ -260,9 +260,9 @@ export function DemosShowcaseContent() {
                       className="flex flex-wrap items-center gap-3 pt-5 border-t"
                       style={{ borderColor: "var(--border)" }}
                     >
-                      <Link href={demo.route} className="btn-primary text-sm">
+                      <Link href={demo.route} className="btn-primary text-sm min-h-[44px]">
                         {t.openDemo}
-                        <ArrowUpRight size={14} />
+                        <ArrowRight size={14} aria-hidden="true" />
                       </Link>
                       <Link href={demo.startUrl} className="btn-ghost text-sm">
                         {t.requestSimilar}

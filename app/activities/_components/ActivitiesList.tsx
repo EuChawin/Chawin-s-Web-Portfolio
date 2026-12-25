@@ -105,7 +105,7 @@ export function ActivitiesList({ initialActivities }: { initialActivities: Activ
               placeholder={isTh ? "ค้นหากิจกรรมหรือองค์กร..." : "Search activities or organizations..."}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg border text-body-sm outline-none transition-all duration-200 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-lg border text-body-sm outline-none transition-all duration-200 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] placeholder:text-[var(--text-tertiary)]"
               style={{
                 background: "var(--bg-surface)",
                 borderColor: "var(--border)",
@@ -114,15 +114,17 @@ export function ActivitiesList({ initialActivities }: { initialActivities: Activ
             />
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={isTh ? "กรองตามหมวดหมู่" : "Filter by category"}>
             {categoryCounts.map(({ key, label, count }) => {
               const Icon = key === "All" ? null : getCategoryMeta(key).Icon;
               return (
                 <button
                   key={key}
+                  type="button"
+                  aria-pressed={activeCategory === key}
                   onClick={() => setActiveCategory(key)}
                   className={cn(
-                    "px-4 py-1.5 rounded-full text-body-sm font-medium border transition-all duration-200 inline-flex items-center gap-2",
+                    "px-4 min-h-[40px] rounded-full text-body-sm font-medium border transition-all duration-200 inline-flex items-center gap-2",
                     activeCategory === key
                       ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
                       : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--text-primary)]"
@@ -143,8 +145,8 @@ export function ActivitiesList({ initialActivities }: { initialActivities: Activ
         <div className="mb-14">
           <Reveal>
             <div className="flex items-center gap-2 mb-6">
-              <Sparkles size={14} style={{ color: "var(--accent)" }} />
-              <p className="section-label">{isTh ? "ไฮไลต์เด่น" : "Featured Highlights"}</p>
+              <Sparkles size={14} aria-hidden="true" style={{ color: "var(--accent)" }} />
+              <h2 className="section-label">{isTh ? "ไฮไลต์เด่น" : "Featured Highlights"}</h2>
             </div>
           </Reveal>
           <StaggerChildren className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
@@ -162,7 +164,7 @@ export function ActivitiesList({ initialActivities }: { initialActivities: Activ
         <div>
           {featured.length > 0 && (
             <Reveal>
-              <p className="section-label mb-6">{isTh ? "ประสบการณ์ทั้งหมด" : "All Experiences"}</p>
+              <h2 className="section-label mb-6">{isTh ? "ประสบการณ์ทั้งหมด" : "All Experiences"}</h2>
             </Reveal>
           )}
           <StaggerChildren className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
@@ -279,6 +281,8 @@ function FeaturedActivityCard({ activity }: { activity: Activity }) {
             {isLongDesc && (
               <button
                 type="button"
+                aria-expanded={expanded}
+                aria-label={`${expanded ? (isTh ? "ย่อลง" : "Show less") : (isTh ? "อ่านเพิ่มเติม" : "Read more")}: ${activity.title}`}
                 onClick={() => setExpanded((prev) => !prev)}
                 className="mt-1.5 text-xs font-medium text-[var(--accent)] hover:opacity-75 transition-opacity"
               >
@@ -409,6 +413,8 @@ function ActivityCard({
             {isLongDesc && (
               <button
                 type="button"
+                aria-expanded={expanded}
+                aria-label={`${expanded ? (isTh ? "ย่อลง" : "Show less") : (isTh ? "อ่านเพิ่มเติม" : "Read more")}: ${activity.title}`}
                 onClick={() => setExpanded((prev) => !prev)}
                 className="self-start mt-2 text-xs font-medium text-[var(--accent)] hover:opacity-75 transition-opacity"
               >

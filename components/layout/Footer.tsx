@@ -59,7 +59,9 @@ export function Footer() {
       links: [
         { href: "/activities", label: t.links.activities },
         { href: "/skills", label: t.links.skills },
+        { href: "/achievements", label: t.links.achievements },
         { href: "/certifications", label: t.links.certifications },
+        { href: "/recommendations", label: t.links.recommendations },
         { href: "/resume", label: t.links.resume },
       ],
     },
@@ -78,7 +80,7 @@ export function Footer() {
           <div className="max-w-xs">
             <Link
               href={isStudio ? "/studio" : "/"}
-              className="font-serif text-2xl"
+              className="font-serif text-2xl inline-block py-1"
               style={{ color: "var(--text-primary)" }}
             >
               {isStudio ? "Studio Chawin" : "Chawin"}
@@ -105,7 +107,7 @@ export function Footer() {
                     color: "var(--text-secondary)",
                   }}
                 >
-                  <Icon size={15} />
+                  <Icon size={15} aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -113,14 +115,14 @@ export function Footer() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 md:gap-14">
             {footerGroups.map((group) => (
-              <div key={group.heading}>
+              <nav key={group.heading} aria-label={group.heading}>
                 <p className="section-label mb-3.5">{group.heading}</p>
-                <ul className="flex flex-col gap-2.5">
+                <ul className="flex flex-col gap-1">
                   {group.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-body-sm transition-colors duration-150 hover:text-[var(--text-primary)]"
+                        className="inline-block py-1.5 text-body-sm transition-colors duration-150 hover:text-[var(--text-primary)]"
                         style={{ color: "var(--text-secondary)" }}
                       >
                         {link.label}
@@ -128,7 +130,7 @@ export function Footer() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </nav>
             ))}
           </div>
         </div>
@@ -136,10 +138,8 @@ export function Footer() {
         <div className="divider mb-6" />
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-caption" style={{ color: "var(--text-tertiary)" }}>
-          <p>
-            © {year} {STUDIO_CONFIG.founderName} · {STUDIO_CONFIG.name}
-          </p>
-          <p>{STUDIO_CONFIG.location}</p>
+          <p>{t.copyright.replace("{year}", String(year))}</p>
+          <p>{t.tagline}</p>
         </div>
       </div>
     </footer>

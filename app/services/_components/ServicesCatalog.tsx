@@ -57,9 +57,12 @@ export function ServicesCatalog() {
             <ArrowRight size={14} />
           </Link>
         </div>
-        <div className="flex flex-wrap items-center justify-end gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+          <p className="text-caption max-w-xl" style={{ color: "var(--text-tertiary)" }}>
+            {t.pricingMarketNote}
+          </p>
           <div
-            className="inline-flex items-center p-1 rounded-full border"
+            className="inline-flex items-center p-1 rounded-full border self-start sm:self-auto"
             style={{ background: "var(--bg-surface)", borderColor: "var(--border)" }}
             role="group"
             aria-label={t.currencyLabel}
@@ -77,7 +80,7 @@ export function ServicesCatalog() {
                 aria-pressed={currency === opt.id}
                 onClick={() => handleCurrencyChange(opt.id)}
                 className={cn(
-                  "px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors",
+                  "px-3.5 min-h-[40px] rounded-full text-xs font-medium transition-colors whitespace-nowrap",
                   currency === opt.id
                     ? "text-white"
                     : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"

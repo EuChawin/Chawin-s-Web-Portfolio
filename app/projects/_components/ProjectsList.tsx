@@ -113,7 +113,7 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
                 placeholder={t.searchPlaceholder}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-lg border text-body-sm outline-none transition-all duration-200 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]"
+                className="w-full pl-10 pr-4 py-2.5 min-h-[44px] rounded-lg border text-body-sm outline-none transition-all duration-200 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)] placeholder:text-[var(--text-tertiary)]"
                 style={{
                   background: "var(--bg-surface)",
                   borderColor: "var(--border)",
@@ -144,13 +144,13 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
           </div>
 
           {allTags.length > 0 && (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-nowrap overflow-x-auto md:flex-wrap gap-2 pb-1">
               <button
                 type="button"
                 aria-pressed={activeTag === "All"}
                 onClick={() => setActiveTag("All")}
                 className={cn(
-                  "px-3 py-1 rounded-full text-caption font-medium border transition-colors",
+                  "px-3 min-h-[38px] rounded-full text-caption font-medium border transition-colors whitespace-nowrap shrink-0",
                   activeTag === "All"
                     ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
                     : "border-[var(--border)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
@@ -165,7 +165,7 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
                   aria-pressed={activeTag === tag}
                   onClick={() => setActiveTag(tag)}
                   className={cn(
-                    "px-3 py-1 rounded-full text-caption font-medium border transition-colors",
+                    "px-3 min-h-[38px] rounded-full text-caption font-medium border transition-colors whitespace-nowrap shrink-0",
                     activeTag === tag
                       ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--accent-muted)]"
                       : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--accent)]/60 hover:text-[var(--text-primary)]"
@@ -179,7 +179,7 @@ export function ProjectsList({ initialProjects }: { initialProjects: Project[] }
                   type="button"
                   aria-expanded={showAllTags}
                   onClick={() => setShowAllTags((prev) => !prev)}
-                  className="px-3 py-1 rounded-full text-caption font-medium border border-dashed transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                  className="px-3 min-h-[38px] rounded-full text-caption font-medium border border-dashed transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] whitespace-nowrap shrink-0"
                   style={{
                     borderColor: "var(--border)",
                     color: "var(--text-tertiary)",
@@ -431,12 +431,12 @@ function ProjectGridCard({ project }: { project: Project }) {
               )}
             </div>
           </div>
-          <h3
+          <h2
             className="font-serif text-h3 leading-snug mb-2 group-hover:text-[var(--accent)] transition-colors"
             style={{ color: "var(--text-primary)" }}
           >
             {project.title}
-          </h3>
+          </h2>
           <p
             className="text-body-sm mb-5 line-clamp-2 flex-1"
             style={{ color: "var(--text-secondary)", lineHeight: "1.65" }}
@@ -485,10 +485,10 @@ function ProjectActionLinks({ project }: { project: Project }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${project.title} on GitHub`}
-          className="flex items-center justify-center w-8 h-8 rounded-md transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]"
+          className="flex items-center justify-center w-10 h-10 rounded-md transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]"
           style={{ color: "var(--text-tertiary)" }}
         >
-          <Github size={14} />
+          <Github size={15} aria-hidden="true" />
         </a>
       )}
       {project.demo_url && (
@@ -497,10 +497,10 @@ function ProjectActionLinks({ project }: { project: Project }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${project.title} live demo`}
-          className="flex items-center justify-center w-8 h-8 rounded-md transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]"
+          className="flex items-center justify-center w-10 h-10 rounded-md transition-colors hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]"
           style={{ color: "var(--text-tertiary)" }}
         >
-          <ExternalLink size={14} />
+          <ExternalLink size={15} aria-hidden="true" />
         </a>
       )}
     </div>

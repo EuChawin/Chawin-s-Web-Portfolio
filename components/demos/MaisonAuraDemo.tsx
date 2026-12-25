@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -163,6 +163,15 @@ export function MaisonAuraDemo() {
   const [guestNotes, setGuestNotes] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   const handleChooseTreatment = (name: string) => {
     setSelectedTreatment(name);
     setSubmitted(false);
@@ -200,14 +209,14 @@ export function MaisonAuraDemo() {
         }}
       >
         <div className="max-w-6xl mx-auto px-5 md:px-10 h-16 md:h-20 flex items-center justify-between gap-4">
-          <div className="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em]" style={{ color: "#6E655D" }}>
+          <nav aria-label="Maison Aura navigation" className="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em]" style={{ color: "#5C544D" }}>
             <a href="#treatments" className="hover:text-[#23201E] transition-colors">
               Treatments
             </a>
             <a href="#pricing" className="hover:text-[#23201E] transition-colors">
               Pricing
             </a>
-          </div>
+          </nav>
 
           <a
             href="#top"
@@ -221,7 +230,7 @@ export function MaisonAuraDemo() {
           </a>
 
           <div className="flex items-center gap-6">
-            <div className="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em]" style={{ color: "#6E655D" }}>
+            <nav aria-label="Maison Aura actions" className="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em]" style={{ color: "#5C544D" }}>
               <a href="#team" className="hover:text-[#23201E] transition-colors">
                 Team
               </a>
@@ -232,16 +241,17 @@ export function MaisonAuraDemo() {
               >
                 Enquire
               </a>
-            </div>
+            </nav>
 
             <button
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="md:hidden w-9 h-9 rounded-full border flex items-center justify-center"
+              className="md:hidden w-10 h-10 rounded-full border flex items-center justify-center"
               style={{ borderColor: "#CFC4B7", color: "#23201E" }}
             >
-              {mobileOpen ? <X size={16} /> : <MenuIcon size={16} />}
+              {mobileOpen ? <X size={16} aria-hidden="true" /> : <MenuIcon size={16} aria-hidden="true" />}
             </button>
           </div>
         </div>
@@ -327,7 +337,7 @@ export function MaisonAuraDemo() {
         <div className="text-center max-w-2xl mx-auto mb-14">
           <p
             className="text-[11px] uppercase tracking-[0.22em] mb-3"
-            style={{ color: "#8A715C" }}
+            style={{ color: "#6B5644" }}
           >
             Signature Rituals
           </p>
@@ -350,7 +360,7 @@ export function MaisonAuraDemo() {
               style={{ backgroundColor: "#FFFFFF", borderColor: "#E5DDD3" }}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.12em] mb-3" style={{ color: "#8A715C" }}>
+                <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.12em] mb-3" style={{ color: "#6B5644" }}>
                   <span className="inline-flex items-center gap-1.5">
                     <Clock size={12} />
                     {item.duration}
@@ -376,7 +386,7 @@ export function MaisonAuraDemo() {
                 type="button"
                 onClick={() => handleChooseTreatment(item.name)}
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.14em] font-medium self-start hover:opacity-70 transition-opacity"
-                style={{ color: "#8A715C" }}
+                style={{ color: "#6B5644" }}
               >
                 Enquire for this ritual <ArrowRight size={12} />
               </button>
@@ -395,7 +405,7 @@ export function MaisonAuraDemo() {
           <div className="text-center mb-10">
             <p
               className="text-[11px] uppercase tracking-[0.22em] mb-3"
-              style={{ color: "#8A715C" }}
+              style={{ color: "#6B5644" }}
             >
               Menu &amp; Pricing
             </p>
@@ -470,7 +480,7 @@ export function MaisonAuraDemo() {
                     type="button"
                     onClick={() => handleChooseTreatment(row.name)}
                     className="px-4 py-1.5 rounded-full border text-[11px] uppercase tracking-[0.12em] transition-colors hover:bg-[#23201E] hover:text-[#F7F3EE]"
-                    style={{ borderColor: "#8A715C", color: "#23201E" }}
+                    style={{ borderColor: "#6B5644", color: "#23201E" }}
                   >
                     Enquire
                   </button>
@@ -478,7 +488,7 @@ export function MaisonAuraDemo() {
               </div>
             ))}
           </div>
-          <p className="text-center text-xs mt-6" style={{ color: "#7D7369" }}>
+          <p className="text-center text-xs mt-6" style={{ color: "#6B5644" }}>
             Sample prices shown for concept demonstration. No real charges or bookings occur here.
           </p>
         </div>
@@ -500,7 +510,7 @@ export function MaisonAuraDemo() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="text-xs uppercase tracking-[0.14em]" style={{ color: "#8A715C" }}>
+            <figcaption className="text-xs uppercase tracking-[0.14em]" style={{ color: "#6B5644" }}>
               Botanical Oils &amp; Warm Steam Rituals
             </figcaption>
           </figure>
@@ -517,7 +527,7 @@ export function MaisonAuraDemo() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="text-xs uppercase tracking-[0.14em]" style={{ color: "#8A715C" }}>
+            <figcaption className="text-xs uppercase tracking-[0.14em]" style={{ color: "#6B5644" }}>
               Quiet Styling Lounge · Private Suites
             </figcaption>
           </figure>
@@ -534,7 +544,7 @@ export function MaisonAuraDemo() {
           <div className="text-center max-w-xl mx-auto mb-12">
             <p
               className="text-[11px] uppercase tracking-[0.22em] mb-3"
-              style={{ color: "#8A715C" }}
+              style={{ color: "#6B5644" }}
             >
               The Team
             </p>
@@ -547,7 +557,7 @@ export function MaisonAuraDemo() {
             >
               Our Specialists
             </h2>
-            <p className="text-xs" style={{ color: "#8A7E73" }}>
+            <p className="text-xs" style={{ color: "#6B5644" }}>
               Quiet hands, clinical training, and unhurried attention at every appointment.
             </p>
           </div>
@@ -581,7 +591,7 @@ export function MaisonAuraDemo() {
                 </h3>
                 <p
                   className="text-[11px] uppercase tracking-[0.14em] mb-3"
-                  style={{ color: "#8A715C" }}
+                  style={{ color: "#6B5644" }}
                 >
                   {member.role}
                 </p>
@@ -600,7 +610,7 @@ export function MaisonAuraDemo() {
           <div className="lg:col-span-5 space-y-5">
             <p
               className="text-[11px] uppercase tracking-[0.22em]"
-              style={{ color: "#8A715C" }}
+              style={{ color: "#6B5644" }}
             >
               Booking Enquiry
             </p>
@@ -619,15 +629,15 @@ export function MaisonAuraDemo() {
 
             <div className="pt-4 space-y-3 text-sm" style={{ color: "#5C544D" }}>
               <p className="flex items-start gap-2.5">
-                <MapPin size={16} className="shrink-0 mt-0.5" style={{ color: "#8A715C" }} />
+                <MapPin size={16} className="shrink-0 mt-0.5" style={{ color: "#6B5644" }} />
                 <span>88 Thonglor Soi 10, Watthana, Bangkok</span>
               </p>
               <p className="flex items-start gap-2.5">
-                <Clock size={16} className="shrink-0 mt-0.5" style={{ color: "#8A715C" }} />
+                <Clock size={16} className="shrink-0 mt-0.5" style={{ color: "#6B5644" }} />
                 <span>Tue – Sun · 10:00 – 20:00 (Closed Mondays)</span>
               </p>
               <p className="flex items-start gap-2.5">
-                <Sparkles size={16} className="shrink-0 mt-0.5" style={{ color: "#8A715C" }} />
+                <Sparkles size={16} className="shrink-0 mt-0.5" style={{ color: "#6B5644" }} />
                 <span>Complimentary herbal tea served prior to every visit</span>
               </p>
             </div>
@@ -686,7 +696,7 @@ export function MaisonAuraDemo() {
                       id="aura-treatment"
                       value={selectedTreatment}
                       onChange={(e) => setSelectedTreatment(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#8A715C]"
+                      className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#6B5644] placeholder:text-[#6E655D]"
                       style={{ backgroundColor: "#F7F3EE", borderColor: "#DBD2C7", color: "#23201E" }}
                     >
                       {[...PRICING_DATA.headspa, ...PRICING_DATA.hair, ...PRICING_DATA.addons].map(
@@ -714,7 +724,7 @@ export function MaisonAuraDemo() {
                           type="date"
                           value={preferredDate}
                           onChange={(e) => setPreferredDate(e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#8A715C]"
+                          className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#6B5644] placeholder:text-[#6E655D]"
                           style={{ backgroundColor: "#F7F3EE", borderColor: "#DBD2C7", color: "#23201E" }}
                         />
                         <Calendar
@@ -767,7 +777,7 @@ export function MaisonAuraDemo() {
                         placeholder="Maya Lee"
                         value={guestName}
                         onChange={(e) => setGuestName(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#8A715C]"
+                        className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#6B5644] placeholder:text-[#6E655D]"
                         style={{ backgroundColor: "#F7F3EE", borderColor: "#DBD2C7", color: "#23201E" }}
                       />
                     </div>
@@ -785,7 +795,7 @@ export function MaisonAuraDemo() {
                         placeholder="@yourline or 08x-xxx-xxxx"
                         value={guestContact}
                         onChange={(e) => setGuestContact(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#8A715C]"
+                        className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#6B5644] placeholder:text-[#6E655D]"
                         style={{ backgroundColor: "#F7F3EE", borderColor: "#DBD2C7", color: "#23201E" }}
                       />
                     </div>
@@ -805,12 +815,12 @@ export function MaisonAuraDemo() {
                       value={guestNotes}
                       onChange={(e) => setGuestNotes(e.target.value)}
                       placeholder="Scalp sensitivities, preferred aroma, or questions..."
-                      className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#8A715C] resize-y"
+                      className="w-full px-4 py-2.5 rounded-xl border text-sm outline-none focus:border-[#6B5644] placeholder:text-[#6E655D] resize-y"
                       style={{ backgroundColor: "#F7F3EE", borderColor: "#DBD2C7", color: "#23201E" }}
                     />
                   </div>
 
-                  {formError && <p className="text-xs text-red-600">{formError}</p>}
+                  {formError && <p role="alert" className="text-xs text-red-700">{formError}</p>}
 
                   <button
                     type="submit"
@@ -819,7 +829,7 @@ export function MaisonAuraDemo() {
                   >
                     Submit Booking Enquiry (Demo)
                   </button>
-                  <p className="text-[11px] text-center" style={{ color: "#8A7E73" }}>
+                  <p className="text-[11px] text-center" style={{ color: "#6B5644" }}>
                     Simulated concept form — no live reservation or payment is processed.
                   </p>
                 </form>

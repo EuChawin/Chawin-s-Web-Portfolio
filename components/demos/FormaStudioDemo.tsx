@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Menu as MenuIcon, X } from "lucide-react";
@@ -138,6 +138,38 @@ export function FormaStudioDemo() {
   const [enquiryScope, setEnquiryScope] = useState("");
   const [enquiryError, setEnquiryError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const modalTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+        modalTriggerRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [selectedProject]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
+  const closeModal = () => {
+    setSelectedProject(null);
+    modalTriggerRef.current?.focus();
+  };
 
   const visibleProjects =
     filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
@@ -211,6 +243,7 @@ export function FormaStudioDemo() {
             <button
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
               className="lg:hidden w-10 h-10 border flex items-center justify-center"
               style={{ borderColor: "#C8C8C0", color: "#141413" }}
@@ -325,7 +358,7 @@ export function FormaStudioDemo() {
           </div>
 
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter projects"
             className="flex flex-wrap gap-2"
             style={{ fontFamily: "'JetBrains Mono', monospace" }}
@@ -343,10 +376,9 @@ export function FormaStudioDemo() {
                 <button
                   key={tab.id}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onClick={() => setFilter(tab.id)}
-                  className="px-4 py-1.5 text-[11px] uppercase tracking-[0.1em] border transition-colors"
+                  className="px-4 min-h-[38px] text-[11px] uppercase tracking-[0.1em] border transition-colors"
                   style={
                     active
                       ? { backgroundColor: "#141413", borderColor: "#141413", color: "#F6F6F3" }
@@ -365,13 +397,17 @@ export function FormaStudioDemo() {
             <article key={proj.id} className="group flex flex-col border bg-white" style={{ borderColor: "#DDDDD6" }}>
               <button
                 type="button"
-                onClick={() => setSelectedProject(proj)}
+                aria-label={`Open project sheet for ${proj.title}`}
+                onClick={(e) => {
+                  modalTriggerRef.current = e.currentTarget;
+                  setSelectedProject(proj);
+                }}
                 className="relative aspect-[4/3] w-full overflow-hidden block text-left"
                 style={{ backgroundColor: "#E7E7E2" }}
               >
                 <Image
                   src={proj.image}
-                  alt={proj.title}
+                  alt=""
                   fill
                   sizes="(max-width: 1024px) 100vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -611,7 +647,7 @@ export function FormaStudioDemo() {
                       className="w-full px-4 py-2.5 bg-[#141413] border border-white/20 text-sm text-white outline-none focus:border-white resize-y"
                     />
                   </div>
-                  {enquiryError && <p className="text-xs text-red-400">{enquiryError}</p>}
+                  {enquiryError && <p role="alert" className="text-xs text-red-400">{enquiryError}</p>}
                   <button
                     type="submit"
                     className="w-full py-3 bg-[#F6F6F3] text-[#141413] text-xs uppercase tracking-[0.12em] font-semibold hover:opacity-90 transition-opacity"
@@ -665,9 +701,8 @@ export function FormaStudioDemo() {
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
-          aria-label={selectedProject.title}
-          onClick={() => setSelectedProject(null)}
-          onKeyDown={(e) => { if (e.key === "Escape") setSelectedProject(null); }}
+          aria-labelledby="forma-modal-title"
+          onClick={closeModal}
         >
           <div
             className="w-full max-w-2xl max-h-[90vh] overflow-y-auto border shadow-2xl"
@@ -684,11 +719,12 @@ export function FormaStudioDemo() {
               />
               <button
                 type="button"
+                autoFocus
                 aria-label="Close project sheet"
-                onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 w-9 h-9 bg-[#141413] text-[#F6F6F3] flex items-center justify-center hover:opacity-85"
+                onClick={closeModal}
+                className="absolute top-4 right-4 w-10 h-10 bg-[#141413] text-[#F6F6F3] flex items-center justify-center hover:opacity-85"
               >
-                <X size={16} />
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
 
@@ -700,9 +736,9 @@ export function FormaStudioDemo() {
                 >
                   {selectedProject.code} · {selectedProject.categoryLabel} · {selectedProject.year}
                 </p>
-                <h3 className="text-3xl font-medium tracking-[-0.02em]">
+                <h2 id="forma-modal-title" className="text-3xl font-medium tracking-[-0.02em]">
                   {selectedProject.title}
-                </h3>
+                </h2>
               </div>
 
               <div className="grid grid-cols-3 gap-4 py-4 border-t border-b text-xs" style={{ borderColor: "#D8D8D0" }}>
@@ -755,8 +791,8 @@ export function FormaStudioDemo() {
               <div className="flex justify-end pt-4 border-t" style={{ borderColor: "#D8D8D0" }}>
                 <button
                   type="button"
-                  onClick={() => setSelectedProject(null)}
-                  className="px-5 py-2 text-xs uppercase tracking-[0.1em] font-medium"
+                  onClick={closeModal}
+                  className="px-5 py-2 min-h-[40px] text-xs uppercase tracking-[0.1em] font-medium"
                   style={{ backgroundColor: "#141413", color: "#F6F6F3" }}
                 >
                   Close Sheet

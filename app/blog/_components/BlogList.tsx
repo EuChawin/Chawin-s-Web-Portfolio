@@ -79,7 +79,7 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  <span className="text-6xl opacity-20">✍</span>
+                  <span className="text-6xl opacity-20" aria-hidden="true">✍</span>
                 )}
               </div>
               <div className="p-8 md:p-10 flex flex-col justify-center">
@@ -173,7 +173,7 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  <span className="text-4xl opacity-20">✍</span>
+                  <span className="text-4xl opacity-20" aria-hidden="true">✍</span>
                 )}
               </div>
               <div className="p-6 flex flex-col flex-1">
@@ -186,12 +186,12 @@ export function BlogList({ initialPosts }: { initialPosts: BlogPost[] }) {
                     <Clock size={11} /> {post.reading_time_minutes} {t.min}
                   </span>
                 </div>
-                <h3
+                <h2
                   className="font-serif text-h3 mb-2 group-hover:text-[var(--accent)] transition-colors"
                   style={{ color: "var(--text-primary)" }}
                 >
                   {post.title}
-                </h3>
+                </h2>
                 <p
                   className="text-body-sm mb-4 line-clamp-3"
                   style={{ color: "var(--text-secondary)", lineHeight: "1.65" }}

@@ -281,6 +281,15 @@ export function MorrowCafeDemo() {
     return () => window.removeEventListener("keydown", onKey);
   }, [lineModalOpen]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
+
   return (
     <div
       lang={cafeLang}
@@ -336,7 +345,7 @@ export function MorrowCafeDemo() {
                   type="button"
                   aria-pressed={cafeLang === code}
                   onClick={() => setCafeLang(code)}
-                  className="px-2.5 py-1 rounded-full transition-colors"
+                  className="px-3 py-1.5 min-h-[34px] rounded-full transition-colors"
                   style={
                     cafeLang === code
                       ? { backgroundColor: "#3B5241", color: "#F7F3EC" }
@@ -361,6 +370,7 @@ export function MorrowCafeDemo() {
             <button
               type="button"
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
               onClick={() => setMobileOpen((prev) => !prev)}
               className="md:hidden w-10 h-10 rounded-full border flex items-center justify-center"
               style={{ borderColor: "#CFC4B3", color: "#231B16" }}
@@ -532,7 +542,7 @@ export function MorrowCafeDemo() {
             <div
               role="tablist"
               aria-label="Menu categories"
-              className="inline-flex flex-wrap p-1 rounded-full border gap-1"
+              className="inline-flex flex-wrap p-1.5 rounded-2xl md:rounded-full border gap-1 self-start"
               style={{ backgroundColor: "#EFE9DE", borderColor: "#D6CBB8" }}
             >
               {t.tabs.map((tab) => {
@@ -546,7 +556,7 @@ export function MorrowCafeDemo() {
                     aria-selected={active}
                     aria-controls={`morrow-panel-${tab.id}`}
                     onClick={() => setActiveTab(tab.id)}
-                    className="px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors"
+                    className="px-4 py-2 min-h-[40px] rounded-xl md:rounded-full text-xs sm:text-sm font-medium transition-colors"
                     style={
                       active
                         ? { backgroundColor: "#3B5241", color: "#F7F3EC" }

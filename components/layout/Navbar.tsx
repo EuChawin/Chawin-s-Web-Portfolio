@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { LanguageToggle } from "@/components/ui/LanguageToggle";
 import { STUDIO_CONFIG } from "@/lib/studio/data";
@@ -29,6 +29,9 @@ export function Navbar() {
   const { lang } = useLanguage();
   const t = getTranslations(lang).nav;
   const isStudio = isStudioPathname(pathname);
+  const moreButtonRef = useRef<HTMLButtonElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const drawerCloseRef = useRef<HTMLButtonElement | null>(null);
 
   const portfolioPrimaryLinks = [
     { href: "/projects", label: t.projects },
@@ -50,7 +53,7 @@ export function Navbar() {
   const studioPrimaryLinks = [
     { href: "/demos", label: t.demos },
     { href: "/services", label: t.services },
-    { href: "/studio#work", label: lang === "th" ? "ผลงาน" : "Work" },
+    { href: "/studio#work", label: t.engineering },
     { href: "/about", label: lang === "th" ? "ผู้ก่อตั้ง" : "Founder" },
   ];
 
@@ -69,15 +72,27 @@ export function Navbar() {
   }, [pathname]);
 
   useEffect(() => {
+    if (menuOpen) {
+      drawerCloseRef.current?.focus();
+    }
+  }, [menuOpen]);
+
+  useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMenuOpen(false);
-        setMoreOpen(false);
+        if (moreOpen) {
+          setMoreOpen(false);
+          moreButtonRef.current?.focus();
+        }
+        if (menuOpen) {
+          setMenuOpen(false);
+          menuButtonRef.current?.focus();
+        }
       }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, []);
+  }, [menuOpen, moreOpen]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -95,6 +110,71 @@ export function Navbar() {
 
   const navLinkPad = lang === "th" ? "px-2.5 xl:px-3.5" : "px-3 xl:px-3.5";
 
+  const studioDrawerSection = (
+    <div>
+      <p className="section-label mb-3">Studio Chawin</p>
+      <div className="flex flex-col gap-1">
+        {[
+          { href: "/studio", label: t.studio },
+          { href: "/demos", label: t.demos },
+          { href: "/services", label: t.services },
+        ].map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={isLinkActive(link.href) ? "page" : undefined}
+            className={cn(
+              "font-serif text-[1.7rem] leading-snug py-1.5 min-h-[44px] flex items-center transition-colors hover:text-[var(--accent)]",
+              isLinkActive(link.href)
+                ? "text-[var(--accent)]"
+                : "text-[var(--text-primary)]"
+            )}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+
+  const portfolioDrawerSection = (
+    <div>
+      <p className="section-label mb-3">
+        {lang === "th" ? "พอร์ตโฟลิโอส่วนตัว" : "Personal Portfolio"}
+      </p>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+        {[
+          { href: "/", label: lang === "th" ? "หน้าแรก" : "Home" },
+          { href: "/projects", label: t.projects },
+          { href: "/about", label: t.about },
+          { href: "/blog", label: t.blog },
+          { href: "/activities", label: t.activities },
+          { href: "/skills", label: t.skills },
+          { href: "/achievements", label: t.achievements },
+          { href: "/certifications", label: t.certifications },
+          { href: "/recommendations", label: t.recommendations },
+          { href: "/gallery", label: lang === "th" ? "แกลเลอรี" : "Gallery" },
+          { href: "/resume", label: t.resume },
+          { href: "/contact", label: t.contact },
+        ].map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={isLinkActive(link.href) ? "page" : undefined}
+            className={cn(
+              "text-body min-h-[42px] flex items-center transition-colors hover:text-[var(--text-primary)]",
+              isLinkActive(link.href)
+                ? "text-[var(--accent)] font-medium"
+                : "text-[var(--text-secondary)]"
+            )}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+
   return (
     <>
       <header
@@ -110,7 +190,7 @@ export function Navbar() {
           {/* Context-aware Brand Wordmark */}
           <Link
             href={isStudio ? "/studio" : "/"}
-            className="font-serif text-[1.2rem] font-normal tracking-tight transition-opacity hover:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm whitespace-nowrap shrink-0"
+            className="font-serif text-[1.2rem] font-normal tracking-tight py-2 transition-opacity hover:opacity-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] rounded-sm whitespace-nowrap shrink-0"
             style={{ color: "var(--text-primary)" }}
           >
             {isStudio ? (
@@ -124,7 +204,7 @@ export function Navbar() {
             )}
           </Link>
 
-          {/* Desktop Navigation — collapses at < 1024px (lg) to eliminate 768px tablet clipping */}
+          {/* Desktop Navigation — collapses at < 1024px (lg) */}
           <div className="hidden lg:flex items-center gap-0.5 min-w-0">
             {isStudio ? (
               <>
@@ -152,7 +232,7 @@ export function Navbar() {
                   )}
                 >
                   <span>{lang === "th" ? "พอร์ตส่วนตัว" : "Portfolio"}</span>
-                  <ArrowUpRight size={13} />
+                  <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               </>
             ) : (
@@ -174,13 +254,14 @@ export function Navbar() {
                   </Link>
                 ))}
 
-                {/* More dropdown */}
+                {/* More disclosure dropdown */}
                 <div className="relative">
                   <button
+                    ref={moreButtonRef}
                     type="button"
                     onClick={() => setMoreOpen(!moreOpen)}
                     aria-expanded={moreOpen}
-                    aria-haspopup="menu"
+                    aria-controls="nav-more-panel"
                     className={cn(
                       "py-2 rounded-md text-body-sm font-medium transition-colors duration-150 inline-flex items-center gap-1 whitespace-nowrap",
                       navLinkPad,
@@ -192,6 +273,7 @@ export function Navbar() {
                     <span>{t.more}</span>
                     <ChevronDown
                       size={14}
+                      aria-hidden="true"
                       className={cn(
                         "transition-transform duration-200 opacity-70",
                         moreOpen && "rotate-180"
@@ -203,9 +285,10 @@ export function Navbar() {
                       <div
                         className="fixed inset-0 z-10"
                         onClick={() => setMoreOpen(false)}
+                        aria-hidden="true"
                       />
                       <div
-                        role="menu"
+                        id="nav-more-panel"
                         className="absolute right-0 top-full mt-2 w-56 z-20 rounded-xl border py-1.5"
                         style={{
                           background: "var(--bg-surface)",
@@ -217,7 +300,6 @@ export function Navbar() {
                           <Link
                             key={link.href}
                             href={link.href}
-                            role="menuitem"
                             aria-current={pathname === link.href ? "page" : undefined}
                             className={cn(
                               "block px-4 py-2 text-body-sm transition-colors duration-150 hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]",
@@ -251,7 +333,7 @@ export function Navbar() {
                 style={{ backgroundColor: "var(--btn-primary-bg)" }}
               >
                 <span>{lang === "th" ? "ขอใบเสนอราคา" : "Get a Quote"}</span>
-                <ArrowRight size={13} />
+                <ArrowRight size={13} aria-hidden="true" />
               </Link>
             ) : (
               <Link
@@ -263,16 +345,16 @@ export function Navbar() {
                 }}
               >
                 <span>Studio Chawin</span>
-                <ArrowUpRight size={13} style={{ color: "var(--accent)" }} />
+                <ArrowRight size={13} aria-hidden="true" style={{ color: "var(--accent)" }} />
               </Link>
             )}
           </div>
 
-          {/* Mobile & Tablet (< 1024px) Controls — always keeps primary CTA visible */}
+          {/* Mobile & Tablet (< 1024px) Controls */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <Link
               href={isStudio ? "/start" : "/studio"}
-              className="inline-flex items-center gap-1 px-3 min-h-[36px] rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1 px-3.5 min-h-[38px] rounded-full text-[12px] font-medium whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
               style={
                 isStudio
                   ? { backgroundColor: "var(--btn-primary-bg)", color: "#FFFFFF" }
@@ -283,27 +365,31 @@ export function Navbar() {
                     }
               }
             >
-              <span>
+              <span className="sm:hidden">
+                {isStudio ? (lang === "th" ? "ขอราคา" : "Quote") : "Studio"}
+              </span>
+              <span className="hidden sm:inline">
                 {isStudio
                   ? lang === "th"
-                    ? "ขอราคา"
-                    : "Quote"
-                  : "Studio"}
+                    ? "ขอใบเสนอราคา"
+                    : "Get a Quote"
+                  : "Studio Chawin"}
               </span>
             </Link>
             <LanguageToggle className="hidden sm:inline-flex" />
             <ThemeToggle />
             <button
+              ref={menuButtonRef}
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-label={menuOpen ? t.closeMenu : t.openMenu}
               aria-expanded={menuOpen}
               className="flex items-center justify-center w-10 h-10 rounded-md hover:bg-[var(--bg-surface-2)] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               {menuOpen ? (
-                <X size={19} style={{ color: "var(--text-primary)" }} />
+                <X size={19} aria-hidden="true" style={{ color: "var(--text-primary)" }} />
               ) : (
-                <Menu size={19} style={{ color: "var(--text-primary)" }} />
+                <Menu size={19} aria-hidden="true" style={{ color: "var(--text-primary)" }} />
               )}
             </button>
           </div>
@@ -315,93 +401,69 @@ export function Navbar() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Site navigation menu"
-          className="fixed inset-0 z-40 pt-16 overflow-y-auto lg:hidden"
+          aria-label={lang === "th" ? "เมนูนำทาง" : "Site navigation menu"}
+          className="fixed inset-0 z-50 overflow-y-auto lg:hidden"
           style={{ background: "var(--bg)" }}
         >
-          <div className="container-main flex flex-col justify-between min-h-[calc(100vh-4rem)] py-8">
-            <div className="flex flex-col gap-8">
-              <div className="flex items-center justify-between sm:hidden pb-4 border-b" style={{ borderColor: "var(--border)" }}>
+          <div className="container-main flex flex-col justify-between min-h-full pt-4 pb-10">
+            <div className="flex flex-col gap-7">
+              <div
+                className="flex items-center justify-between pb-3 border-b"
+                style={{ borderColor: "var(--border)" }}
+              >
+                <span className="font-serif text-[1.2rem]" style={{ color: "var(--text-primary)" }}>
+                  {isStudio ? "Studio Chawin" : "Chawin"}
+                  <span style={{ color: "var(--accent)" }}>.</span>
+                </span>
+                <button
+                  ref={drawerCloseRef}
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    menuButtonRef.current?.focus();
+                  }}
+                  aria-label={t.closeMenu}
+                  className="flex items-center justify-center w-10 h-10 rounded-md hover:bg-[var(--bg-surface-2)] transition-colors"
+                >
+                  <X size={20} aria-hidden="true" style={{ color: "var(--text-primary)" }} />
+                </button>
+              </div>
+
+              <div
+                className="flex items-center justify-between sm:hidden pb-4 border-b"
+                style={{ borderColor: "var(--border)" }}
+              >
                 <span className="section-label">{lang === "th" ? "ภาษา" : "Language"}</span>
                 <LanguageToggle />
               </div>
 
-              {/* Home shortcut + Studio group */}
-              <div>
-                <p className="section-label mb-3">Studio Chawin</p>
-                <div className="flex flex-col gap-1">
-                  {[
-                    { href: "/studio", label: t.studio },
-                    { href: "/demos", label: t.demos },
-                    { href: "/services", label: t.services },
-                    { href: "/start", label: lang === "th" ? "ขอใบเสนอราคาฟรี" : "Get a Free Quote" },
-                  ].map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      aria-current={isLinkActive(link.href) ? "page" : undefined}
-                      className={cn(
-                        "font-serif text-[1.75rem] leading-snug py-1 transition-colors hover:text-[var(--accent)]",
-                        isLinkActive(link.href)
-                          ? "text-[var(--accent)]"
-                          : "text-[var(--text-primary)]"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Personal Portfolio group */}
-              <div>
-                <p className="section-label mb-3">
-                  {lang === "th" ? "พอร์ตโฟลิโอส่วนตัว" : "Personal Portfolio"}
-                </p>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
-                  {[
-                    { href: "/", label: lang === "th" ? "หน้าแรก" : "Home" },
-                    { href: "/projects", label: t.projects },
-                    { href: "/about", label: t.about },
-                    { href: "/blog", label: t.blog },
-                    { href: "/activities", label: t.activities },
-                    { href: "/skills", label: t.skills },
-                    { href: "/achievements", label: t.achievements },
-                    { href: "/certifications", label: t.certifications },
-                    { href: "/recommendations", label: t.recommendations },
-                    { href: "/gallery", label: lang === "th" ? "แกลเลอรี" : "Gallery" },
-                    { href: "/resume", label: t.resume },
-                    { href: "/contact", label: t.contact },
-                  ].map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      aria-current={isLinkActive(link.href) ? "page" : undefined}
-                      className={cn(
-                        "text-body py-1 transition-colors hover:text-[var(--text-primary)]",
-                        isLinkActive(link.href)
-                          ? "text-[var(--accent)] font-medium"
-                          : "text-[var(--text-secondary)]"
-                      )}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
+              {isStudio ? (
+                <>
+                  {studioDrawerSection}
+                  {portfolioDrawerSection}
+                </>
+              ) : (
+                <>
+                  {portfolioDrawerSection}
+                  {studioDrawerSection}
+                </>
+              )}
             </div>
 
-            <div className="pt-8 mt-8 border-t flex flex-col gap-3" style={{ borderColor: "var(--border)" }}>
+            <div
+              className="pt-6 mt-8 border-t flex flex-col gap-3"
+              style={{ borderColor: "var(--border)" }}
+            >
               <Link
                 href="/start"
-                className="btn-primary w-full justify-center py-3"
+                className="btn-primary w-full justify-center py-3 min-h-[46px]"
               >
                 {lang === "th" ? "ขอใบเสนอราคาฟรี" : "Get a Free Quote"}
-                <ArrowRight size={15} />
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <a
                 href={`mailto:${STUDIO_CONFIG.email}`}
-                className="text-center text-caption py-1"
+                className="text-center text-caption py-2"
                 style={{ color: "var(--text-tertiary)" }}
               >
                 {STUDIO_CONFIG.email}

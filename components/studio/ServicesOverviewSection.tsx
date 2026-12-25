@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Reveal, StaggerChildren, StaggerItem } from "@/components/ui/Reveal";
@@ -10,9 +11,16 @@ import { cn } from "@/lib/utils";
 
 export function ServicesOverviewSection() {
   const { lang } = useLanguage();
-  const t = getTranslations(lang).studio.servicesOverview;
+  const allT = getTranslations(lang);
+  const t = allT.studio.servicesOverview;
+  const servicesT = allT.services;
   const services = getLocalizedServices(lang);
   const addons = getLocalizedAddons(lang);
+  const [currency, setCurrency] = useState<"THB" | "USD">(lang === "th" ? "THB" : "USD");
+
+  useEffect(() => {
+    setCurrency(lang === "th" ? "THB" : "USD");
+  }, [lang]);
 
   return (
     <section
@@ -46,12 +54,46 @@ export function ServicesOverviewSection() {
             </Reveal>
           </div>
           <Reveal delay={0.16}>
-            <Link href="/services" className="btn-text shrink-0">
-              {t.compareCta}
-              <ArrowRight size={14} />
-            </Link>
+            <div className="flex flex-col items-start md:items-end gap-2.5 shrink-0">
+              <div
+                className="inline-flex items-center p-1 rounded-full border"
+                style={{ background: "var(--bg)", borderColor: "var(--border)" }}
+                role="group"
+                aria-label={servicesT.currencyLabel}
+              >
+                {(["THB", "USD"] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    aria-pressed={currency === code}
+                    onClick={() => setCurrency(code)}
+                    className={cn(
+                      "px-3.5 min-h-[38px] rounded-full text-xs font-medium transition-colors",
+                      currency === code
+                        ? "text-white"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    )}
+                    style={
+                      currency === code
+                        ? { backgroundColor: "var(--btn-primary-bg)" }
+                        : undefined
+                    }
+                  >
+                    {code === "THB" ? servicesT.currencies.THB : servicesT.currencies.USD}
+                  </button>
+                ))}
+              </div>
+              <Link href="/services" className="btn-text shrink-0">
+                {t.compareCta}
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
           </Reveal>
         </div>
+
+        <p className="text-caption mb-8" style={{ color: "var(--text-tertiary)" }}>
+          {servicesT.pricingMarketNote}
+        </p>
 
         <StaggerChildren className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           {services.map((service) => (
@@ -134,7 +176,7 @@ export function ServicesOverviewSection() {
                       className="font-serif text-[1.45rem] leading-none tabular-nums"
                       style={{ color: "var(--text-primary)" }}
                     >
-                      {lang === "th" ? service.startingThb : service.startingUsd}
+                      {currency === "THB" ? service.startingThb : service.startingUsd}
                     </p>
                     </div>
                     <span
@@ -197,7 +239,7 @@ export function ServicesOverviewSection() {
                   className="text-body-sm font-medium tabular-nums"
                   style={{ color: "var(--accent)" }}
                 >
-                  {lang === "th" ? addon.priceThb : addon.priceUsd}
+                  {currency === "THB" ? addon.priceThb : addon.priceUsd}
                 </p>
               </div>
             </div>
