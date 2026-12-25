@@ -57,7 +57,7 @@ export default function OpenGraphImage() {
             Chawin Phaikeaw
           </div>
           <div style={{ fontSize: 28, color: "#57534E", lineHeight: 1.4 }}>
-            Computer Engineering at KMITL · Machine Learning, Software Products & Founder of Studio Chawin
+            Computer Engineering at KMITL · Machine Learning, Software Products & Founder of Origoform
           </div>
         </div>
 

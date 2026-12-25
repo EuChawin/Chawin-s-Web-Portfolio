@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { ORIGOFORM_URL } from "@/lib/studio/data";
 
 export default function NotFound() {
   return (
@@ -25,10 +26,15 @@ export default function NotFound() {
             <ArrowLeft size={15} />
             Back to Portfolio
           </Link>
-          <Link href="/studio" className="btn-ghost">
-            Visit Studio Chawin
-            <ArrowRight size={15} />
-          </Link>
+          <a
+            href={ORIGOFORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost"
+          >
+            Visit Origoform
+            <ArrowUpRight size={15} />
+          </a>
         </div>
       </div>
     </div>
