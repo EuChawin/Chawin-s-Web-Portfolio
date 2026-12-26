@@ -38,12 +38,21 @@ export const metadata: Metadata = {
     title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     description:
       "Computer Engineering student at KMITL building ML systems, software products, and founder of Origoform.",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Chawin Phaikeaw — Computer Engineering Student & Builder",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     description:
       "Computer Engineering student at KMITL building ML systems, software products, and founder of Origoform.",
+    images: ["/opengraph-image.png"],
   },
   robots: {
     index: true,

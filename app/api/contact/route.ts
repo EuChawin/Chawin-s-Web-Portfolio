@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { checkRateLimit, getClientIp } from "@/lib/security/rate-limit";
 import {
   isValidEmail,
@@ -93,7 +94,7 @@ export async function POST(request: Request) {
   }
 
   const name = stripHeaderNewlines(cleanString(body.name, 120));
-  const email = cleanString(body.email, 160);
+  const email = stripHeaderNewlines(cleanString(body.email, 160));
   const message = cleanString(body.message, 4000);
 
   if (!name) {
@@ -106,45 +107,70 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please enter a short message." }, { status: 400 });
   }
 
-  const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT?.trim();
-  if (!formspreeEndpoint) {
-    console.error("[contact:config] FORMSPREE_ENDPOINT is not configured");
-    return NextResponse.json(
-      { error: "Contact form is temporarily unavailable. Please email directly." },
-      { status: 500 }
-    );
-  }
+  const projectSummary = `Origin Site: portfolio\n\n${message}`.slice(0, 4000);
+  let savedId: string | null = null;
 
   try {
-    const res = await fetch(formspreeEndpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify({
-        _subject: `[Portfolio Contact] ${name}`,
+    const supabase = createAdminClient();
+    const { data, error } = await supabase
+      .from("inquiries")
+      .insert({
         name,
         email,
-        message,
-      }),
-      signal: AbortSignal.timeout(5000),
-    });
+        company: null,
+        service_type: "other",
+        market: "THB",
+        budget_range: null,
+        timeline: null,
+        source_channel: "Portfolio Contact",
+        project_summary: projectSummary,
+      } as never)
+      .select("id")
+      .single();
 
-    if (!res.ok) {
-      console.error("[contact:formspree]", res.status);
-      return NextResponse.json(
-        { error: "Unable to send your message right now. Please email directly." },
-        { status: 502 }
-      );
+    if (error) {
+      console.error("[contact:supabase:insert]", error.code ?? "error");
+    } else {
+      savedId = (data as { id?: string } | null)?.id ?? null;
     }
+  } catch {
+    console.error("[contact:supabase] request failed");
+  }
 
-    return NextResponse.json({ ok: true }, { status: 200 });
-  } catch (err) {
-    console.error("[contact:unexpected]", err);
+  const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT?.trim();
+  let notified = false;
+
+  if (formspreeEndpoint) {
+    try {
+      const res = await fetch(formspreeEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          _subject: `[Portfolio Contact] ${name}`,
+          name,
+          email,
+          message,
+        }),
+        signal: AbortSignal.timeout(5000),
+      });
+      notified = res.ok;
+      if (!res.ok) {
+        console.error("[contact:formspree]", res.status);
+      }
+    } catch {
+      console.error("[contact:formspree] request failed");
+    }
+  }
+
+  if (!savedId && !notified) {
     return NextResponse.json(
       { error: "Unable to send your message right now. Please email directly." },
       { status: 502 }
     );
   }
+
+  return NextResponse.json({ ok: true, id: savedId }, { status: 200 });
 }

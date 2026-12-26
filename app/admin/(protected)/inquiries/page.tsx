@@ -25,10 +25,10 @@ export default async function AdminInquiriesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="font-serif text-h2 mb-1" style={{ color: 'var(--text-primary)' }}>
-          Studio Inquiries
+          Inquiries &amp; Messages
         </h1>
         <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
-          Leads submitted via /start. Track follow-ups, scoping status, and private notes.
+          Unified inbox for Origoform project inquiries and personal portfolio contact messages.
         </p>
       </div>
       <InquiriesManager initialInquiries={inquiries} />

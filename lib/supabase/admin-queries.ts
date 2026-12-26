@@ -28,7 +28,7 @@ import type { GalleryItem } from '@/lib/types'
 // ─── Dashboard Stats ──────────────────────────────────────────
 export async function getDashboardStats() {
   const supabase = await getAdminClient()
-  const [projects, activities, certifications, achievements, blog, gallery, skills] = await Promise.all([
+  const [projects, activities, certifications, achievements, blog, gallery, skills, inquiries] = await Promise.all([
     supabase.from('projects').select('id, is_published, status', { count: 'exact' }),
     supabase.from('activities').select('id, is_published', { count: 'exact' }),
     supabase.from('certifications').select('id, is_published', { count: 'exact' }),
@@ -36,8 +36,10 @@ export async function getDashboardStats() {
     supabase.from('blog_posts').select('id, status', { count: 'exact' }),
     supabase.from('gallery').select('id, is_published', { count: 'exact' }),
     supabase.from('skills').select('id', { count: 'exact' }),
+    supabase.from('inquiries').select('id, status', { count: 'exact' }),
   ])
   return {
+    inquiries:      { total: inquiries.count ?? 0,      unread: inquiries.data?.filter(r => r.status === 'new').length ?? 0 },
     projects:       { total: projects.count ?? 0,       published: projects.data?.filter(r => r.is_published).length ?? 0 },
     activities:     { total: activities.count ?? 0,     published: activities.data?.filter(r => r.is_published).length ?? 0 },
     certifications: { total: certifications.count ?? 0, published: certifications.data?.filter(r => r.is_published).length ?? 0 },

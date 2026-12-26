@@ -2,7 +2,7 @@ import { getDashboardStats } from '@/lib/supabase/admin-queries'
 import Link from 'next/link'
 import { 
   FolderKanban, Activity, Award, Trophy, PenTool, ImageIcon, FileText, LayoutTemplate,
-  ArrowRight, PlusCircle, CheckCircle2, Clock, UserCircle, BarChart2
+  ArrowRight, PlusCircle, CheckCircle2, Clock, UserCircle, Inbox
 } from 'lucide-react'
 
 export const metadata = { title: 'Dashboard | Admin CMS' }
@@ -11,6 +11,7 @@ export default async function AdminDashboardPage() {
   const stats = await getDashboardStats()
 
   const statCards = [
+    { label: 'Inquiries & Messages', total: stats.inquiries.total, meta: `${stats.inquiries.unread} new`, icon: Inbox, href: '/admin/inquiries', color: 'text-orange-500', bg: 'bg-orange-500/10' },
     { label: 'Projects', total: stats.projects.total, meta: `${stats.projects.published} published`, icon: FolderKanban, href: '/admin/projects', color: 'text-blue-500', bg: 'bg-blue-500/10' },
     { label: 'Activities', total: stats.activities.total, meta: `${stats.activities.published} published`, icon: LayoutTemplate, href: '/admin/activities', color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
     { label: 'Blog Posts', total: stats.blog.total, meta: `${stats.blog.drafts} drafts`, icon: PenTool, href: '/admin/blog', color: 'text-amber-500', bg: 'bg-amber-500/10' },
@@ -51,7 +52,7 @@ export default async function AdminDashboardPage() {
                   <span className="text-3xl font-semibold tracking-tight">{stat.total}</span>
                 </div>
                 <p className="text-xs text-[var(--text-tertiary)] flex items-center gap-1.5">
-                  <span className={`w-1.5 h-1.5 rounded-full ${stat.meta.includes('draft') ? 'bg-amber-500' : 'bg-emerald-500'}`}></span>
+                  <span className={`w-1.5 h-1.5 rounded-full ${stat.meta.includes('draft') || (stat.meta.includes('new') && !stat.meta.startsWith('0 ')) ? 'bg-amber-500' : 'bg-emerald-500'}`}></span>
                   {stat.meta}
                 </p>
               </div>
