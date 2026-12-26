@@ -1,7 +1,7 @@
 import type { EngagementType } from "@/lib/types/database";
 
 export const ORIGOFORM_URL = (
-  process.env.NEXT_PUBLIC_ORIGOFORM_URL || "https://origoform.vercel.app"
+  process.env.NEXT_PUBLIC_ORIGOFORM_URL || "https://origoform.com"
 ).replace(/\/+$/, "");
 
 export const STUDIO_CONFIG = {

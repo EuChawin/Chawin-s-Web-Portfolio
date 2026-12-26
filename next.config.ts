@@ -24,7 +24,7 @@ const securityHeaders = [
 ];
 
 const origoformUrl = (
-  process.env.NEXT_PUBLIC_ORIGOFORM_URL || "https://origoform.vercel.app"
+  process.env.NEXT_PUBLIC_ORIGOFORM_URL || "https://origoform.com"
 ).replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
