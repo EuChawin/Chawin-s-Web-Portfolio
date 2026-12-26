@@ -51,12 +51,12 @@ export function StudioHomeBand() {
 
           <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row lg:items-end xl:items-center lg:justify-end gap-3">
             <a
-              href={ORIGOFORM_URL}
+              href={`${ORIGOFORM_URL}/start?source=portfolio`}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary justify-center whitespace-nowrap"
             >
-              {t.visitStudio}
+              {lang === "th" ? "ขอใบเสนอราคา" : "Get a Quote"}
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <a

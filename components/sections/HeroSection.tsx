@@ -97,7 +97,7 @@ export function HeroSection({ profile }: { profile: Profile | null }) {
 
             <div className="mt-6">
               <a
-                href={ORIGOFORM_URL}
+                href={`${ORIGOFORM_URL}/services?ref=portfolio`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-body-sm transition-colors hover:text-[var(--accent)]"
