@@ -22,6 +22,7 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      VINEXT_KV_CACHE: bindings.kv({ id: "0ec2b0a6eb1f47859d2822912222166b" }),
       NEXT_PUBLIC_SITE_URL: bindings.text("https://portfolio.euchawin.workers.dev"),
       NEXT_PUBLIC_SITE_NAME: bindings.text("Chawin Phaikeaw"),
       NEXT_PUBLIC_ORIGOFORM_URL: bindings.text("https://origoform.euchawin.workers.dev"),
