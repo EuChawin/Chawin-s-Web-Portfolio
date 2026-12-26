@@ -7,6 +7,15 @@
 /build
 .next
 
+# ─── Cloudflare / vinext / OpenNext ─────────────────────────────────
+/.wrangler/
+/.open-next/
+/.vinext/
+/.cloudflare/
+/dist/
+.dev.vars
+.dev.vars.*
+
 # ─── Environment variables — NEVER commit these ─────────────────────
 .env
 .env.*

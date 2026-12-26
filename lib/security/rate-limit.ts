@@ -47,7 +47,10 @@ export function checkRateLimit(
 }
 
 export function getClientIp(request: Request): string {
-  // Prefer Vercel's platform-controlled forwarded IP headers first
+  // Prioritize Cloudflare's authoritative header first, then Vercel's header
+  const cfIp = request.headers.get('cf-connecting-ip')?.trim()
+  if (cfIp) return cfIp
+
   const vercelIp = request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()
   if (vercelIp) return vercelIp
 

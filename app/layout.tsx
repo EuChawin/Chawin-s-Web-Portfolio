@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
@@ -39,12 +38,21 @@ export const metadata: Metadata = {
     title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     description:
       "Computer Engineering student at KMITL building ML systems, software products, and founder of Origoform.",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Chawin Phaikeaw — Computer Engineering Student & Builder",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Chawin Phaikeaw — Computer Engineering Student & Builder",
     description:
       "Computer Engineering student at KMITL building ML systems, software products, and founder of Origoform.",
+    images: ["/opengraph-image.png"],
   },
   robots: {
     index: true,
@@ -107,7 +115,6 @@ export default function RootLayout({
             <SiteShell>{children}</SiteShell>
           </LanguageProvider>
         </ThemeProvider>
-        <Analytics />
       </body>
     </html>
   );
