@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LanguageProvider } from "@/lib/i18n/LanguageProvider";
@@ -107,7 +106,6 @@ export default function RootLayout({
             <SiteShell>{children}</SiteShell>
           </LanguageProvider>
         </ThemeProvider>
-        <Analytics />
       </body>
     </html>
   );

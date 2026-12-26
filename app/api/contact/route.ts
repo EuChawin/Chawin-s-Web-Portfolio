@@ -8,12 +8,41 @@ import {
 
 const MAX_BODY_BYTES = 16_384;
 
+function getAllowedOrigins(request: Request): Set<string> {
+  const allowed = new Set<string>();
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.euchawin.workers.dev").replace(/\/+$/, "");
+  allowed.add(siteUrl);
+  try {
+    allowed.add(new URL(request.url).origin);
+  } catch {
+    // ignore malformed URL
+  }
+  if (process.env.NODE_ENV !== "production") {
+    allowed.add("http://localhost:3000");
+    allowed.add("http://127.0.0.1:3000");
+  }
+  return allowed;
+}
+
 function cleanString(value: unknown, maxLen: number): string {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLen);
 }
 
 export async function POST(request: Request) {
+  const contentType = (request.headers.get("content-type") || "").toLowerCase();
+  if (!contentType.includes("application/json")) {
+    return NextResponse.json(
+      { error: "Unsupported content type. Use application/json." },
+      { status: 415 }
+    );
+  }
+
+  const origin = request.headers.get("origin");
+  if (origin && !getAllowedOrigins(request).has(origin)) {
+    return NextResponse.json({ error: "Origin not allowed." }, { status: 403 });
+  }
+
   const ip = getClientIp(request);
   const limit = checkRateLimit(`contact:${ip}`, {
     limit: 5,
@@ -77,8 +106,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Please enter a short message." }, { status: 400 });
   }
 
-  const formspreeEndpoint =
-    process.env.FORMSPREE_ENDPOINT?.trim() || "https://formspree.io/f/mpqerpgb";
+  const formspreeEndpoint = process.env.FORMSPREE_ENDPOINT?.trim();
+  if (!formspreeEndpoint) {
+    console.error("[contact:config] FORMSPREE_ENDPOINT is not configured");
+    return NextResponse.json(
+      { error: "Contact form is temporarily unavailable. Please email directly." },
+      { status: 500 }
+    );
+  }
 
   try {
     const res = await fetch(formspreeEndpoint, {
