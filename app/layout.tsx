@@ -6,7 +6,7 @@ import { SiteShell } from "@/components/layout/SiteShell";
 import { STUDIO_CONFIG } from "@/lib/studio/data";
 import { escapeJsonLd } from "@/lib/security/validation";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://euchawin.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.euchawin.workers.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,6 +27,17 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Chawin Phaikeaw", url: siteUrl }],
   creator: "Chawin Phaikeaw",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
   alternates: {
     canonical: siteUrl,
   },
@@ -73,6 +84,7 @@ const personJsonLd = {
   name: STUDIO_CONFIG.founderName,
   alternateName: "ชวิน ไพรเขียว",
   url: siteUrl,
+  image: `${siteUrl}/icon-512.png`,
   jobTitle: "Computer Engineering Student & Founder of Origoform",
   email: `mailto:${STUDIO_CONFIG.email}`,
   affiliation: {
